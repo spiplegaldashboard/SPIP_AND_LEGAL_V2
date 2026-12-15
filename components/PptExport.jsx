@@ -169,6 +169,12 @@ export default function PptExport({ query = '', label = 'Unduh PPT', className =
                           ))}
                         </div>
                       )}
+                      {cur.t === 'blank' && (
+                        <div>
+                          <p className="muted small">Slide ini menyediakan kotak kosong untuk tabel, grafik, atau foto dokumentasi yang ditempel di PowerPoint (datanya tidak ada di aplikasi).</p>
+                          <input value={cur.catatan || ''} onChange={setField('catatan')} placeholder="Kotak catatan (mis. Need Support)" aria-label="Catatan" />
+                        </div>
+                      )}
                       {cur.t === 'bullets' && (
                         <textarea rows={8} value={(cur.bullets || []).join('\n')} onChange={(e) => upd((d) => { d.slides[sel].bullets = e.target.value.split('\n'); })} />
                       )}

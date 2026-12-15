@@ -261,7 +261,7 @@ export default function SertEditor({ initial = null }) {
       <div className="uji-sum" aria-live="polite">
         <b>Pratinjau {rows.length} baris</b>
         <span className="pill st-ok">Berlaku {cnt.ok}</span>
-        <span className="pill st-soon">Segera habis {cnt.soon}</span>
+        <span className="pill st-soon">Akan segera habis {cnt.soon}</span>
         <span className="pill st-exp">Kedaluwarsa {cnt.exp}</span>
         {nErr > 0 && <span className="pill st-err">{nErr} baris perlu diperbaiki</span>}
       </div>
