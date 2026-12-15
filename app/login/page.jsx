@@ -143,7 +143,6 @@ function LoginForm() {
   return (
     <form className="lg-form" onSubmit={submit}>
       <h1>Masuk</h1>
-      <p className="lg-lead">Gunakan kata sandi admin untuk membuka dashboard, impor data, dan cetak QR.</p>
       <label className="lg-field" key={shake} data-shake={shake ? '1' : undefined}>
         <span className="lg-label">Kata sandi admin</span>
         <span className="lg-input">

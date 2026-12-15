@@ -17,8 +17,7 @@ export default async function Page({ searchParams }) {
   const f = recomParams(searchParams || {});
   let data = null; let detail = null;
   try {
-    data = await loadRecom(f);
-    if (f.unit) detail = await loadRecomUnit(f.unit);
+    [data, detail] = await Promise.all([loadRecom(f), f.unit ? loadRecomUnit(f.unit) : null]);
   } catch {
     data = null;
   }

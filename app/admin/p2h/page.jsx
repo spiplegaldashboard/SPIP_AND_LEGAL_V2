@@ -28,8 +28,9 @@ export default async function Page({ searchParams }) {
   let setupErr = false;
   try {
     if (p.unit) {
-      unit = (await db()`SELECT id, slug, kode, tpl_key, lokasi FROM p2h_unit WHERE slug = ${p.unit}`)[0] || null;
-      hist = await loadHistory({ unit: p.unit, limit: 200 });
+      const [ur, hh] = await Promise.all([db()`SELECT id, slug, kode, tpl_key, lokasi FROM p2h_unit WHERE slug = ${p.unit}`, loadHistory({ unit: p.unit, limit: 200 })]);
+      unit = ur[0] || null;
+      hist = hh;
     } else {
       [board, hist] = await Promise.all([
         loadBoard({ tgl: day, j: p.j, h: p.h, q: p.q }),

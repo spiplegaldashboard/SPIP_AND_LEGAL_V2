@@ -5,7 +5,7 @@ import KartuModal from '@/components/KartuModal';
 import GroupedBars, { Legend } from '@/components/GroupedBars';
 import { fmtDate } from '@/lib/format';
 import { SIO_KEYS, loadSertifikat, sertParams } from '@/lib/sertifikat';
-import { SERT_BY_KEY, SERT_JENIS, SOON_DAYS, sertName, sisaText } from '@/lib/sertShared';
+import { SERT_BY_KEY, SERT_JENIS, SOON_DAYS, SOON_LABEL, sertName, sisaText } from '@/lib/sertShared';
 import { qs } from '@/lib/qs';
 
 export const dynamic = 'force-dynamic';
@@ -13,7 +13,7 @@ export const fetchCache = 'force-no-store';
 export const revalidate = 0;
 export const metadata = { title: 'Sertifikat dan SIO' };
 
-const STATUS_SERIES = [['Aktif', '#0d9488'], ['Segera habis', '#f59e0b'], ['Kedaluwarsa', '#dc2626']];
+const STATUS_SERIES = [['Aktif', '#0d9488'], [SOON_LABEL, '#f59e0b'], ['Kedaluwarsa', '#dc2626']];
 const pct = (n, t) => (t ? `${((n / t) * 100).toFixed(1).replace('.', ',')}%` : '0%');
 
 export default async function Page({ searchParams }) {
@@ -30,7 +30,7 @@ export default async function Page({ searchParams }) {
   const tiles = k ? [
     [isP ? 'Total SIO' : 'Total sertifikat', k.total, `${k.orang} orang`, 'var(--c-plan)', ''],
     ['Aktif', k.ok, `sisa lebih dari ${SOON_DAYS} hari`, '#0d9488', 'ok'],
-    ['Segera habis', k.soon, `${SOON_DAYS} hari atau kurang`, '#f59e0b', 'soon'],
+    [SOON_LABEL, k.soon, `3 bulan ke depan (${SOON_DAYS} hari atau kurang)`, '#f59e0b', 'soon'],
     ['Kedaluwarsa', k.exp, `${k.orangExp} orang perlu diperbarui`, '#dc2626', 'exp'],
   ] : [];
 
@@ -78,7 +78,7 @@ export default async function Page({ searchParams }) {
                 <select name="st" defaultValue={f.st}>
                   <option value="">Terkini (semua)</option>
                   <option value="ok">Aktif</option>
-                  <option value="soon">Segera habis</option>
+                  <option value="soon">Akan segera habis</option>
                   <option value="exp">Kedaluwarsa</option>
                   <option value="old">Riwayat (sudah diperbarui)</option>
                 </select>
@@ -145,7 +145,7 @@ export default async function Page({ searchParams }) {
               </tbody>
             </table>
           </div>
-          <p className="muted small">Menampilkan data terbaru per orang, jenis, dan bidang; yang lama tersimpan sebagai riwayat{data.history ? ` (${data.history})` : ''}. Segera habis bila sisa {SOON_DAYS} hari atau kurang.</p>
+          <p className="muted small">Menampilkan data terbaru per orang, jenis, dan bidang; yang lama tersimpan sebagai riwayat{data.history ? ` (${data.history})` : ''}. Akan segera habis bila sisa 3 bulan ({SOON_DAYS} hari) atau kurang.</p>
 
           <h2 className="sec">Acuan regulasi masa berlaku</h2>
           <div className="tscroll">

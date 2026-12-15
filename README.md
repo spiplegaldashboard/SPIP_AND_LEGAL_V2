@@ -268,3 +268,12 @@ Login memakai tata letak dua panel: panel teal melengkung dengan logo, judul apl
 - `middleware.js`: menutup celah yang hanya muncul di perute Wasmer (`/admin.rsc` terbuka tanpa login). `app/admin/layout.jsx` ikut memeriksa login.
 - Format angka dan urutan nama tidak lagi bergantung pada `Intl` (mesin QuickJS di Wasmer tidak menyediakannya).
 - Ditambah `.env.example`; `.next-bundle` masuk `.gitignore`. Tidak ada perubahan database atau API.
+
+## v6.9.1 — Perbaikan umum, siap Wasmer
+- **Wasmer**: semua perubahan dari v6.9.0-wasmer dibawa (middleware, pemeriksaan login ganda di layout admin, format angka tanpa `Intl`). Semua `toLocaleString` / `localeCompare('id')` baru juga sudah diganti `fmt` / `cmpText`, jadi aman di mesin Wasmer (QuickJS).
+- **Login**: tulisan "Gunakan kata sandi admin..." dihapus, kartu dipanjangkan.
+- **HP mode gelap**: angka ringkasan dan beberapa teks hijau tua tidak terbaca di mode gelap; warnanya diperbaiki.
+- **Sertifikat**: status **Akan segera habis** bila sisa masa berlaku 90 hari (3 bulan) atau kurang. Label ini dipakai di halaman, grafik, penghitung, dan PPT. Uji riksa, kalibrasi, dan recom tetap 60 hari.
+- **Kecepatan**: query bilah peringatan uji riksa (jalan di setiap halaman admin) diringkas (tanpa subquery per baris), query Recom dan P2H dijalankan paralel.
+- **PPT Laporan lengkap**: susunannya mengikuti PDF "Plant Safety Implementasi" (SAP, training, inspeksi Sarana/Prasarana/Instalasi/Peralatan, kalibrasi, recom, washing, legal compliance, MCU, BMI, Thank You). Bagian yang datanya ada di aplikasi terisi otomatis; yang tidak ada (SAP, training, washing, budget, MCU, BMI, foto) berupa kotak kosong bertepi putus-putus untuk ditempel di PowerPoint.
+- Tidak ada migrasi database.

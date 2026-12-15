@@ -407,7 +407,7 @@ input:focus, select:focus, textarea:focus { outline: 2px solid var(--lime-2); }
 th { background: color-mix(in srgb, var(--teal-2) 14%, var(--surface)); }
 tr.lv0 td { background: color-mix(in srgb, var(--lime) 18%, var(--surface)); }
 .tile { border-left-color: var(--tc); }
-.tile-v { color: var(--teal-deep); }
+.tile-v { color: var(--fg); }
 .pill.ok { background: color-mix(in srgb, var(--lime) 35%, #fff); color: #1e5a00; }
 .kat-def { border-top-width: 4px; }
 
@@ -893,7 +893,7 @@ tr.lv0 td { background: color-mix(in srgb, var(--lime) 18%, var(--surface)); }
 .fu-meter i { display: block; height: 100%; background: linear-gradient(90deg, #0d9488, #84cc16); border-radius: 99px; }
 .uji-ach { display: grid; gap: 8px; margin: 0 0 14px; padding: 14px 16px; background: var(--surface, #fff); border: 1px solid var(--line); border-top: 3px solid var(--lime-2, #84cc16); border-radius: 12px; }
 .uji-ach-top { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
-.uji-ach-top b { font-size: 30px; line-height: 1; color: var(--teal-deep, #064e4a); }
+.uji-ach-top b { font-size: 30px; line-height: 1; color: var(--fg); }
 .uji-ach-top span { color: var(--muted); font-size: 13px; }
 .uji-stack { display: flex; height: 14px; border-radius: 99px; overflow: hidden; background: #e2ece9; }
 .uji-stack i { display: block; height: 100%; }
@@ -953,7 +953,7 @@ tr.lv0 td { background: color-mix(in srgb, var(--lime) 18%, var(--surface)); }
 .p2h-tabs a { padding: 8px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); text-decoration: none; font-weight: 600; font-size: 14px; }
 .p2h-tabs a.on { background: var(--teal-deep); color: #fff; border-color: var(--teal-deep); }
 .p2h-tabs a.p2h-op { margin-left: auto; border-style: dashed; color: var(--primary); }
-.p2h-grp td { background: color-mix(in srgb, var(--teal-2) 16%, var(--surface)); font-weight: 700; color: var(--teal-deep); font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; padding: 8px 12px; }
+.p2h-grp td { background: color-mix(in srgb, var(--teal-2) 16%, var(--surface)); font-weight: 700; color: var(--fg); font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; padding: 8px 12px; }
 .p2h-kr { display: inline-block; margin-left: 8px; padding: 1px 7px; border-radius: 999px; background: #c62828; color: #fff; font-size: 10px; font-weight: 700; letter-spacing: 0.05em; vertical-align: middle; }
 .p2h-live { display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; border-radius: 12px; margin: 12px 0; border: 1px solid var(--line); }
 .p2h-live.ok { background: var(--ok-bg); color: var(--ok); }
@@ -1084,7 +1084,7 @@ tr.lv0 td { background: color-mix(in srgb, var(--lime) 18%, var(--surface)); }
 .lg-pl.plu { background: radial-gradient(circle at 32% 28%, #efe0d0, #a58f7e 55%, #4e4036); }
 /* kartu login lebih besar, tetap menyisakan lajur di tepi untuk putaran planet */
 @media (min-width: 761px) {
-  .lg-card { width: min(100%, 1280px, calc(100vw - 2 * clamp(56px, 7vw, 100px))); max-width: none; min-height: clamp(540px, calc(100vh - 92px - 140px), 820px); }
+  .lg-card { width: min(100%, 1280px, calc(100vw - 2 * clamp(56px, 7vw, 100px))); max-width: none; min-height: clamp(560px, calc(100vh - 176px), 920px); }
   .lg-hero { padding: clamp(34px, 4.4vh, 52px) clamp(36px, 3.4vw, 56px); }
   .lg-copy h2 { font-size: clamp(30px, 3.4vw, 50px); }
   .lg-tag { font-size: clamp(12px, 1vw, 14px); }
@@ -1120,3 +1120,17 @@ tr.lv0 td { background: color-mix(in srgb, var(--lime) 18%, var(--surface)); }
   input:not([type='checkbox']):not([type='radio']), select, textarea { font-size: 16px; }
   .page-h h1, .tb-banner h1 { font-size: 20px; }
 }
+
+/* v6.8.17: teks tetap terbaca saat HP memakai mode gelap */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .ck-months .m-ok,
+  :root:not([data-theme='light']) .rw-cell.ok,
+  :root:not([data-theme='light']) .ck-row.is-ok .ck-c-no { color: #eaffc2; }
+  :root:not([data-theme='light']) .rtag-list li span { color: var(--muted); }
+  :root:not([data-theme='light']) .rtag.ok .rtag-main h3,
+  :root:not([data-theme='light']) .rtag.ok .rtag-stat { color: #5ee08a; }
+  :root:not([data-theme='light']) .uji-ok { background: var(--ok-bg); color: #8ff0b0; }
+  :root:not([data-theme='light']) .rw-date.ok { color: #8ff0b0; }
+}
+:root[data-theme='dark'] .ck-months .m-ok, :root[data-theme='dark'] .rw-cell.ok, :root[data-theme='dark'] .ck-row.is-ok .ck-c-no { color: #eaffc2; }
+:root[data-theme='dark'] .rtag-list li span { color: var(--muted); }
