@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import Logos from '@/components/Logos';
@@ -21,6 +21,10 @@ const ICON = {
   xls: I(<><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-6-6z" /><path d="M14 3v6h6M9 14l4 4M13 14l-4 4" /></>),
 };
 
+// Warna ikon menu HP (gaya aplikasi super-app): latar bulat berwarna per menu.
+const TINT = { dash: '#0b7f77', ach: '#2563eb', his: '#7c3aed', tem: '#dc2626', uji: '#0891b2', p2h: '#ea580c', kal: '#ca8a04', rec: '#16a34a', ser: '#db2777', xls: '#475569' };
+const DOCK = ['dash', 'tem', 'p2h', 'ser'];
+
 const ITEMS = [
   ['/admin', 'Dashboard', 'Dashboard Summary SPIP', 'dash'],
   ['/admin/achievement', 'Achievement', 'Achievement SPIP', 'ach'],
@@ -38,6 +42,13 @@ export default function AdminNav() {
   const path = usePathname();
   const router = useRouter();
   const navRef = useRef(null);
+  const [sheet, setSheet] = useState(false);
+
+  useEffect(() => { setSheet(false); }, [path]);
+  useEffect(() => {
+    document.body.style.overflow = sheet ? 'hidden' : '';
+    return () => { document.body.style.overflow = ''; };
+  }, [sheet]);
 
   // Menu aktif digeser ke tengah layar (penting di HP).
   useEffect(() => {
@@ -54,6 +65,7 @@ export default function AdminNav() {
   }
 
   return (
+    <>
     <header className="topbar tb2">
       <div className="tb2-in">
         <div className="tb2-left"><Logos size="xs" /></div>
@@ -72,5 +84,41 @@ export default function AdminNav() {
         </button>
       </div>
     </header>
+    <nav className="gj-dock noprint" aria-label="Menu utama">
+      {ITEMS.filter((x) => DOCK.includes(x[3])).map(([href, label, title, ic]) => {
+        const on = href === '/admin' ? path === href : path.startsWith(href);
+        return <Link key={href} href={href} title={title} className={on ? 'on' : ''} aria-current={on ? 'page' : undefined}>{ICON[ic]}<span>{label}</span></Link>;
+      })}
+      <button type="button" className={sheet ? 'on' : ''} onClick={() => setSheet(true)} aria-label="Semua menu" aria-expanded={sheet}>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="5" cy="5" r="2" /><circle cx="12" cy="5" r="2" /><circle cx="19" cy="5" r="2" /><circle cx="5" cy="12" r="2" /><circle cx="12" cy="12" r="2" /><circle cx="19" cy="12" r="2" /><circle cx="5" cy="19" r="2" /><circle cx="12" cy="19" r="2" /><circle cx="19" cy="19" r="2" /></svg>
+        <span>Menu</span>
+      </button>
+    </nav>
+    {sheet && (
+      <div className="gj-back noprint" onClick={() => setSheet(false)}>
+        <div className="gj-sheet" role="dialog" aria-label="Semua menu" onClick={(e) => e.stopPropagation()}>
+          <i className="gj-grab" aria-hidden="true" />
+          <div className="gj-head"><b>Semua menu</b><button type="button" onClick={() => setSheet(false)} aria-label="Tutup">×</button></div>
+          <div className="gj-grid">
+            {ITEMS.map(([href, label, title, ic]) => {
+              const on = href === '/admin' ? path === href : path.startsWith(href);
+              return (
+                <Link key={href} href={href} title={title} className={on ? 'on' : ''} onClick={() => setSheet(false)}>
+                  <span className="gj-ic" style={{ background: TINT[ic] }}>{ICON[ic]}</span>
+                  <em>{label}</em>
+                </Link>
+              );
+            })}
+            <button type="button" onClick={logout}>
+              <span className="gj-ic" style={{ background: '#64748b' }}>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" /></svg>
+              </span>
+              <em>Keluar</em>
+            </button>
+          </div>
+        </div>
+      </div>
+    )}
+    </>
   );
 }

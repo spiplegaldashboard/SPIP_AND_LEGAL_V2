@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { EDIT_COOKIE, checkPassword, createToken } from '@/lib/auth';
+import { EDIT_COOKIE, checkEditPassword, createToken } from '@/lib/auth';
 
 export const runtime = 'nodejs';
 
@@ -13,7 +13,7 @@ export async function POST(req) {
     res.cookies.set({ name: EDIT_COOKIE, value: '', path: '/', maxAge: 0 });
     return res;
   }
-  if (!(await checkPassword(body.password))) {
+  if (!(await checkEditPassword(body.password))) {
     await new Promise((r) => setTimeout(r, 600));
     return NextResponse.json({ error: 'Kata sandi salah.' }, { status: 401 });
   }

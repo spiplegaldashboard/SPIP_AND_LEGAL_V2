@@ -36,8 +36,8 @@ git push -u origin main
 | Nama | Isi |
 |---|---|
 | `DATABASE_URL` | connection string Neon |
-| `ADMIN_PASSWORD` | kata sandi login |
-| `EDIT_PASSWORD` | **wajib diisi**; bila kosong, kata sandi bawaan di kode tetap bisa dipakai |
+| `ADMIN_PASSWORD` | kata sandi login (hanya untuk login) |
+| `EDIT_PASSWORD` | kata sandi buka kunci edit data (terpisah dari login); **wajib diisi**, bila kosong dipakai kata sandi bawaan di kode |
 | `SESSION_SECRET` | teks acak minimal 32 karakter |
 | `APP_URL` | alamat aplikasi, tanpa `/` di akhir (dipakai link dan QR) |
 
@@ -56,7 +56,7 @@ Kata sandi jangan ditulis di berkas yang ikut ke GitHub. QR yang sudah dicetak m
 
 ## Akses dan edit data
 
-- **Mapping Detail Jenis & Lokasi terkunci**: buka dengan kata sandi yang sama dengan kata sandi login (berlaku 2 jam, bisa dikunci kembali). Perubahan data aset juga ditolak server bila Mapping masih terkunci.
+- **Mapping Detail Jenis & Lokasi terkunci**: buka dengan kata sandi edit (`EDIT_PASSWORD`, terpisah dari kata sandi login) (berlaku 2 jam, bisa dikunci kembali). Perubahan data aset juga ditolak server bila Mapping masih terkunci.
 - **Admin** masuk di `/login` dengan kunci admin: `ADMIN_PASSWORD` (environment variable) atau kata sandi bawaan `kb17161`. Setelah login, admin bisa melihat dashboard, mengimpor Excel, menambah, mengubah, dan menghapus aset di menu Mapping.
 - **Selain admin** hanya bisa membuka link inspeksi `/i/<kode>` dan mengisi checklist. Halaman admin dan API admin selalu meminta login.
 
@@ -268,6 +268,10 @@ Login memakai tata letak dua panel: panel teal melengkung dengan logo, judul apl
 - `middleware.js`: menutup celah yang hanya muncul di perute Wasmer (`/admin.rsc` terbuka tanpa login). `app/admin/layout.jsx` ikut memeriksa login.
 - Format angka dan urutan nama tidak lagi bergantung pada `Intl` (mesin QuickJS di Wasmer tidak menyediakannya).
 - Ditambah `.env.example`; `.next-bundle` masuk `.gitignore`. Tidak ada perubahan database atau API.
+
+## v6.9.2 — Kata sandi edit terpisah, menu HP gaya super-app
+- Buka kunci edit data kini hanya menerima `EDIT_PASSWORD` (bukan kata sandi login); login hanya menerima `ADMIN_PASSWORD`. Isi keduanya di Environment Variables Wasmer.
+- HP: menu atas diganti dock bawah (Dashboard, Temuan, P2H, Sertifikat, Menu) dan lembar "Semua menu" berisi ikon berwarna 4 kolom. Komputer tidak berubah.
 
 ## v6.9.1 — Perbaikan umum, siap Wasmer
 - **Wasmer**: semua perubahan dari v6.9.0-wasmer dibawa (middleware, pemeriksaan login ganda di layout admin, format angka tanpa `Intl`). Semua `toLocaleString` / `localeCompare('id')` baru juga sudah diganti `fmt` / `cmpText`, jadi aman di mesin Wasmer (QuickJS).
