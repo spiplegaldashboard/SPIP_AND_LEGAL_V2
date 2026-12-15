@@ -19,12 +19,23 @@ function cleanPath(pathname) {
   return `/${out.join('/')}`;
 }
 
+const MOBILE_UA = /Android|iPhone|iPod|Windows Phone|Mobile|BlackBerry|Opera Mini/i;
+
 export async function middleware(req) {
   const path = cleanPath(req.nextUrl.pathname);
-  if (!/^\/(api\/)?admin($|[/.])/i.test(path)) return NextResponse.next();
+  if (!/^\/(api\/)?(admin|m)($|[/.])/i.test(path)) return NextResponse.next();
 
   const ok = await verifyToken(req.cookies.get(COOKIE)?.value);
-  if (ok) return NextResponse.next();
+  if (ok) {
+    // HP membuka dashboard lama: arahkan ke tampilan HP, kecuali memilih tampilan komputer.
+    if (path === '/admin' && !req.nextUrl.searchParams.has('full') && MOBILE_UA.test(req.headers.get('user-agent') || '') && req.cookies.get('spip_view')?.value !== 'desktop') {
+      const to = req.nextUrl.clone();
+      to.pathname = '/m';
+      to.search = '';
+      return NextResponse.redirect(to);
+    }
+    return NextResponse.next();
+  }
 
   if (/^\/api\//i.test(path)) {
     return NextResponse.json({ error: 'Belum login' }, { status: 401 });

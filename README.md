@@ -269,6 +269,16 @@ Login memakai tata letak dua panel: panel teal melengkung dengan logo, judul apl
 - Format angka dan urutan nama tidak lagi bergantung pada `Intl` (mesin QuickJS di Wasmer tidak menyediakannya).
 - Ditambah `.env.example`; `.next-bundle` masuk `.gitignore`. Tidak ada perubahan database atau API.
 
+## v6.10.0 — Tampilan HP khusus (/m) dan bisa dipasang (PWA)
+- HP yang membuka dashboard otomatis diarahkan ke **/m**: beranda dengan ikon bulat berwarna, pencarian menu, ringkasan status legal, dan dock bawah (Beranda, Aplikasi, Scan P2H, Info, Profil).
+- **Sertifikat**: kartu per bidang keahlian (POP, POM, Rigger, dst.) berisi jumlah Aktif, Akan segera habis, dan Non-aktif; ketuk bidang untuk melihat orangnya. Tab SIO tersedia.
+- **Uji Riksa, Kalibrasi, Recom**: angka ringkas yang bisa diketuk untuk menyaring, daftar singkat, ketuk baris untuk melihat rincian.
+- **P2H**: pilih unit, lihat checklist per kelompok (poin kritis bertanda), tombol "Isi P2H sekarang" membuka form P2H yang sudah ada. **Inspeksi**: cari aset atau pilih jenis, lihat item yang diinspeksi, tombol "Mulai inspeksi".
+- **Info**: semua yang kedaluwarsa atau akan segera habis dari semua modul.
+- **Pasang di iOS dan Android** (PWA, bukan lewat App Store/Play Store): Android lewat tombol "Pasang aplikasi" di Profil; iOS lewat Safari > Bagikan > Tambah ke Layar Utama. Berkas: `app/manifest.js`, `public/sw.js`, `public/icons/*`.
+- Halaman lama (Temuan, Achievement, Dashboard, Riwayat, Mapping, Data & Excel) tetap bisa dibuka dari menu Aplikasi. "Pakai tampilan komputer" di Profil memaksa tampilan lama; `/api/view?mode=hp` kembali ke tampilan HP.
+- Tidak ada migrasi database.
+
 ## v6.9.2 — Kata sandi edit terpisah, menu HP gaya super-app
 - Buka kunci edit data kini hanya menerima `EDIT_PASSWORD` (bukan kata sandi login); login hanya menerima `ADMIN_PASSWORD`. Isi keduanya di Environment Variables Wasmer.
 - HP: menu atas diganti dock bawah (Dashboard, Temuan, P2H, Sertifikat, Menu) dan lembar "Semua menu" berisi ikon berwarna 4 kolom. Komputer tidak berubah.

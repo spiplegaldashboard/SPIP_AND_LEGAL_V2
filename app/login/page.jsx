@@ -131,7 +131,7 @@ function LoginForm() {
         return;
       }
       const next = params.get('next');
-      router.replace(next && next.startsWith('/admin') ? next : '/admin');
+      router.replace(next && (next.startsWith('/admin') || next.startsWith('/m')) ? next : '/admin');
       router.refresh();
     } catch {
       setError('Tidak bisa terhubung ke server.');
