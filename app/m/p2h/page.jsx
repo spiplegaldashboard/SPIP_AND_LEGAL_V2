@@ -1,4 +1,6 @@
 import Link from 'next/link';
+import { redirect } from 'next/navigation';
+import P2hScanner from '@/components/P2hScanner';
 import MHead from '@/components/m/MHead';
 import { db } from '@/lib/db';
 import { p2hTemplate } from '@/lib/p2hTemplates';
@@ -8,39 +10,14 @@ import { SLUG_RE } from '@/lib/validate';
 export const metadata = { title: 'P2H' };
 const one = (v) => (Array.isArray(v) ? v[0] : v) || '';
 
-// P2H: pilih unit, lihat checklist, lalu isi P2H.
+// P2H: scan QR atau pilih unit, lalu langsung isi P2H di form HP.
 export default async function Page({ searchParams }) {
   const slug = one(searchParams.u);
   if (slug && SLUG_RE.test(slug)) {
     let unit = null;
     try { unit = (await db().query('SELECT slug, kode, tpl_key, lokasi, keterangan, is_active FROM p2h_unit WHERE slug = $1', [slug]))[0] || null; } catch { unit = null; }
-    const tpl = unit ? p2hTemplate(unit.tpl_key) : null;
-    if (!unit || !tpl) return (<><MHead title="P2H" back="/m/p2h" /><p className="mb-empty">Unit tidak ditemukan.</p></>);
-    const groups = [];
-    tpl.items.forEach((it) => {
-      let g = groups.find((x) => x.g === it.g);
-      if (!g) { g = { g: it.g, rows: [] }; groups.push(g); }
-      g.rows.push(it);
-    });
-    return (
-      <>
-        <MHead title={unit.kode} sub={`${tplName(unit.tpl_key)}${unit.lokasi ? ` · ${unit.lokasi}` : ''}`} back="/m/p2h" />
-        <p className="mb-note">{tpl.items.length} poin checklist · tanda <b className="mb-crit">KRITIS</b> bila rusak unit tidak layak operasi.</p>
-        {groups.map((g) => (
-          <section key={g.g} className="mb-card">
-            <h2 className="mb-h">{g.g}</h2>
-            <ol className="mb-check">
-              {g.rows.map((it, i) => (
-                <li key={i}><span className="mb-box" aria-hidden="true" /><span>{it.t}{it.k ? <b className="mb-crit">KRITIS</b> : null}</span></li>
-              ))}
-            </ol>
-          </section>
-        ))}
-        {unit.is_active
-          ? <Link href={`/p2h/${unit.slug}`} className="mb-btn block sticky">Isi P2H sekarang</Link>
-          : <p className="mb-empty">Unit ini nonaktif.</p>}
-      </>
-    );
+    if (unit && unit.is_active && p2hTemplate(unit.tpl_key)) redirect(`/p2h/${unit.slug}`);
+    return (<><MHead title="P2H" back="/m/p2h" /><p className="mb-empty">{unit ? 'Unit ini nonaktif atau jenis alatnya belum dikenal.' : 'Unit tidak ditemukan.'}</p></>);
   }
 
   const q = one(searchParams.q).trim().slice(0, 40);
@@ -55,14 +32,14 @@ export default async function Page({ searchParams }) {
     <>
       <MHead title="P2H" sub="Pemeriksaan dan perawatan harian" />
       <form method="get" className="mb-search solo"><input type="search" name="q" defaultValue={q} placeholder="Cari kode unit atau lokasi" aria-label="Cari unit" /></form>
-      <Link href="/p2h" className="mb-btn ghost block">Scan QR unit</Link>
+      <P2hScanner mb />
       {!units && <p className="mb-empty">Data belum bisa dimuat.</p>}
       {units && units.length === 0 && <p className="mb-empty">Unit tidak ditemukan.</p>}
       {[...groups.entries()].map(([k, arr]) => (
         <section key={k} className="mb-card">
           <h2 className="mb-h">{tplName(k)} <small>{arr.length} unit</small></h2>
           <div className="mb-pills">
-            {arr.map((u) => <Link key={u.slug} href={`/m/p2h?u=${u.slug}`} className="mb-pill"><b>{u.kode}</b>{u.lokasi ? <small>{u.lokasi}</small> : null}</Link>)}
+            {arr.map((u) => <Link key={u.slug} href={`/p2h/${u.slug}`} className="mb-pill"><b>{u.kode}</b>{u.lokasi ? <small>{u.lokasi}</small> : null}</Link>)}
           </div>
         </section>
       ))}

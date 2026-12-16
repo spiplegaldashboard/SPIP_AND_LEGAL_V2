@@ -7,9 +7,9 @@ import MIcon from './MIcon';
 const TABS = [
   ['/m', 'Beranda', 'home', (p) => p === '/m'],
   ['/m/aplikasi', 'Aplikasi', 'grid', (p) => p.startsWith('/m/aplikasi')],
-  ['/p2h', 'Scan P2H', 'scan', () => false, true],
+  ['/m/p2h', 'Scan P2H', 'scan', (p) => p.startsWith('/m/p2h'), true],
+  ['/m/dashboard', 'Dashboard', 'dash', (p) => p.startsWith('/m/dashboard')],
   ['/m/info', 'Info', 'bell', (p) => p.startsWith('/m/info')],
-  ['/m/profil', 'Profil', 'user', (p) => p.startsWith('/m/profil')],
 ];
 
 export default function MBottomNav() {

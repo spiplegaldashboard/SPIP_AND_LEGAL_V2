@@ -1,5 +1,6 @@
 import Link from 'next/link';
-import Logos from '@/components/Logos';
+import MBrand from '@/components/m/MBrand';
+import LogoutButton from '@/components/m/LogoutButton';
 import MIcon from '@/components/m/MIcon';
 import MSearch from '@/components/m/MSearch';
 import Tile from '@/components/m/MTile';
@@ -26,8 +27,11 @@ export default async function Page() {
     <>
       <header className="mb-hero">
         <div className="mb-hero-top">
-          <div className="mb-logo"><Logos size="xs" /></div>
-          <Link href="/m/info" className="mb-circ" aria-label="Info perhatian"><MIcon n="bell" size={20} /></Link>
+          <MBrand size="md" />
+          <div className="mb-hero-act">
+            <Link href="/m/info" className="mb-circ" aria-label="Info perhatian"><MIcon n="bell" size={20} /></Link>
+            <LogoutButton icon />
+          </div>
         </div>
         <h1>Monitoring SPIP<span> &amp; Legal Compliance</span></h1>
         <p className="mb-who"><b>Halo, Tim Plant</b><i /><span>PLANT · Workshop</span></p>

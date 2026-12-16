@@ -1,7 +1,8 @@
 import Link from 'next/link';
+import { redirect } from 'next/navigation';
 import MHead from '@/components/m/MHead';
 import { db } from '@/lib/db';
-import { publicTemplatesAsync, templateForAsset } from '@/lib/checklistStore';
+import { publicTemplatesAsync } from '@/lib/checklistStore';
 import { SLUG_RE } from '@/lib/validate';
 
 export const metadata = { title: 'Inspeksi' };
@@ -26,19 +27,10 @@ export default async function Page({ searchParams }) {
   const q = one(searchParams.q).trim().slice(0, 40);
 
   if (a && SLUG_RE.test(a)) {
-    let asset = null; let tpl = null;
-    try {
-      asset = (await db().query('SELECT id, slug, distrik, kategori, jenis, detail_jenis, lokasi, kode_aset, is_active FROM assets WHERE slug = $1', [a]))[0] || null;
-      tpl = asset ? await templateForAsset(asset) : null;
-    } catch { asset = null; }
-    if (!asset || !tpl) return (<><MHead title="Inspeksi" back="/m/inspeksi" /><p className="mb-empty">Aset tidak ditemukan.</p></>);
-    return (
-      <>
-        <MHead title={asset.detail_jenis || asset.jenis} sub={`${asset.kategori} · ${asset.lokasi || asset.distrik}${asset.kode_aset ? ` · ${asset.kode_aset}` : ''}`} back="/m/inspeksi" />
-        <Items items={tpl.q} refText={tpl.ref} />
-        <Link href={`/i/${asset.slug}`} className="mb-btn block sticky">Mulai inspeksi</Link>
-      </>
-    );
+    let asset = null;
+    try { asset = (await db().query('SELECT slug FROM assets WHERE slug = $1', [a]))[0] || null; } catch { asset = null; }
+    if (asset) redirect(`/i/${asset.slug}`);
+    return (<><MHead title="Inspeksi" back="/m/inspeksi" /><p className="mb-empty">Aset tidak ditemukan.</p></>);
   }
 
   let tpls = [];
@@ -64,7 +56,7 @@ export default async function Page({ searchParams }) {
           <h2 className="mb-h">Hasil pencarian <small>{found.length} aset</small></h2>
           {found.length === 0 && <p className="mb-empty">Aset tidak ditemukan.</p>}
           <div className="mb-links">
-            {found.map((x) => <Link key={x.slug} href={`/m/inspeksi?a=${x.slug}`}><b>{x.detail_jenis || x.jenis}</b><small>{x.kategori} · {x.lokasi || '–'}{x.kode_aset ? ` · ${x.kode_aset}` : ''}</small></Link>)}
+            {found.map((x) => <Link key={x.slug} href={`/i/${x.slug}`}><b>{x.detail_jenis || x.jenis}</b><small>{x.kategori} · {x.lokasi || '–'}{x.kode_aset ? ` · ${x.kode_aset}` : ''}</small></Link>)}
           </div>
         </section>
       )}

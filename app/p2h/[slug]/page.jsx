@@ -4,7 +4,10 @@ import { db } from '@/lib/db';
 import { addDays, jakartaToday } from '@/lib/format';
 import { p2hTemplate } from '@/lib/p2hTemplates';
 import { SLUG_RE } from '@/lib/validate';
+import { headers, cookies } from 'next/headers';
+import { isPhone } from '@/lib/device';
 import P2hForm from '@/components/P2hForm';
+import MP2hForm from '@/components/m/MP2hForm';
 
 export const dynamic = 'force-dynamic';
 export const fetchCache = 'force-no-store';
@@ -39,8 +42,9 @@ export default async function Page({ params }) {
   const today = jakartaToday();
   const last = await db()`SELECT shift, status, to_char(created_at AT TIME ZONE 'Asia/Jakarta', 'HH24:MI') AS jam
     FROM p2h_log WHERE unit_id = ${unit.id} AND tanggal = ${today}::date ORDER BY created_at DESC LIMIT 1`;
+  const Form = isPhone(headers(), cookies()) ? MP2hForm : P2hForm;
   return (
-    <P2hForm
+    <Form
       unit={{ slug: unit.slug, kode: unit.kode, lokasi: unit.lokasi }}
       tpl={{ key: tpl.key, name: tpl.name, ref: tpl.ref, meter: tpl.meter, items: tpl.items }}
       today={today}

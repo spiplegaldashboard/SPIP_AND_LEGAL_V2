@@ -6,7 +6,7 @@ import { useRouter } from 'next/navigation';
 // Mode scan QR untuk operator P2H: kamera membaca QR di unit lalu langsung membuka form P2H unit itu.
 // Memakai BarcodeDetector bawaan browser (Chrome / Edge Android). Bila tidak tersedia, operator bisa
 // memakai kamera HP biasa (ketuk tautan QR) atau mengetik kode unit.
-export default function P2hScanner() {
+export default function P2hScanner({ mb = false }) {
   const router = useRouter();
   const video = useRef(null);
   const stream = useRef(null);
@@ -95,33 +95,33 @@ export default function P2hScanner() {
   }
 
   return (
-    <section className="ck-card p2h-scan">
-      <h2 className="ck-h2">Scan QR unit</h2>
+    <section className={mb ? 'mb-card p2h-scan mbs' : 'ck-card p2h-scan'}>
+      <h2 className={mb ? 'mb-h' : 'ck-h2'}>Scan QR unit</h2>
       {on ? (
         <>
           <div className="p2h-cam">
             <video ref={video} muted playsInline />
             <span className="p2h-frame" aria-hidden="true" />
           </div>
-          <p className="muted small">Arahkan kamera ke QR yang menempel di unit. Form P2H terbuka otomatis.</p>
-          <button type="button" className="ck-btn ghost" onClick={stop}>Tutup kamera</button>
+          <p className={mb ? 'mb-note' : 'muted small'}>Arahkan kamera ke QR yang menempel di unit. Form P2H terbuka otomatis.</p>
+          <button type="button" className={mb ? 'mb-btn ghost block' : 'ck-btn ghost'} onClick={stop}>Tutup kamera</button>
         </>
       ) : (
         <>
           {supported ? (
-            <button type="button" className="ck-btn ck-btn-full" onClick={start}>Buka kamera dan scan QR</button>
+            <button type="button" className={mb ? 'mb-btn block' : 'ck-btn ck-btn-full'} onClick={start}>Buka kamera dan scan QR</button>
           ) : (
-            <p className="ck-banner warn">Browser ini belum mendukung scan di dalam halaman. Buka kamera bawaan HP, arahkan ke QR unit, lalu ketuk tautan yang muncul. Atau ketik kode unit di bawah.</p>
+            <p className={mb ? 'mb-note' : 'ck-banner warn'}>Browser ini belum mendukung scan di dalam halaman. Buka kamera bawaan HP, arahkan ke QR unit, lalu ketuk tautan yang muncul. Atau ketik kode unit di bawah.</p>
           )}
         </>
       )}
-      {err && <p className="ck-err" role="alert">{err}</p>}
+      {err && <p className={mb ? 'mbf-err inline' : 'ck-err'} role="alert">{err}</p>}
       <form className="p2h-kode" onSubmit={lookup}>
-        <label className="ck-field">
+        <label className={mb ? 'mbf-f' : 'ck-field'}>
           <span>Atau ketik kode unit</span>
           <input autoCapitalize="characters" autoComplete="off" placeholder="mis. FL-01" value={kode} onChange={(e) => setKode(e.target.value)} maxLength={40} />
         </label>
-        <button className="ck-btn ghost" disabled={looking}>{looking ? 'Mencari…' : 'Buka form P2H'}</button>
+        <button className={mb ? 'mb-btn ghost block' : 'ck-btn ghost'} disabled={looking}>{looking ? 'Mencari…' : 'Buka form P2H'}</button>
       </form>
     </section>
   );

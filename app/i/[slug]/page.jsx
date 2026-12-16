@@ -5,7 +5,10 @@ import { resolveKategori, KATEGORI } from '@/lib/spip';
 import { jakartaToday, addDays } from '@/lib/format';
 import { monthlyMap } from '@/lib/history';
 import { SLUG_RE } from '@/lib/validate';
+import { headers, cookies } from 'next/headers';
+import { isPhone } from '@/lib/device';
 import Checklist from './Checklist';
+import MInspForm from '@/components/m/MInspForm';
 
 export const dynamic = 'force-dynamic';
 export const fetchCache = 'force-no-store';
@@ -52,8 +55,9 @@ export default async function Page({ params }) {
       : [];
   const today = jakartaToday();
 
+  const Form = isPhone(headers(), cookies()) ? MInspForm : Checklist;
   return (
-    <Checklist
+    <Form
       asset={{
         slug: asset.slug,
         distrik: asset.distrik,

@@ -7,6 +7,15 @@ Dashboard SPIP (Ringkasan, Achievement, Mapping, Temuan) dengan checklist per as
 - Setiap item SPIP menampilkan kategori **Sarana / Prasarana / Instalasi / Peralatan** beserta keterangannya.
 - Data masuk lewat Excel (menu Data & Excel). Setiap aset baru otomatis mendapat link.
 
+## v6.11.0: form P2H dan inspeksi langsung di HP, tanpa halaman Profil
+
+- Link QR P2H (`/p2h/...`) dan QR inspeksi (`/i/...`) yang dibuka di HP kini menampilkan form aplikasi (gelap, tombol Baik / Rusak / N/A per poin, bilah kirim menempel di bawah). Di komputer tampilan lama tetap dipakai.
+- Daftar unit P2H (`/p2h`) di HP juga tampilan aplikasi, lengkap dengan scan QR kamera.
+- `/m/p2h?u=...` dan `/m/inspeksi?a=...` langsung membuka form isian.
+- Halaman Profil dihapus. Tombol keluar ada di Beranda (ikon kanan atas) dan di Aplikasi, petunjuk pasang aplikasi ada di Aplikasi. Dock: Beranda, Aplikasi, Scan P2H, Dashboard, Info.
+- Logo KPP Mining, CISS, ASTO tampil sebagai tiga lencana putih terpisah (komponen `components/m/MBrand.jsx`), ada di Beranda, semua halaman /m, dan form.
+- `app/layout.jsx` memakai `viewportFit: cover` agar teks tidak menabrak status bar saat dibuka dari ikon layar utama.
+
 ## 1. Database (Neon)
 
 1. Buat project di https://neon.tech, salin connection string (`postgresql://...`).

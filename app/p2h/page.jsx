@@ -1,4 +1,7 @@
 import Link from 'next/link';
+import { headers, cookies } from 'next/headers';
+import { isPhone } from '@/lib/device';
+import { FormTop } from '@/components/m/MFormBits';
 import Logos from '@/components/Logos';
 import P2hScanner from '@/components/P2hScanner';
 import { db } from '@/lib/db';
@@ -25,6 +28,37 @@ export default async function Page({ searchParams }) {
     total = (await db().query(`SELECT count(*)::int AS n FROM p2h_unit u WHERE ${cond.join(' AND ')}`, params))[0].n;
   } catch {
     units = [];
+  }
+
+  if (isPhone(headers(), cookies())) {
+    const groups = new Map();
+    units.forEach((u) => { const a = groups.get(u.tpl_key) || []; a.push(u); groups.set(u.tpl_key, a); });
+    return (
+      <div className="mb mbf">
+        <FormTop fallback="/m" />
+        <div className="mbf-body">
+          <header className="mbf-hero">
+            <p className="mbf-kode"><span>Operator</span><b>P2H</b></p>
+            <h1>Pemeriksaan dan Perawatan Harian</h1>
+            <p className="mbf-loc">Lakukan P2H sebelum unit dioperasikan setiap shift.</p>
+          </header>
+          <P2hScanner mb />
+          <form method="get" className="mb-search solo">
+            <input type="search" name="q" defaultValue={q} placeholder="Cari kode unit, lokasi, atau jenis alat" aria-label="Cari unit" maxLength={40} />
+          </form>
+          {units.length === 0 && <p className="mb-empty">{q ? 'Unit tidak ditemukan.' : 'Belum ada unit terdaftar. Hubungi admin.'}</p>}
+          {[...groups.entries()].map(([k, arr]) => (
+            <section key={k} className="mb-card">
+              <h2 className="mb-h">{tplName(k)} <small>{arr.length} unit</small></h2>
+              <div className="mb-pills">
+                {arr.map((u) => <Link key={u.slug} href={`/p2h/${u.slug}`} className="mb-pill"><b>{u.kode}</b>{u.lokasi ? <small>{u.lokasi}</small> : null}</Link>)}
+              </div>
+            </section>
+          ))}
+          {total > units.length && <p className="mb-note">Menampilkan {units.length} dari {total} unit. Persempit pencarian.</p>}
+        </div>
+      </div>
+    );
   }
 
   return (
