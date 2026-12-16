@@ -28,7 +28,7 @@ export async function middleware(req) {
   const ok = await verifyToken(req.cookies.get(COOKIE)?.value);
   if (ok) {
     // HP membuka dashboard lama: arahkan ke tampilan HP, kecuali memilih tampilan komputer.
-    if (path === '/admin' && !req.nextUrl.searchParams.has('full') && MOBILE_UA.test(req.headers.get('user-agent') || '') && req.cookies.get('spip_view')?.value !== 'desktop') {
+    if (process.env.MOBILE_UI !== 'off' && path === '/admin' && !req.nextUrl.searchParams.has('full') && MOBILE_UA.test(req.headers.get('user-agent') || '') && req.cookies.get('spip_view')?.value !== 'desktop') {
       const to = req.nextUrl.clone();
       to.pathname = '/m';
       to.search = '';

@@ -5,6 +5,6 @@ export const dynamic = 'force-dynamic';
 
 export default function Home() {
   const ua = headers().get('user-agent') || '';
-  const hp = /Android|iPhone|iPod|Windows Phone|Mobile/i.test(ua) && cookies().get('spip_view')?.value !== 'desktop';
+  const hp = process.env.MOBILE_UI !== 'off' && /Android|iPhone|iPod|Windows Phone|Mobile/i.test(ua) && cookies().get('spip_view')?.value !== 'desktop';
   redirect(hp ? '/m' : '/admin');
 }
