@@ -40,7 +40,7 @@ export default async function Page({ params }) {
     );
   }
   const today = jakartaToday();
-  const last = await db()`SELECT shift, status, to_char(created_at AT TIME ZONE 'Asia/Jakarta', 'HH24:MI') AS jam
+  const last = await db()`SELECT shift, status, (appr_at IS NOT NULL) AS appr, to_char(created_at AT TIME ZONE 'Asia/Jakarta', 'HH24:MI') AS jam
     FROM p2h_log WHERE unit_id = ${unit.id} AND tanggal = ${today}::date ORDER BY created_at DESC LIMIT 1`;
   const Form = isPhone(headers(), cookies()) ? MP2hForm : P2hForm;
   return (

@@ -4,6 +4,7 @@ import { Fragment, useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import Logos from '@/components/Logos';
 import { P2H_SHIFT, P2H_STATUS, p2hStatus } from '@/lib/p2hTemplates';
+import SignaturePad from '@/components/SignaturePad';
 
 const Svg = ({ children, size = 20 }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{children}</svg>
@@ -36,6 +37,8 @@ export default function P2hForm({ unit, tpl, today, yesterday, todayLog }) {
   const [meter, setMeter] = useState('');
   const [memo, setMemo] = useState('');
   const [declare, setDeclare] = useState(false);
+  const [ttd, setTtd] = useState('');
+  const [padKey, setPadKey] = useState(0);
   const [err, setErr] = useState('');
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState(null);
@@ -80,6 +83,7 @@ export default function P2hForm({ unit, tpl, today, yesterday, todayLog }) {
     if (missing >= 0) return fail(`Masih ada ${total - answered} poin yang belum dijawab.`, `p2h-q-${missing}`);
     const noNote = items.findIndex((_, i) => ans[i].r === 'bad' && (ans[i].n || '').trim().length < 3);
     if (noNote >= 0) return fail('Jelaskan kerusakan pada setiap poin yang berstatus Rusak.', `p2h-q-${noNote}`);
+    if (!ttd) return fail('Tanda tangan pemeriksa wajib diisi.', 'p2h-ttd');
     if (!declare) return fail('Centang pernyataan di bagian bawah.', 'p2h-declare');
 
     setBusy(true);
@@ -88,7 +92,7 @@ export default function P2hForm({ unit, tpl, today, yesterday, todayLog }) {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          slug: unit.slug, nrp: cleanNrp, name: name.trim(), date, shift, meter: meter.trim(), declare: true,
+          slug: unit.slug, nrp: cleanNrp, name: name.trim(), date, shift, meter: meter.trim(), declare: true, ttd,
           items: items.map((_, i) => ({ r: ans[i].r, n: (ans[i].n || '').trim() })),
           notes: memo.trim(),
         }),
@@ -109,7 +113,7 @@ export default function P2hForm({ unit, tpl, today, yesterday, todayLog }) {
   }
 
   function again() {
-    setDone(null); setAns({}); setMemo(''); setDeclare(false); setErr(''); setMeter('');
+    setDone(null); setAns({}); setMemo(''); setDeclare(false); setErr(''); setMeter(''); setTtd(''); setPadKey((k) => k + 1);
     window.scrollTo({ top: 0 });
   }
 
@@ -126,8 +130,8 @@ export default function P2hForm({ unit, tpl, today, yesterday, todayLog }) {
           <h1 className="ck-title">{tpl.name}</h1>
           <p className="ck-loc"><IcPin /> {unit.lokasi || 'Lokasi belum diisi'}</p>
           {todayLog && (
-            <p className={`ck-status ${todayLog.status === 'layak' ? 'is-done' : 'is-todo'}`}>
-              P2H hari ini sudah tercatat ({todayLog.shift}, {todayLog.jam}): {P2H_STATUS[todayLog.status]?.label}
+            <p className={`ck-status ${todayLog.appr && todayLog.status === 'layak' ? 'is-done' : 'is-todo'}`}>
+              P2H hari ini sudah tercatat ({todayLog.shift}, {todayLog.jam}): {P2H_STATUS[todayLog.status]?.label}{todayLog.appr ? ', sudah disetujui atasan' : ' · BELUM DISETUJUI ATASAN'}
             </p>
           )}
           <p className="p2h-back"><Link href="/p2h">Ganti unit</Link></p>
@@ -153,6 +157,7 @@ export default function P2hForm({ unit, tpl, today, yesterday, todayLog }) {
               <div><dt>NRP</dt><dd>{done.nrp}</dd></div>
               {tpl.meter ? <div><dt>{tpl.meter}</dt><dd>{done.meter || '–'}</dd></div> : null}
             </dl>
+            <p className="p2h-appr-wait"><b>Belum disetujui atasan.</b> Status P2H ini tetap merah sampai atasan melakukan approval dengan tanda tangan digital.</p>
             <button type="button" className="ck-btn ghost" onClick={again}>Isi P2H lagi</button>
           </section>
         ) : (
@@ -262,6 +267,7 @@ export default function P2hForm({ unit, tpl, today, yesterday, todayLog }) {
                 <span>Catatan umum (opsional)</span>
                 <textarea rows={3} maxLength={500} placeholder="Catatan tambahan, mis. unit sudah dilaporkan ke pengawas" value={memo} onChange={(e) => setMemo(e.target.value)} />
               </label>
+              <div id="p2h-ttd"><SignaturePad key={padKey} label="Tanda tangan pemeriksa" onChange={setTtd} /></div>
               <label id="p2h-declare" className="p2h-declare">
                 <input type="checkbox" checked={declare} onChange={(e) => setDeclare(e.target.checked)} />
                 <span>Saya menyatakan sudah memeriksa unit ini secara langsung dan hasil di atas benar.</span>

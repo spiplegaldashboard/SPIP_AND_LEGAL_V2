@@ -44,6 +44,14 @@ export async function register() {
       items JSONB NOT NULL DEFAULT '[]'::jsonb, catatan TEXT NOT NULL DEFAULT '', created_at TIMESTAMPTZ NOT NULL DEFAULT now())`);
     await sql.query('CREATE INDEX IF NOT EXISTS p2h_log_unit_idx ON p2h_log (unit_id, tanggal DESC)');
     await sql.query('CREATE INDEX IF NOT EXISTS p2h_log_tgl_idx ON p2h_log (tanggal)');
+    await sql.query("ALTER TABLE p2h_log ADD COLUMN IF NOT EXISTS ttd_operator TEXT NOT NULL DEFAULT ''");
+    await sql.query("ALTER TABLE p2h_log ADD COLUMN IF NOT EXISTS appr_at TIMESTAMPTZ");
+    await sql.query("ALTER TABLE p2h_log ADD COLUMN IF NOT EXISTS appr_nrp TEXT NOT NULL DEFAULT ''");
+    await sql.query("ALTER TABLE p2h_log ADD COLUMN IF NOT EXISTS appr_nama TEXT NOT NULL DEFAULT ''");
+    await sql.query("ALTER TABLE p2h_log ADD COLUMN IF NOT EXISTS appr_jabatan TEXT NOT NULL DEFAULT ''");
+    await sql.query("ALTER TABLE p2h_log ADD COLUMN IF NOT EXISTS appr_ttd TEXT NOT NULL DEFAULT ''");
+    await sql.query("ALTER TABLE p2h_log ADD COLUMN IF NOT EXISTS appr_catatan TEXT NOT NULL DEFAULT ''");
+    await sql.query("CREATE INDEX IF NOT EXISTS p2h_log_appr_idx ON p2h_log (created_at DESC) WHERE appr_at IS NULL");
     await sql.query(`CREATE TABLE IF NOT EXISTS p2h_finding_log (
       id BIGSERIAL PRIMARY KEY, fid TEXT NOT NULL, unit_id BIGINT NOT NULL REFERENCES p2h_unit(id) ON DELETE CASCADE,
       status TEXT NOT NULL, logged_on DATE NOT NULL, nrp TEXT NOT NULL DEFAULT '', name TEXT NOT NULL DEFAULT '',

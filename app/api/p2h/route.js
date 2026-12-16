@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { db } from '@/lib/db';
 import { P2H_SHIFT, p2hStatus, p2hTemplate } from '@/lib/p2hTemplates';
 import { addDays, isDate, jakartaToday } from '@/lib/format';
-import { NRP_RE, SLUG_RE, cleanNrp, cleanText } from '@/lib/validate';
+import { NRP_RE, SLUG_RE, cleanNrp, cleanSignature, cleanText } from '@/lib/validate';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -34,6 +34,8 @@ export async function POST(req) {
   if (!NRP_RE.test(nrp)) return bad('NRP tidak valid. Gunakan 4 sampai 15 huruf atau angka.');
   if (nama.length < 2) return bad('Nama operator wajib diisi.');
   if (!P2H_SHIFT.includes(shift)) return bad('Pilih shift.');
+  const ttd = cleanSignature(body.ttd);
+  if (!ttd) return bad('Tanda tangan pemeriksa wajib diisi.');
   if (body.declare !== true) return bad('Centang pernyataan bahwa pemeriksaan sudah dilakukan dengan benar.');
   const today = jakartaToday();
   if (!isDate(date) || date > today || date < addDays(today, -1)) return bad('Tanggal P2H harus hari ini (atau kemarin untuk shift malam).');
@@ -62,8 +64,8 @@ export async function POST(req) {
   const dup = await sql`SELECT 1 FROM p2h_log WHERE unit_id = ${unit.id} AND nrp = ${nrp} AND created_at > now() - interval '30 seconds'`;
   if (dup.length) return bad('P2H yang sama baru saja tersimpan.', 429);
 
-  const ins = await sql`INSERT INTO p2h_log (unit_id, tanggal, shift, nrp, nama, meter, tpl_key, status, items, catatan)
-    VALUES (${unit.id}, ${date}::date, ${shift}, ${nrp}, ${nama}, ${meter}, ${tpl.key}, ${status}, ${JSON.stringify(items)}::jsonb, ${catatan})
+  const ins = await sql`INSERT INTO p2h_log (unit_id, tanggal, shift, nrp, nama, meter, tpl_key, status, items, catatan, ttd_operator)
+    VALUES (${unit.id}, ${date}::date, ${shift}, ${nrp}, ${nama}, ${meter}, ${tpl.key}, ${status}, ${JSON.stringify(items)}::jsonb, ${catatan}, ${ttd})
     RETURNING id`;
   const rusak = items.filter((x) => x.r === 'bad').length;
   return NextResponse.json({ ok: true, id: ins[0].id, status, rusak });

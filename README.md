@@ -7,6 +7,16 @@ Dashboard SPIP (Ringkasan, Achievement, Mapping, Temuan) dengan checklist per as
 - Setiap item SPIP menampilkan kategori **Sarana / Prasarana / Instalasi / Peralatan** beserta keterangannya.
 - Data masuk lewat Excel (menu Data & Excel). Setiap aset baru otomatis mendapat link.
 
+## v6.12.0: P2H oil trap, tanda tangan, approval atasan, riwayat harian
+
+- Jenis alat baru **Oil Trap (Oil Water Separator)** dengan 19 poin P2H (bak, kondisi air dan oli, penanganan oli bekas B3, keselamatan area). Daftarkan unitnya di Unit dan QR P2H. Poin dan dasar hukum perlu ditelaah HSE sebelum dipakai resmi.
+- Form P2H (komputer dan HP) kini wajib **tanda tangan pemeriksa** (digambar di layar).
+- **Approval atasan**: di `/admin/p2h/f/ID` (komputer) atau menu **Approval P2H** di HP (`/m/approval`). Atasan mengisi NRP, nama, jabatan, lalu tanda tangan. Memakai login saja, tidak perlu kata sandi edit. NRP atasan tidak boleh sama dengan pemeriksa.
+- Selama belum disetujui, status P2H **merah** ("Belum disetujui atasan") di papan, riwayat, dan form; hasil pemeriksaan tampil kecil di bawahnya. Setelah disetujui kembali ke warna hasilnya. Filter dan kotak "Menunggu approval" tersedia di papan.
+- Form cetak memuat tanda tangan pemeriksa dan atasan.
+- **Riwayat P2H harian**: tabel unit x tanggal 1 sampai 31 per bulan (pilih Bulan riwayat), sel berwarna dan bisa diketuk.
+- Kolom baru di `p2h_log` dibuat otomatis saat aplikasi mulai (atau jalankan `db/migrations/013-p2h-approval.sql`).
+
 ## v6.11.0: form P2H dan inspeksi langsung di HP, tanpa halaman Profil
 
 - Link QR P2H (`/p2h/...`) dan QR inspeksi (`/i/...`) yang dibuka di HP kini menampilkan form aplikasi (gelap, tombol Baik / Rusak / N/A per poin, bilah kirim menempel di bawah). Di komputer tampilan lama tetap dipakai.

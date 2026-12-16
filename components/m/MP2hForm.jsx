@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import { P2H_SHIFT, P2H_STATUS, p2hStatus } from '@/lib/p2hTemplates';
+import SignaturePad from '@/components/SignaturePad';
 import { FormTop, Seg, SubmitBar, Summary, IcCheck, IcAlert, IcMinus, IcPin, fmtD } from './MFormBits';
 
 const OPTS = [
@@ -21,6 +22,8 @@ export default function MP2hForm({ unit, tpl, today, yesterday, todayLog }) {
   const [meter, setMeter] = useState('');
   const [memo, setMemo] = useState('');
   const [declare, setDeclare] = useState(false);
+  const [ttd, setTtd] = useState('');
+  const [padKey, setPadKey] = useState(0);
   const [err, setErr] = useState('');
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState(null);
@@ -73,6 +76,7 @@ export default function MP2hForm({ unit, tpl, today, yesterday, todayLog }) {
     if (missing >= 0) return fail(`Masih ada ${total - answered} poin yang belum dijawab.`, `p2h-q-${missing}`);
     const noNote = items.findIndex((_, i) => ans[i].r === 'bad' && (ans[i].n || '').trim().length < 3);
     if (noNote >= 0) return fail('Jelaskan kerusakan pada setiap poin yang berstatus Rusak.', `p2h-q-${noNote}`);
+    if (!ttd) return fail('Tanda tangan pemeriksa wajib diisi.', 'p2h-ttd');
     if (!declare) return fail('Centang pernyataan di bagian bawah.', 'p2h-declare');
 
     setBusy(true);
@@ -81,7 +85,7 @@ export default function MP2hForm({ unit, tpl, today, yesterday, todayLog }) {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          slug: unit.slug, nrp: cleanNrp, name: name.trim(), date, shift, meter: meter.trim(), declare: true,
+          slug: unit.slug, nrp: cleanNrp, name: name.trim(), date, shift, meter: meter.trim(), declare: true, ttd,
           items: items.map((_, i) => ({ r: ans[i].r, n: (ans[i].n || '').trim() })),
           notes: memo.trim(),
         }),
@@ -102,7 +106,7 @@ export default function MP2hForm({ unit, tpl, today, yesterday, todayLog }) {
   }
 
   function again() {
-    setDone(null); setAns({}); setMemo(''); setDeclare(false); setErr(''); setMeter('');
+    setDone(null); setAns({}); setMemo(''); setDeclare(false); setErr(''); setMeter(''); setTtd(''); setPadKey((k) => k + 1);
     window.scrollTo({ top: 0 });
   }
 
@@ -118,8 +122,8 @@ export default function MP2hForm({ unit, tpl, today, yesterday, todayLog }) {
           <h1>{tpl.name}</h1>
           <p className="mbf-loc"><IcPin /> {unit.lokasi || 'Lokasi belum diisi'}</p>
           {todayLog && (
-            <p className={`mbf-pill ${todayLog.status === 'layak' ? 'ok' : 'warn'}`}>
-              P2H hari ini sudah tercatat · {todayLog.shift}, {todayLog.jam} · {P2H_STATUS[todayLog.status]?.label}
+            <p className={`mbf-pill ${todayLog.appr ? (todayLog.status === 'layak' ? 'ok' : 'warn') : 'red'}`}>
+              P2H hari ini tercatat · {todayLog.shift}, {todayLog.jam} · {todayLog.appr ? P2H_STATUS[todayLog.status]?.label : 'Belum disetujui atasan'}
             </p>
           )}
         </header>
@@ -145,6 +149,7 @@ export default function MP2hForm({ unit, tpl, today, yesterday, todayLog }) {
               ['NRP', done.nrp],
               tpl.meter ? [tpl.meter, done.meter || '–'] : ['', null],
             ]} />
+            <p className="mbf-appr-wait"><b>Belum disetujui atasan.</b> Status P2H ini tetap merah sampai atasan approve dengan tanda tangan digital.</p>
             <button type="button" className="mb-btn block" onClick={again}>Isi P2H lagi</button>
             <a href="/p2h" className="mb-btn ghost block">Pilih unit lain</a>
           </section>
@@ -216,6 +221,7 @@ export default function MP2hForm({ unit, tpl, today, yesterday, todayLog }) {
               <label className="mbf-f"><span>Catatan umum (opsional)</span>
                 <textarea rows={3} maxLength={500} placeholder="mis. unit sudah dilaporkan ke pengawas" value={memo} onChange={(e) => setMemo(e.target.value)} />
               </label>
+              <div id="p2h-ttd"><SignaturePad key={padKey} dark label="Tanda tangan pemeriksa" onChange={setTtd} /></div>
               <label id="p2h-declare" className={`mbf-declare${declare ? ' on' : ''}`}>
                 <input type="checkbox" checked={declare} onChange={(e) => setDeclare(e.target.checked)} />
                 <i aria-hidden="true"><IcCheck size={16} /></i>

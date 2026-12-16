@@ -2,8 +2,9 @@ import Link from 'next/link';
 import AutoFilter from '@/components/AutoFilter';
 import P2hTabs from '@/components/P2hTabs';
 import { jakartaToday, fmtDate } from '@/lib/format';
-import { loadBoard, loadHistory, p2hParams, tplName } from '@/lib/p2h';
-import { P2H_STATUS, P2H_TEMPLATES } from '@/lib/p2hTemplates';
+import { loadBoard, loadHistory, loadMonthGrid, p2hParams, tplName } from '@/lib/p2h';
+import MonthGrid from '@/components/P2hMonthGrid';
+import { P2H_STATUS, P2H_TEMPLATES, p2hShown } from '@/lib/p2hTemplates';
 import { db } from '@/lib/db';
 import { qs } from '@/lib/qs';
 
@@ -12,18 +13,26 @@ export const fetchCache = 'force-no-store';
 export const revalidate = 0;
 export const metadata = { title: 'Hasil P2H' };
 
-const pill = (s) => {
+// Merah sampai atasan approve. Hasil pemeriksaan tampil kecil di bawahnya.
+const pill = (s, appr) => {
   if (s === 'belum') return <span className="pill bad">Belum P2H</span>;
-  const m = P2H_STATUS[s];
-  return <span className={`pill ${m.cls}`}>{m.label}</span>;
+  const m = p2hShown(s, appr);
+  return (
+    <>
+      <span className={`pill ${m.cls}`}>{m.label}</span>
+      {!appr ? <><br /><span className="muted small">{P2H_STATUS[s].label}</span></> : null}
+    </>
+  );
 };
 
 export default async function Page({ searchParams }) {
   const p = p2hParams(searchParams || {});
   const today = jakartaToday();
   const day = p.tgl || today;
-  let board = { rows: [], kpi: { total: 0, sudah: 0, belum: 0, layak: 0, catatan: 0, tidak: 0 } };
+  let board = { rows: [], kpi: { total: 0, sudah: 0, belum: 0, layak: 0, catatan: 0, tidak: 0, belumAppr: 0 } };
   let hist = [];
+  let grid = null;
+  const bln = p.bln || today.slice(0, 7);
   let unit = null;
   let setupErr = false;
   try {
@@ -32,9 +41,9 @@ export default async function Page({ searchParams }) {
       unit = ur[0] || null;
       hist = hh;
     } else {
-      [board, hist] = await Promise.all([
+      [board, grid] = await Promise.all([
         loadBoard({ tgl: day, j: p.j, h: p.h, q: p.q }),
-        loadHistory({ tgl: p.tgl, j: p.j, h: p.h, q: p.q, limit: 100 }),
+        loadMonthGrid({ bln, j: p.j, q: p.q }),
       ]);
     }
   } catch (e) {
@@ -82,8 +91,10 @@ export default async function Page({ searchParams }) {
                   <option value="layak">Layak operasi</option>
                   <option value="catatan">Layak dengan catatan</option>
                   <option value="tidak_layak">Tidak layak operasi</option>
+                  <option value="appr">Belum disetujui atasan</option>
                 </select>
               </label>
+              <label className="field"><span>Bulan riwayat</span><input type="month" name="bln" defaultValue={bln} max={today.slice(0, 7)} /></label>
               <label className="field"><span>Cari</span><input type="search" name="q" defaultValue={p.q} placeholder="kode unit, lokasi, operator…" /></label>
             </div>
             <AutoFilter />
@@ -96,6 +107,7 @@ export default async function Page({ searchParams }) {
             <div className="tile" style={{ '--tc': 'var(--c-belum)' }}><div className="tile-l">Belum P2H</div><div className="tile-v">{k.belum}</div><div className="tile-s">perlu dihubungi</div></div>
             <div className="tile" style={{ '--tc': '#f59e0b' }}><div className="tile-l">Layak dengan catatan</div><div className="tile-v">{k.catatan}</div><div className="tile-s">ada poin rusak ringan</div></div>
             <div className="tile" style={{ '--tc': '#c62828' }}><div className="tile-l">Tidak layak operasi</div><div className="tile-v">{k.tidak}</div><div className="tile-s">poin kritis rusak</div></div>
+            <Link href="/admin/p2h?h=appr" className="tile" style={{ '--tc': '#b91c1c' }}><div className="tile-l">Menunggu approval</div><div className="tile-v">{k.belumAppr}</div><div className="tile-s">belum ditandatangani atasan</div></Link>
           </section>
 
           <h2 className="sec">Status unit {fmtDate(day)}</h2>
@@ -111,7 +123,7 @@ export default async function Page({ searchParams }) {
                       <td className="l nowrap"><b>{r.kode}</b></td>
                       <td className="l">{tplName(r.tpl_key)}</td>
                       <td className="l">{r.lokasi || '–'}</td>
-                      <td>{pill(r.status)}</td>
+                      <td>{pill(r.status, r.appr)}</td>
                       <td className="l">{r.nama ? <b>{r.nama}</b> : '–'}</td>
                       <td className="nowrap">{r.nrp || '–'}</td>
                       <td className="nowrap">{r.meter || '–'}</td>
@@ -131,8 +143,8 @@ export default async function Page({ searchParams }) {
             <div className="card empty"><p className="muted">Belum ada unit P2H. Daftarkan unit di tab <Link href="/admin/p2h/unit">Unit dan QR P2H</Link>.</p></div>
           )}
 
-          <h2 className="sec">Riwayat P2H {p.tgl ? fmtDate(p.tgl) : '(100 terbaru)'}</h2>
-          <HistoryTable rows={hist} showUnit />
+          <h2 className="sec">Riwayat P2H harian</h2>
+          {grid && <MonthGrid grid={grid} bln={bln} j={p.j} q={p.q} today={today} />}
         </>
       )}
     </>
@@ -157,7 +169,7 @@ function HistoryTable({ rows, showUnit }) {
               <td className="l"><b>{r.nama}</b></td>
               <td className="nowrap">{r.nrp}</td>
               <td className="nowrap">{r.meter || '–'}</td>
-              <td>{pill(r.status)}</td>
+              <td>{pill(r.status, r.appr)}</td>
               <td>{r.rusak}</td>
               <td className="l">{r.catatan || '–'}</td>
               <td className="nowrap"><Link className="btn sm" href={`/admin/p2h/f/${r.id}`}>Form</Link></td>

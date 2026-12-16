@@ -3,6 +3,7 @@ const P = {
   uji: <><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6l8-3z" /><path d="M8.5 12l2.5 2.5 4.5-5" /></>,
   kal: <><circle cx="12" cy="13" r="8" /><path d="M12 13l3.5-3.5M12 5V3M9 3h6" /></>,
   p2h: <><rect x="3" y="9" width="18" height="8" rx="2" /><circle cx="7.5" cy="17.5" r="1.5" /><circle cx="16.5" cy="17.5" r="1.5" /><path d="M7 9V5h6l2 4M11 5v4" /></>,
+  ttd: <><path d="M4 20h16" /><path d="M5 16c2-5 4-9 6-9 2 0 0 6 2 6s2-3 4-3" /><path d="M15 4l3 3" /></>,
   rec: <><path d="M4 13l2-5a2 2 0 0 1 2-1h8a2 2 0 0 1 2 1l2 5v4H4z" /><circle cx="8" cy="17" r="1.5" /><circle cx="16" cy="17" r="1.5" /><path d="M9 11l2 2 4-4" /></>,
   ins: <><path d="M9 4h6a1 1 0 0 1 1 1v1H8V5a1 1 0 0 1 1-1z" /><path d="M8 6H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-2" /><path d="M8.5 13l2 2 4-4" /></>,
   tem: <><path d="M12 3l10 18H2L12 3z" /><path d="M12 10v4M12 17.5v.01" /></>,
