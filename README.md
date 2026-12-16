@@ -278,6 +278,7 @@ Login memakai tata letak dua panel: panel teal melengkung dengan logo, judul apl
 - **Pasang di iOS dan Android** (PWA, bukan lewat App Store/Play Store): Android lewat tombol "Pasang aplikasi" di Profil; iOS lewat Safari > Bagikan > Tambah ke Layar Utama. Berkas: `app/manifest.js`, `public/sw.js`, `public/icons/*`.
 - Halaman lama (Temuan, Achievement, Dashboard, Riwayat, Mapping, Data & Excel) tetap bisa dibuka dari menu Aplikasi. "Pakai tampilan komputer" di Profil memaksa tampilan lama; `/api/view?mode=hp` kembali ke tampilan HP.
 - Jika `/m` bermasalah, isi Environment Variable `MOBILE_UI` = `off` lalu redeploy: HP kembali memakai tampilan lama.
+- **Dashboard HP** (`/m/dashboard`): capaian inspeksi total dan per kategori, ketuk kategori untuk melihat per jenis. Tombol Dashboard di menu HP kini membuka halaman ini.
 - Tidak ada migrasi database.
 
 ## v6.9.2 — Kata sandi edit terpisah, menu HP gaya super-app
