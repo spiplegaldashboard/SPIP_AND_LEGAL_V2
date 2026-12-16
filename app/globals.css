@@ -1441,3 +1441,4 @@ body:has(.mb) { background: #06120f; background-image: none; }
 .mbs .p2h-kode { display: grid; gap: 10px; margin-top: 8px; }
 .mbs { display: grid; gap: 12px; }
 .mb-h small { white-space: nowrap; flex: none; }
+.mb-ok { color: #86efac; } .mb-todo { color: #fcd34d; }
