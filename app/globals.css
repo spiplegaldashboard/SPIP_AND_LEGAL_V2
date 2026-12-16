@@ -1290,11 +1290,3 @@ body:has(.mb) { background: #06120f; background-image: none; }
 @keyframes mb-sh { to { background-position: -200% 0; } }
 @media print { .mb-dock { display: none; } }
 .mb-card > .mb-note { margin-top: 12px; }
-.mb-bar { height: 10px; border-radius: 99px; background: rgba(255, 255, 255, 0.08); overflow: hidden; }
-.mb-bar i { display: block; height: 100%; border-radius: 99px; }
-.mb-bar i.ok { background: #4ade80; } .mb-bar i.soon { background: #fbbf24; } .mb-bar i.exp { background: #f87171; }
-.mb-big { display: grid; gap: 10px; padding: 18px 18px 16px; }
-.mb-big > small { color: var(--mb-mut); font-size: 13px; }
-.mb-big > b { font-family: var(--font-head), system-ui, sans-serif; font-size: 44px; line-height: 1; }
-.mb-big > b.ok { color: #4ade80; } .mb-big > b.soon { color: #fbbf24; } .mb-big > b.exp { color: #f87171; }
-.mb-sw { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; }
