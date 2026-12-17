@@ -228,7 +228,7 @@ function UnitMonthTable({ rows, bln, today, unit }) {
                     <td>{r.shift || '–'}</td>
                     <td>{r.jam || '–'}</td>
                     <td>{r.rusak}</td>
-                    <td className="nowrap"><Link className="btn sm" href={`/admin/p2h/f/${r.id}`}>Form</Link></td>
+                    <td className="nowrap"><Link className="btn sm" href={`/admin/p2h/f/${r.id}`}>Form</Link>{' '}<Link className="btn sm" href={`/admin/p2h/ubah?id=${r.id}`}>Ubah</Link></td>
                   </>
                 ) : (
                   <>

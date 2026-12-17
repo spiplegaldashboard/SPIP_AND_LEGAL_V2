@@ -7,6 +7,13 @@ Dashboard SPIP (Ringkasan, Achievement, Mapping, Temuan) dengan checklist per as
 - Setiap item SPIP menampilkan kategori **Sarana / Prasarana / Instalasi / Peralatan** beserta keterangannya.
 - Data masuk lewat Excel (menu Data & Excel). Setiap aset baru otomatis mendapat link.
 
+## v6.13.0: kelola data P2H, impor Excel hasil P2H, tanggal inspeksi di grid
+
+- Admin (kata sandi edit) bisa **ubah** dan **hapus** hasil P2H: `/admin/p2h/data` (daftar per bulan, Ubah, Hapus) dan `/admin/p2h/ubah?id=`. Mengganti unit otomatis mengganti checklist sesuai jenis alat unit.
+- Impor / update Excel hasil P2H (kolom: Tanggal, Shift, Kode unit, Nama operator, NRP, HM, No. poin rusak, Catatan). Unduhan "Riwayat P2H" kini memuat kolom No. poin rusak sehingga bisa diedit lalu diimpor ulang. Kunci pembaruan: unit + tanggal + shift + NRP.
+- API `/api/admin/p2h-record` (PUT ubah, DELETE hapus, POST impor).
+- Halaman Riwayat inspeksi: sel bulan menampilkan **tanggal inspeksi** (dd/mm) menggantikan centang hijau; kolom "Riwayat tanggal inspeksi" dihapus.
+
 ## v6.12.1: label operator, link riwayat, logo cetak, riwayat sebulan
 
 - Tanda tangan di form P2H diberi label **operator** (komputer dan HP).

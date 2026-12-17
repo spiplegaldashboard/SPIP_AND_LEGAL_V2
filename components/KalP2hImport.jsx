@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import * as XLSX from 'xlsx';
 import { KAL_JENIS } from '@/lib/kalibrasiShared';
 import { P2H_TEMPLATES } from '@/lib/p2hTemplates';
-import { parseKalibrasi, parseP2h } from '@/lib/excelRows';
+import { parseKalibrasi, parseP2h, parseHasilP2h } from '@/lib/excelRows';
 import { jakartaToday } from '@/lib/format';
 
 const txt = (v) => String(v ?? '').replace(/\s+/g, ' ').trim();
@@ -235,6 +235,90 @@ export function P2hExcelImport({ kodes = [] }) {
         <summary className="muted small">Jenis alat yang dikenal ({P2H_TEMPLATES.length})</summary>
         <p className="muted small">{P2H_TEMPLATES.map((t) => t.name).join(', ')}</p>
       </details>
+    </div>
+  );
+}
+
+// Impor / update hasil P2H dari Excel. Checklist disusun otomatis dari jenis alat unit; kolom "No. poin rusak" berisi nomor poin, dipisah koma.
+export function P2hHasilImport({ kodes = [] }) {
+  const router = useRouter();
+  const ref = useRef(null);
+  const [rows, setRows] = useState([]);
+  const [fname, setFname] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState({ type: '', text: '' });
+  const [prog, setProg] = useState('');
+  const today = jakartaToday();
+
+  async function onFile(e) {
+    const f = e.target.files && e.target.files[0];
+    e.target.value = '';
+    if (!f) return;
+    setBusy(true); setMsg({ type: '', text: '' });
+    try {
+      const wb = XLSX.read(await f.arrayBuffer(), { type: 'array', cellDates: false });
+      const ev = parseHasilP2h(sheetsOf(wb), kodes, today);
+      if (!ev.length) { setRows([]); setFname(''); setMsg({ type: 'err', text: 'Kolom Kode unit, Tanggal, Nama operator, dan NRP tidak ditemukan. Pakai template hasil P2H atau hasil unduhan Excel P2H.' }); setBusy(false); return; }
+      setRows(ev); setFname(f.name);
+      setMsg({ type: 'ok', text: `${ev.length} baris dibaca. Periksa pratinjau, lalu simpan.` });
+    } catch {
+      setMsg({ type: 'err', text: 'File tidak bisa dibaca. Pakai .xlsx atau .xls.' });
+    }
+    setBusy(false);
+  }
+
+  const ok = rows.filter((r) => r.kind === 'ok');
+  async function save() {
+    setBusy(true); setMsg({ type: '', text: '' });
+    let added = 0; let updated = 0; const errs = [];
+    try {
+      for (let i = 0; i < ok.length; i += 200) {
+        setProg(`Menyimpan ${Math.min(i + 200, ok.length)} dari ${ok.length} baris…`);
+        const { ok: good, d } = await post('/api/admin/p2h-record', { rows: ok.slice(i, i + 200) });
+        if (!good) throw new Error(d.error || 'Gagal menyimpan.');
+        added += d.added || 0; updated += d.updated || 0; (d.errors || []).forEach((x) => errs.push(x));
+      }
+      setProg('');
+      setMsg({ type: errs.length ? 'err' : 'ok', text: `${added} P2H ditambahkan, ${updated} diperbarui.${errs.length ? ` Dilewati: ${errs.slice(0, 3).join(' ')}` : ''}` });
+      setRows([]); setFname('');
+      router.refresh();
+    } catch (e) {
+      setProg('');
+      setMsg({ type: 'err', text: e.message });
+    }
+    setBusy(false);
+  }
+
+  return (
+    <div>
+      <div className="row">
+        <button type="button" className="btn primary" disabled={busy} onClick={() => ref.current && ref.current.click()}>Pilih file Excel hasil P2H</button>
+        <input ref={ref} type="file" accept=".xlsx,.xls" hidden onChange={onFile} />
+        {fname && <span className="muted small">{fname}</span>}
+      </div>
+      <Msg msg={msg} prog={prog} />
+      {rows.length > 0 && (
+        <>
+          <div className="tscroll" style={{ maxHeight: 280 }}>
+            <table className="gt-fit">
+              <thead><tr><th>Baris</th><th className="l">Unit</th><th>Tanggal</th><th>Shift</th><th className="l">Operator</th><th>NRP</th><th>HM</th><th className="l">Hasil</th></tr></thead>
+              <tbody>
+                {rows.slice(0, 200).map((r) => (
+                  <tr key={r.n}>
+                    <td>{r.n}</td><td className="l"><b>{r.kode}</b></td><td>{fd(r.tanggal)}</td><td>{r.shift || '–'}</td><td className="l">{r.nama}</td><td>{r.nrp}</td><td>{r.meter || '–'}</td>
+                    <td className="l"><span className={`pill ${r.kind === 'ok' ? 'ok' : 'bad'}`}>{r.why}</span></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <div className="row" style={{ marginTop: 8 }}>
+            <button type="button" className="btn primary" disabled={busy || !ok.length} onClick={save}>Simpan {ok.length} baris</button>
+            <button type="button" className="btn" disabled={busy} onClick={() => { setRows([]); setFname(''); }}>Batal</button>
+            {rows.length - ok.length > 0 && <span className="muted small">{rows.length - ok.length} baris bermasalah dilewati</span>}
+          </div>
+        </>
+      )}
     </div>
   );
 }

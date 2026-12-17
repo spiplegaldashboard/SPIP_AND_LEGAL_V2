@@ -16,7 +16,7 @@ export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 export const maxDuration = 60;
 
-const LOCKED = new Set(['assets', 'template', 'ujiriksa', 'ujiriksa-template', 'sertifikat', 'recom', 'achievement', 'riwayat', 'temuan', 'p2h', 'kalibrasi', 'kalibrasi-template', 'p2h-template']);
+const LOCKED = new Set(['assets', 'template', 'ujiriksa', 'ujiriksa-template', 'sertifikat', 'recom', 'achievement', 'riwayat', 'temuan', 'p2h', 'kalibrasi', 'kalibrasi-template', 'p2h-template', 'p2h-hasil-template']);
 
 const HEAD = ['No.', 'Distrik', 'Dept', 'Kategori SPIP', 'Jenis', 'Detail Jenis', 'Lokasi', 'Kode Unit', 'Periode', 'Start Date', 'End Date', 'Is Active', 'Is Plan', 'First Inspection', 'Last Inspection', 'Ada Temuan', 'Sudah Follow Up', 'Link Checklist'];
 
@@ -219,6 +219,15 @@ export async function GET(req) {
     ];
     XLSX.utils.book_append_sheet(wb, sheet(guide, [30, 100, 22]), 'Petunjuk');
     return file(wb, 'template-kalibrasi.xlsx');
+  }
+
+  if (type === 'p2h-hasil-template') {
+    const head = ['Tanggal', 'Shift', 'Kode unit', 'Nama operator', 'NRP', 'HM / jam kerja', 'No. poin rusak', 'Catatan'];
+    const ex = [['01/12/2026', 'Shift 1', 'FR0922', 'Contoh Operator', 'A12345', '1250', '', 'contoh, hapus baris ini'], ['01/12/2026', 'Shift 2', 'CT0053', 'Contoh Operator', 'A12345', '830', '3,7', 'Rem bocor, klakson mati']];
+    XLSX.utils.book_append_sheet(wb, sheet([head, ...ex], [12, 10, 14, 24, 12, 14, 16, 36]), 'Hasil P2H');
+    const guide = [['Kolom', 'Isi', 'Wajib'], ['Tanggal', 'dd/mm/yyyy, tidak boleh melewati hari ini.', 'Ya'], ['Shift', 'Shift 1 atau Shift 2.', 'Ya'], ['Kode unit', 'Harus sudah terdaftar di Unit dan QR P2H. Checklist otomatis mengikuti jenis alat unit.', 'Ya'], ['Nama operator, NRP', 'NRP 4 sampai 15 huruf atau angka.', 'Ya'], ['HM / jam kerja', 'Angka. Wajib untuk jenis alat yang memakai HM.', 'Sesuai alat'], ['No. poin rusak', 'Nomor poin di checklist unit, dipisah koma (contoh 3,7). Kosong = semua poin Baik.', 'Opsional'], ['Catatan', 'Keterangan kerusakan. Dipakai untuk poin rusak.', 'Disarankan'], ['Pembaruan', 'Baris dengan unit, tanggal, shift, dan NRP yang sama memperbarui P2H yang sudah ada.', '']];
+    XLSX.utils.book_append_sheet(wb, sheet(guide, [20, 110, 14]), 'Petunjuk');
+    return file(wb, 'template-hasil-p2h.xlsx');
   }
 
   if (type === 'p2h-template') {

@@ -76,7 +76,7 @@ export default async function Page({ searchParams }) {
       </FilterForm>
 
       <p className="muted small rw-legend">
-        <span className="rw-cell ok">✓</span> sudah diinspeksi <span className="rw-cell tem">!</span> ada temuan <span className="rw-cell no">–</span> belum diinspeksi <span className="rw-cell fut">·</span> belum waktunya · {fmt(total)} unit
+        <span className="rw-cell ok dt">10/12</span> tanggal inspeksi (terakhir di bulan itu) <span className="rw-cell tem dt">10/12</span> ada temuan <span className="rw-cell no">–</span> belum diinspeksi <span className="rw-cell fut">·</span> belum waktunya · {fmt(total)} unit
       </p>
 
       <div className="tscroll">
@@ -88,7 +88,6 @@ export default async function Page({ searchParams }) {
               <th className="l">Lokasi</th>
               {MONTHS.map((m) => <th key={m} className="c">{m}</th>)}
               <th>Bulan</th>
-              <th className="l">Riwayat tanggal inspeksi</th>
               <th>Detail</th>
             </tr>
           </thead>
@@ -96,6 +95,8 @@ export default async function Page({ searchParams }) {
             {rows.map((r) => {
               const m = months[r.id];
               const n = m.filter(Boolean).length;
+              const dm = {};
+              dates[r.id].forEach((x) => { const i = Number(x.d.slice(5, 7)) - 1; (dm[i] ||= []).push(x); });
               return (
                 <tr key={r.slug}>
                   <td className="l nowrap"><strong>{r.kode_aset || <span className="muted">–</span>}</strong></td>
@@ -103,20 +104,16 @@ export default async function Page({ searchParams }) {
                   <td className="l">{r.lokasi}</td>
                   {m.map((v, i) => {
                     const future = year === thisYear && i > curIdx;
-                    const [sym, cls, title] = future && !v ? ['·', 'fut', 'Belum waktunya'] : SYM[v];
+                    let [sym, cls, title] = future && !v ? ['·', 'fut', 'Belum waktunya'] : SYM[v];
+                    const ds = dm[i];
+                    if (v && ds && ds.length) {
+                      sym = fmtDate(ds[0].d).slice(0, 5);
+                      title = `${title}: ${ds.map((x) => fmtDate(x.d)).join(', ')}`;
+                      cls += ' dt';
+                    }
                     return <td key={i} className="c"><span className={`rw-cell ${cls}`} title={`${MONTHS[i]} ${year}: ${title}`}>{sym}</span></td>;
                   })}
                   <td>{n}/{year === thisYear ? curIdx + 1 : 12}</td>
-                  <td className="l rw-dates">
-                    {dates[r.id].length ? (
-                      <>
-                        {dates[r.id].slice(0, 6).map((x) => (
-                          <span key={x.d} className={`rw-date ${x.tem ? 'tem' : 'ok'}`} title={x.tem ? 'Ada temuan' : 'Sesuai'}>{fmtDate(x.d).slice(0, 5)}</span>
-                        ))}
-                        {dates[r.id].length > 6 ? <span className="muted small">+{dates[r.id].length - 6}</span> : null}
-                      </>
-                    ) : <span className="muted small">belum ada</span>}
-                  </td>
                   <td><Link className="btn sm" href={`/admin/riwayat/${r.slug}`}>Detail</Link></td>
                 </tr>
               );

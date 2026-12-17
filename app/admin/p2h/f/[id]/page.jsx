@@ -41,6 +41,7 @@ export default async function Page({ params }) {
         <div className="row" style={{ margin: '8px 0' }}>
           <Link className="btn" href={`/admin/p2h?unit=${r.slug}`}>Riwayat unit</Link>
           <PrintButton label="Cetak form" />
+          <Link className="btn" href={`/admin/p2h/ubah?id=${r.id}`}>Ubah / hapus (admin)</Link>
         </div>
       </div>
       <article className="card p2h-record">

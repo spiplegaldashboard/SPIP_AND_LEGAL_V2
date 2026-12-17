@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 const TABS = [
   ['/admin/p2h', 'Hasil P2H unit'],
   ['/admin/p2h/temuan', 'Temuan P2H'],
+  ['/admin/p2h/data', 'Data P2H'],
   ['/admin/p2h/unit', 'Unit dan QR P2H'],
 ];
 
