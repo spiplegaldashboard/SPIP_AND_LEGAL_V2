@@ -226,6 +226,7 @@ export default function Checklist({ asset, kat, tplKey, templates, history, mont
           {asset.kode ? <p className="ck-kode"><span>Kode unit</span><b>{asset.kode}</b></p> : null}
           <h1 className="ck-title">{asset.detail || asset.jenis}</h1>
           <p className="ck-loc"><IcPin /> {asset.lokasi || asset.distrik || 'Lokasi belum diisi'}</p>
+          <p className="p2h-back"><a href={`/i/riwayat?a=${asset.slug}`}>Riwayat inspeksi aset ini</a></p>
 
           <div className="ck-keterangan">
             <b>Keterangan {kat.label}</b>

@@ -125,6 +125,7 @@ export default function MInspForm({ asset, kat, tplKey, templates, history, mont
           <h1>{asset.detail || asset.jenis}</h1>
           <p className="mbf-loc"><IcPin /> {asset.lokasi || asset.distrik || 'Lokasi belum diisi'}</p>
           <p className={`mbf-pill ${thisMonth ? 'ok' : 'warn'}`}>{status}</p>
+          <a className="mbf-hlink" href={`/i/riwayat?a=${asset.slug}`}>Lihat riwayat inspeksi aset ini</a>
           <dl className="mbf-meta">
             <div><dt>Distrik</dt><dd>{asset.distrik || '–'}</dd></div>
             <div><dt>Dept</dt><dd>{asset.dept || '–'}</dd></div>
@@ -148,6 +149,7 @@ export default function MInspForm({ asset, kat, tplKey, templates, history, mont
               ['Checklist', tpl.name],
             ]} />
             <button type="button" className="mb-btn block" onClick={again}>Isi inspeksi lagi</button>
+            <a href={`/i/riwayat?a=${asset.slug}`} className="mb-btn ghost block">Lihat riwayat inspeksi</a>
             <a href="/m/inspeksi" className="mb-btn ghost block">Kembali ke daftar</a>
           </section>
         ) : (

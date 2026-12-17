@@ -83,7 +83,7 @@ export default function P2hForm({ unit, tpl, today, yesterday, todayLog }) {
     if (missing >= 0) return fail(`Masih ada ${total - answered} poin yang belum dijawab.`, `p2h-q-${missing}`);
     const noNote = items.findIndex((_, i) => ans[i].r === 'bad' && (ans[i].n || '').trim().length < 3);
     if (noNote >= 0) return fail('Jelaskan kerusakan pada setiap poin yang berstatus Rusak.', `p2h-q-${noNote}`);
-    if (!ttd) return fail('Tanda tangan pemeriksa wajib diisi.', 'p2h-ttd');
+    if (!ttd) return fail('Tanda tangan operator wajib diisi.', 'p2h-ttd');
     if (!declare) return fail('Centang pernyataan di bagian bawah.', 'p2h-declare');
 
     setBusy(true);
@@ -134,7 +134,7 @@ export default function P2hForm({ unit, tpl, today, yesterday, todayLog }) {
               P2H hari ini sudah tercatat ({todayLog.shift}, {todayLog.jam}): {P2H_STATUS[todayLog.status]?.label}{todayLog.appr ? ', sudah disetujui atasan' : ' · BELUM DISETUJUI ATASAN'}
             </p>
           )}
-          <p className="p2h-back"><Link href="/p2h">Ganti unit</Link></p>
+          <p className="p2h-back"><Link href={`/p2h/riwayat?u=${unit.slug}`}>Riwayat P2H unit ini</Link> · <Link href="/p2h">Ganti unit</Link></p>
         </div>
       </header>
 
@@ -267,7 +267,7 @@ export default function P2hForm({ unit, tpl, today, yesterday, todayLog }) {
                 <span>Catatan umum (opsional)</span>
                 <textarea rows={3} maxLength={500} placeholder="Catatan tambahan, mis. unit sudah dilaporkan ke pengawas" value={memo} onChange={(e) => setMemo(e.target.value)} />
               </label>
-              <div id="p2h-ttd"><SignaturePad key={padKey} label="Tanda tangan pemeriksa" onChange={setTtd} /></div>
+              <div id="p2h-ttd"><SignaturePad key={padKey} label="Tanda tangan operator" onChange={setTtd} /></div>
               <label id="p2h-declare" className="p2h-declare">
                 <input type="checkbox" checked={declare} onChange={(e) => setDeclare(e.target.checked)} />
                 <span>Saya menyatakan sudah memeriksa unit ini secara langsung dan hasil di atas benar.</span>

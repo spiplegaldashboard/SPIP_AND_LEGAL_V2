@@ -35,7 +35,7 @@ export async function POST(req) {
   if (nama.length < 2) return bad('Nama operator wajib diisi.');
   if (!P2H_SHIFT.includes(shift)) return bad('Pilih shift.');
   const ttd = cleanSignature(body.ttd);
-  if (!ttd) return bad('Tanda tangan pemeriksa wajib diisi.');
+  if (!ttd) return bad('Tanda tangan operator wajib diisi.');
   if (body.declare !== true) return bad('Centang pernyataan bahwa pemeriksaan sudah dilakukan dengan benar.');
   const today = jakartaToday();
   if (!isDate(date) || date > today || date < addDays(today, -1)) return bad('Tanggal P2H harus hari ini (atau kemarin untuk shift malam).');

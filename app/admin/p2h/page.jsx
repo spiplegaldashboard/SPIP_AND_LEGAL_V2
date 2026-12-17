@@ -4,6 +4,7 @@ import P2hTabs from '@/components/P2hTabs';
 import { jakartaToday, fmtDate } from '@/lib/format';
 import { loadBoard, loadHistory, loadMonthGrid, p2hParams, tplName } from '@/lib/p2h';
 import MonthGrid from '@/components/P2hMonthGrid';
+import PrintHead from '@/components/PrintHead';
 import { P2H_STATUS, P2H_TEMPLATES, p2hShown } from '@/lib/p2hTemplates';
 import { db } from '@/lib/db';
 import { qs } from '@/lib/qs';
@@ -37,7 +38,7 @@ export default async function Page({ searchParams }) {
   let setupErr = false;
   try {
     if (p.unit) {
-      const [ur, hh] = await Promise.all([db()`SELECT id, slug, kode, tpl_key, lokasi FROM p2h_unit WHERE slug = ${p.unit}`, loadHistory({ unit: p.unit, limit: 200 })]);
+      const [ur, hh] = await Promise.all([db()`SELECT id, slug, kode, tpl_key, lokasi FROM p2h_unit WHERE slug = ${p.unit}`, loadHistory({ unit: p.unit, limit: 1000 })]);
       unit = ur[0] || null;
       hist = hh;
     } else {
@@ -55,6 +56,7 @@ export default async function Page({ searchParams }) {
   return (
     <>
       <P2hTabs />
+      <PrintHead title="REKAP P2H" sub={unit ? `${unit.kode} · ${tplName(unit.tpl_key)}` : `Tanggal ${fmtDate(day)} dan riwayat harian`} />
       {setupErr && <div className="card empty"><p className="muted">Tabel P2H belum siap. Muat ulang halaman ini setelah aplikasi dijalankan ulang, atau jalankan db/migrations/008-p2h.sql.</p></div>}
 
       {unit ? (
@@ -71,7 +73,15 @@ export default async function Page({ searchParams }) {
               </div>
             </div>
           </div>
-          <HistoryTable rows={hist} showUnit={false} />
+          <form className="card filters" method="get" action="/admin/p2h">
+            <input type="hidden" name="unit" value={unit.slug} />
+            <div className="filter-grid">
+              <label className="field"><span>Bulan riwayat</span><input type="month" name="bln" defaultValue={bln} max={today.slice(0, 7)} /></label>
+            </div>
+            <AutoFilter />
+            <noscript><button className="btn primary">Tampilkan</button></noscript>
+          </form>
+          <UnitMonthTable rows={hist} bln={bln} today={today} unit={unit} />
         </>
       ) : (
         <>
@@ -178,5 +188,59 @@ function HistoryTable({ rows, showUnit }) {
         </tbody>
       </table>
     </div>
+  );
+}
+
+const BULAN = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+
+// Riwayat P2H satu unit selama satu bulan: satu baris per hari, hari tanpa P2H tampil "Belum P2H".
+function UnitMonthTable({ rows, bln, today, unit }) {
+  const [y, m] = bln.split('-').map(Number);
+  const last = bln === today.slice(0, 7) ? Number(today.slice(8, 10)) : new Date(Date.UTC(y, m, 0)).getUTCDate();
+  const by = {};
+  rows.filter((r) => r.tgl.slice(0, 7) === bln).forEach((r) => { (by[Number(r.tgl.slice(8, 10))] ||= []).push(r); });
+  const sudah = Object.keys(by).length;
+  const list = [];
+  for (let d = last; d >= 1; d -= 1) {
+    const tgl = `${bln}-${String(d).padStart(2, '0')}`;
+    const items = (by[d] || []).slice().sort((a, b) => (a.jam < b.jam ? -1 : 1));
+    if (items.length) items.forEach((r, i) => list.push({ tgl, r, first: i === 0 }));
+    else list.push({ tgl, r: null, first: true });
+  }
+  return (
+    <>
+      <h2 className="sec">Riwayat P2H {BULAN[m - 1]} {y} · {sudah} dari {last} hari terisi</h2>
+      <div className="tscroll">
+        <table className="gt-fit">
+          <thead>
+            <tr><th className="l">Tanggal</th><th>Status</th><th className="l">Nama operator</th><th>NRP</th><th>HM / jam kerja</th><th>Shift</th><th>Jam</th><th>Poin rusak</th><th>Aksi</th></tr>
+          </thead>
+          <tbody>
+            {list.map(({ tgl, r, first }) => (
+              <tr key={r ? r.id : tgl}>
+                <td className="l nowrap">{first ? fmtDate(tgl) : ''}</td>
+                {r ? (
+                  <>
+                    <td>{pill(r.status, r.appr)}</td>
+                    <td className="l"><b>{r.nama}</b></td>
+                    <td className="nowrap">{r.nrp || '–'}</td>
+                    <td className="nowrap">{r.meter || '–'}</td>
+                    <td>{r.shift || '–'}</td>
+                    <td>{r.jam || '–'}</td>
+                    <td>{r.rusak}</td>
+                    <td className="nowrap"><Link className="btn sm" href={`/admin/p2h/f/${r.id}`}>Form</Link></td>
+                  </>
+                ) : (
+                  <>
+                    <td>{pill('belum', false)}</td>
+                    <td className="l">–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td></td>
+                  </>
+                )}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </>
   );
 }

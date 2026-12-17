@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import KatBadge from '@/components/KatBadge';
+import PrintHead from '@/components/PrintHead';
 import { db } from '@/lib/db';
 import { loadTemplates } from '@/lib/checklistStore';
 import { monthlyMap } from '@/lib/history';
@@ -40,6 +41,7 @@ export default async function Page({ params }) {
 
   return (
     <>
+      <PrintHead title="RIWAYAT INSPEKSI" sub={`${a.kode_aset ? `${a.kode_aset} · ` : ''}${a.detail_jenis || a.jenis}`} />
       <div className="page-h">
         <p className="small"><Link href="/admin/riwayat">← Semua riwayat</Link></p>
         <div className="row spread">

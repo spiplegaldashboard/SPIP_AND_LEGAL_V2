@@ -76,7 +76,7 @@ export default function MP2hForm({ unit, tpl, today, yesterday, todayLog }) {
     if (missing >= 0) return fail(`Masih ada ${total - answered} poin yang belum dijawab.`, `p2h-q-${missing}`);
     const noNote = items.findIndex((_, i) => ans[i].r === 'bad' && (ans[i].n || '').trim().length < 3);
     if (noNote >= 0) return fail('Jelaskan kerusakan pada setiap poin yang berstatus Rusak.', `p2h-q-${noNote}`);
-    if (!ttd) return fail('Tanda tangan pemeriksa wajib diisi.', 'p2h-ttd');
+    if (!ttd) return fail('Tanda tangan operator wajib diisi.', 'p2h-ttd');
     if (!declare) return fail('Centang pernyataan di bagian bawah.', 'p2h-declare');
 
     setBusy(true);
@@ -121,6 +121,7 @@ export default function MP2hForm({ unit, tpl, today, yesterday, todayLog }) {
           <p className="mbf-kode"><span>Kode unit</span><b>{unit.kode}</b></p>
           <h1>{tpl.name}</h1>
           <p className="mbf-loc"><IcPin /> {unit.lokasi || 'Lokasi belum diisi'}</p>
+          <a className="mbf-hlink" href={`/p2h/riwayat?u=${unit.slug}`}>Lihat riwayat P2H unit ini</a>
           {todayLog && (
             <p className={`mbf-pill ${todayLog.appr ? (todayLog.status === 'layak' ? 'ok' : 'warn') : 'red'}`}>
               P2H hari ini tercatat · {todayLog.shift}, {todayLog.jam} · {todayLog.appr ? P2H_STATUS[todayLog.status]?.label : 'Belum disetujui atasan'}
@@ -151,6 +152,7 @@ export default function MP2hForm({ unit, tpl, today, yesterday, todayLog }) {
             ]} />
             <p className="mbf-appr-wait"><b>Belum disetujui atasan.</b> Status P2H ini tetap merah sampai atasan approve dengan tanda tangan digital.</p>
             <button type="button" className="mb-btn block" onClick={again}>Isi P2H lagi</button>
+            <a href={`/p2h/riwayat?u=${unit.slug}`} className="mb-btn ghost block">Lihat riwayat P2H</a>
             <a href="/p2h" className="mb-btn ghost block">Pilih unit lain</a>
           </section>
         ) : (
@@ -221,7 +223,7 @@ export default function MP2hForm({ unit, tpl, today, yesterday, todayLog }) {
               <label className="mbf-f"><span>Catatan umum (opsional)</span>
                 <textarea rows={3} maxLength={500} placeholder="mis. unit sudah dilaporkan ke pengawas" value={memo} onChange={(e) => setMemo(e.target.value)} />
               </label>
-              <div id="p2h-ttd"><SignaturePad key={padKey} dark label="Tanda tangan pemeriksa" onChange={setTtd} /></div>
+              <div id="p2h-ttd"><SignaturePad key={padKey} dark label="Tanda tangan operator" onChange={setTtd} /></div>
               <label id="p2h-declare" className={`mbf-declare${declare ? ' on' : ''}`}>
                 <input type="checkbox" checked={declare} onChange={(e) => setDeclare(e.target.checked)} />
                 <i aria-hidden="true"><IcCheck size={16} /></i>

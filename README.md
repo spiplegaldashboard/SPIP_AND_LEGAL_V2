@@ -7,6 +7,13 @@ Dashboard SPIP (Ringkasan, Achievement, Mapping, Temuan) dengan checklist per as
 - Setiap item SPIP menampilkan kategori **Sarana / Prasarana / Instalasi / Peralatan** beserta keterangannya.
 - Data masuk lewat Excel (menu Data & Excel). Setiap aset baru otomatis mendapat link.
 
+## v6.12.1: label operator, link riwayat, logo cetak, riwayat sebulan
+
+- Tanda tangan di form P2H diberi label **operator** (komputer dan HP).
+- Link **Riwayat P2H unit ini** di form P2H dan **Riwayat inspeksi aset ini** di form inspeksi. Halaman riwayat terbuka tanpa login: `/p2h/riwayat?u=SLUG` (kalender harian) dan `/i/riwayat?a=SLUG`.
+- Kop cetak berlogo KPP Mining (`public/logos/kpp-form.png`) pada form P2H, riwayat inspeksi, dan rekap P2H.
+- Admin P2H, tombol **Riwayat** di papan unit: tabel satu bulan penuh (satu baris per hari; hari kosong tampil "Belum P2H"), dengan pilihan bulan.
+
 ## v6.12.0: P2H oil trap, tanda tangan, approval atasan, riwayat harian
 
 - Jenis alat baru **Oil Trap (Oil Water Separator)** dengan 19 poin P2H (bak, kondisi air dan oli, penanganan oli bekas B3, keselamatan area). Daftarkan unitnya di Unit dan QR P2H. Poin dan dasar hukum perlu ditelaah HSE sebelum dipakai resmi.

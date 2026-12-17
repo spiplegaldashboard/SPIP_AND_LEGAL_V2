@@ -40,7 +40,7 @@ export default async function Page({ searchParams }) {
             </ul>
           )}
           {r.catatan ? <p className="mb-note">Catatan operator: {r.catatan}</p> : null}
-          {r.ttd_operator ? <div className="mbf-sigshow"><span>Tanda tangan pemeriksa</span><img src={r.ttd_operator} alt={`Tanda tangan ${r.nama}`} /></div> : null}
+          {r.ttd_operator ? <div className="mbf-sigshow"><span>Tanda tangan operator</span><img src={r.ttd_operator} alt={`Tanda tangan ${r.nama}`} /></div> : null}
         </section>
         {r.appr
           ? <p className="mbf-banner ok">Sudah disetujui oleh {r.appr_nama} ({r.appr_jabatan}) pada {r.appr_waktu} WIB.</p>

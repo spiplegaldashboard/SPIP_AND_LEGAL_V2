@@ -8,6 +8,7 @@ import { fmtDate } from '@/lib/format';
 import { tplName } from '@/lib/p2h';
 import { P2H_STATUS, p2hShown, p2hTemplate } from '@/lib/p2hTemplates';
 import P2hApproval from '@/components/P2hApproval';
+import PrintHead from '@/components/PrintHead';
 
 export const dynamic = 'force-dynamic';
 export const fetchCache = 'force-no-store';
@@ -43,6 +44,7 @@ export default async function Page({ params }) {
         </div>
       </div>
       <article className="card p2h-record">
+        <PrintHead title="FORM P2H" sub={`${tplName(r.tpl_key)} · ${r.kode}`} />
         <h1 style={{ marginTop: 0 }}>Form P2H: {tplName(r.tpl_key)}</h1>
         <table className="p2h-meta">
           <tbody>
@@ -80,7 +82,7 @@ export default async function Page({ params }) {
         {r.catatan ? <p style={{ marginTop: 12 }}><b>Catatan operator:</b> {r.catatan}</p> : null}
         <p className="muted small" style={{ marginTop: 12 }}>Operator menyatakan sudah memeriksa unit secara langsung dan hasil di atas benar.</p>
         <div className="p2h-sign">
-          <div><span>Pemeriksa (operator)</span><i>{r.ttd_operator ? <img src={r.ttd_operator} alt={`Tanda tangan ${r.nama}`} /> : null}</i><b>{r.nama}</b><em>NRP {r.nrp}</em></div>
+          <div><span>Operator</span><i>{r.ttd_operator ? <img src={r.ttd_operator} alt={`Tanda tangan ${r.nama}`} /> : null}</i><b>{r.nama}</b><em>NRP {r.nrp}</em></div>
           <div><span>Disetujui atasan</span><i>{r.appr && r.appr_ttd ? <img src={r.appr_ttd} alt={`Tanda tangan ${r.appr_nama}`} /> : <u className="p2h-wait">Belum disetujui</u>}</i>
             <b>{r.appr ? r.appr_nama : '\u00a0'}</b><em>{r.appr ? `${r.appr_jabatan} · NRP ${r.appr_nrp} · ${r.appr_waktu} WIB` : ''}</em></div>
         </div>
