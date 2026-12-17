@@ -5,12 +5,19 @@ import { fmtDate, fmt } from '@/lib/format';
 import { loadRecom, loadRecomUnit, recomParams } from '@/lib/recom';
 import { RECOM_PILL, RECOM_TIPE, recomStatus, sisaText, tipeName } from '@/lib/recomShared';
 import { qs } from '@/lib/qs';
+import StatusBars from '@/components/StatusBars';
 
 export const dynamic = 'force-dynamic';
 export const fetchCache = 'force-no-store';
 export const revalidate = 0;
 export const metadata = { title: 'Commissioning dan Re-commissioning' };
 
+const RSEGS = [
+  { key: 'ok', label: 'Berlaku', color: '#0d9488' },
+  { key: 'soon', label: 'Segera habis', color: '#f59e0b' },
+  { key: 'exp', label: 'Expired', color: '#dc2626' },
+  { key: 'belum', label: 'Belum recom', color: '#7f1d1d' },
+];
 const pct = (n, t) => (t ? `${((n / t) * 100).toFixed(1).replace('.', ',')}%` : '0%');
 
 export default async function Page({ searchParams }) {
@@ -23,6 +30,7 @@ export default async function Page({ searchParams }) {
   }
   const k = data && data.kpi;
   const masalah = k ? k.exp + k.belum : 0;
+  const kBase = k ? k.ok + k.soon + k.exp + k.belum : 0;
   const tiles = k ? [
     ['Total unit', k.total, `${k.pct}% sudah recom dan berlaku`, 'var(--c-plan)', ''],
     ['Berlaku', k.ok, 'sisa lebih dari 60 hari', '#0d9488', 'ok'],
@@ -37,12 +45,13 @@ export default async function Page({ searchParams }) {
 
       {data && (
         <>
-          {masalah > 0 && (
-            <div className="card kal-warn noprint" role="alert">
-              <div><b>{masalah} unit</b> belum recom atau sudah expired ({k.belum} belum, {k.exp} expired).</div>
-              <Link className="btn primary" href="/admin/recom?st=masalah">Lihat unitnya</Link>
-            </div>
-          )}
+          <StatusBars
+            title="Status commissioning (persentase)"
+            segs={RSEGS}
+            head={{ label: 'Semua area', total: kBase, v: { ok: k.ok, soon: k.soon, exp: k.exp, belum: k.belum } }}
+            rows={data.areas.map((a) => ({ label: a.area || '(tanpa area)', total: Math.max(a.total - a.scrap - a.lain, 0), v: { ok: a.ok, soon: a.soon, exp: a.exp, belum: a.belum } })).filter((r) => r.total > 0)}
+            note={masalah > 0 ? `${masalah} unit perlu tindakan (${k.belum} belum recom, ${k.exp} expired). Klik kartu Expired atau Belum recom di bawah untuk melihat unitnya.` : 'Semua unit berlaku.'}
+          />
           <div className="kpis kpis5">
             {tiles.map(([l, v, s, c, key]) => (
               <Link key={l} className={`tile tile-link${f.st === key && key ? ' on' : ''}`} style={{ '--tc': c }} href={`/admin/recom${qs({ st: key && f.st !== key ? key : '', area: f.area, tipe: f.tipe, q: f.q })}`}>

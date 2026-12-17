@@ -3,7 +3,6 @@ import { notFound } from 'next/navigation';
 import { db } from '@/lib/db';
 import { isUnlocked } from '@/lib/guard';
 import { LockScreen } from '@/components/MappingLock';
-import P2hTabs from '@/components/P2hTabs';
 import P2hRecordForm from '@/components/P2hRecordForm';
 import { P2H_TEMPLATES } from '@/lib/p2hTemplates';
 
@@ -25,10 +24,8 @@ export default async function Page({ searchParams }) {
   const tpls = Object.fromEntries(P2H_TEMPLATES.map((t) => [t.key, { name: t.name, meter: t.meter || '', items: t.items.map((i) => ({ g: i.g, t: i.t, k: !!i.k })) }]));
   return (
     <>
-      <P2hTabs />
       <div className="row" style={{ margin: '8px 0' }}>
-        <Link className="btn" href={`/admin/p2h/f/${id}`}>Kembali ke form</Link>
-        <Link className="btn" href="/admin/p2h/data">Data P2H</Link>
+        <Link className="btn" href="/admin/import?tab=p2h">Data P2H (Data &amp; Excel)</Link>
       </div>
       <h1>Ubah P2H</h1>
       <p className="muted small">Hasil, status, dan checklist dihitung ulang saat disimpan. Tanda tangan dan approval atasan tidak berubah.</p>

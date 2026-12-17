@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import LegalTabs from '@/components/LegalTabs';
 import AutoFilter from '@/components/AutoFilter';
 import SertFileLink from '@/components/SertFileLink';
 import KartuModal from '@/components/KartuModal';
@@ -36,6 +37,7 @@ export default async function Page({ searchParams }) {
 
   return (
     <>
+      <LegalTabs />
       {isP && <div className="row noprint"><Link className="btn sm" href="/admin/sertifikat">← Kembali ke daftar sertifikat</Link></div>}
 
       {!data && <div className="card empty"><p className="muted">Tabel sertifikat belum siap. Muat ulang halaman ini setelah aplikasi dijalankan ulang, atau jalankan db/migrations/010-sertifikat.sql.</p></div>}

@@ -6,6 +6,7 @@ import QrView from './views/QrView';
 import ChecklistView from './views/ChecklistView';
 import ToolsView from './views/ToolsView';
 import SertView from './views/SertView';
+import P2hDataView from './views/P2hDataView';
 
 export const dynamic = 'force-dynamic';
 export const fetchCache = 'force-no-store';
@@ -17,6 +18,7 @@ const TABS = [
   ['mapping', 'Mapping', MappingView],
   ['qr', 'QR', QrView],
   ['checklist', 'Checklist', ChecklistView],
+  ['p2h', 'Data P2H', P2hDataView],
   ['sertifikat', 'Sertifikat', SertView],
 ];
 

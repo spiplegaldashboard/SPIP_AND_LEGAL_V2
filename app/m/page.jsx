@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import MBrand from '@/components/m/MBrand';
 import LogoutButton from '@/components/m/LogoutButton';
 import MIcon from '@/components/m/MIcon';
 import MSearch from '@/components/m/MSearch';
@@ -17,6 +16,7 @@ export default async function Page() {
   const d = new Date(`${today}T00:00:00+07:00`);
   const main = MENU.filter((m) => !m.desktop);
   const rest = MENU.filter((m) => m.desktop);
+  const perhatian = ['sertifikat', 'uji', 'kal', 'rec', 'appr'].reduce((t, k) => t + badgeOf(sum, k).n, 0);
   const cards = [
     ['Sertifikat', '/m/sertifikat', sum.sert, [['ok', 'Aktif'], ['soon', 'Segera habis'], ['exp', 'Non-aktif']]],
     ['Uji Riksa', '/m/uji-riksa', sum.uji, [['ok', 'Berlaku'], ['soon', 'Segera habis'], ['exp', 'Expired']]],
@@ -25,17 +25,31 @@ export default async function Page() {
   ];
   return (
     <>
-      <header className="mb-hero">
-        <div className="mb-hero-top">
-          <MBrand size="md" />
-          <div className="mb-hero-act">
-            <Link href="/m/info" className="mb-circ" aria-label="Info perhatian"><MIcon n="bell" size={20} /></Link>
-            <LogoutButton icon />
+      <header className="mbx-top">
+        <div className="mbx-who">
+          <span className="mbx-av" aria-hidden="true">TP</span>
+          <div>
+            <small>Selamat datang</small>
+            <b>Tim Plant</b>
+            <span>PLANT · Workshop · {HARI[d.getDay()]}, {fmtDate(today)}</span>
           </div>
         </div>
-        <h1>Monitoring SPIP<span> &amp; Legal Compliance</span></h1>
-        <p className="mb-who"><b>Halo, Tim Plant</b><i /><span>PLANT · Workshop</span></p>
+        <div className="mbx-act">
+          <Link href="/m/info" className="mb-circ" aria-label="Info perhatian"><MIcon n="bell" size={20} /></Link>
+          <LogoutButton icon />
+        </div>
       </header>
+
+      <section className="mbx-wallet" aria-label="Ringkasan perhatian">
+        <div className="mbx-wl">Perlu perhatian</div>
+        <div className="mbx-wv">{perhatian} <small style={{ fontSize: 14, fontWeight: 600 }}>item</small></div>
+        <div className="mbx-ws">Sertifikat, uji riksa, kalibrasi, recom, dan approval P2H yang kedaluwarsa atau segera habis</div>
+        <div className="mbx-btns">
+          <Link href="/m/inspeksi" className="mbx-b">Inspeksi</Link>
+          <Link href="/m/p2h" className="mbx-b">P2H</Link>
+          <Link href="/m/dashboard" className="mbx-b">Dashboard</Link>
+        </div>
+      </section>
 
       <section className="mb-card mb-menu">
         <div className="mb-tiles">

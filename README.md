@@ -7,6 +7,15 @@ Dashboard SPIP (Ringkasan, Achievement, Mapping, Temuan) dengan checklist per as
 - Setiap item SPIP menampilkan kategori **Sarana / Prasarana / Instalasi / Peralatan** beserta keterangannya.
 - Data masuk lewat Excel (menu Data & Excel). Setiap aset baru otomatis mendapat link.
 
+## v6.14.0: tema HP marun-emas, Lifting, Legal Compliance, riwayat per frekuensi
+
+- **Tampilan HP** (`/m`): tema marun gelap dan emas, beranda berkartu ringkasan "Perlu perhatian" dengan tombol emas, menu berupa ubin berbingkai emas.
+- **Lifting Plan dan Lifting Report mobile crane**: menu Lifting (`/admin/lifting`), form (`/admin/lifting/form?t=plan|report`), cetak berkop logo (`/admin/lifting/cetak?id=`), API `/api/admin/lifting`. Perhitungan total beban terpasang, pemakaian kapasitas pada radius (critical lift bila di atas 80%, ditolak bila di atas 100%), batas angin, checklist, tanda tangan. Membuat dokumen cukup login admin; ubah dan hapus butuh kata sandi edit. Tabel `lifting_doc` (db/migrations/014-lifting.sql, otomatis dibuat saat aplikasi start).
+- **Legal Compliance**: satu menu dengan halaman pilihan Uji Riksa dan Sertifikat Keahlian (`/admin/legal`) serta sub-menu di kedua halaman itu.
+- **Recom**: banner "77 unit belum recom" diganti grafik batang persentase (total dan per area).
+- **Riwayat inspeksi SPIP** dipisah per frekuensi: Harian, Mingguan, Bulanan, 3 Bulanan, Semester/Tahunan, dengan kartu ringkasan seperti P2H. Frekuensi dibaca dari kolom Periode aset.
+- **Data P2H** (ubah, hapus, Excel hasil) dipindah ke menu Data & Excel, tab Data P2H. Kolom Jam dan "Dikirim" dihapus dari tampilan P2H dan cetak.
+
 ## v6.13.0: kelola data P2H, impor Excel hasil P2H, tanggal inspeksi di grid
 
 - Admin (kata sandi edit) bisa **ubah** dan **hapus** hasil P2H: `/admin/p2h/data` (daftar per bulan, Ubah, Hapus) dan `/admin/p2h/ubah?id=`. Mengganti unit otomatis mengganti checklist sesuai jenis alat unit.

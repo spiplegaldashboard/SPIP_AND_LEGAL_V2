@@ -13,7 +13,7 @@ export const metadata = {
   appleWebApp: { capable: true, title: 'SPIP', statusBarStyle: 'black-translucent' },
   icons: { apple: '/icons/apple-touch-icon.png' },
 };
-export const viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover', themeColor: '#06201e' };
+export const viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover', themeColor: '#2a0a0e' };
 
 export default async function MLayout({ children }) {
   // Pemeriksaan kedua, selain middleware.

@@ -94,6 +94,11 @@ export async function register() {
       id BIGSERIAL PRIMARY KEY, log_id BIGINT NOT NULL REFERENCES recom_log(id) ON DELETE CASCADE, deviasi TEXT NOT NULL,
       kode_bahaya TEXT NOT NULL DEFAULT '', pic TEXT NOT NULL DEFAULT '', follow_up TEXT NOT NULL DEFAULT 'OPEN')`);
     await sql.query('CREATE INDEX IF NOT EXISTS recom_dev_log_idx ON recom_dev (log_id)');
+    await sql.query(`CREATE TABLE IF NOT EXISTS lifting_doc (
+      id BIGSERIAL PRIMARY KEY, tipe TEXT NOT NULL, no_dok TEXT NOT NULL UNIQUE, tanggal DATE NOT NULL,
+      plan_id BIGINT REFERENCES lifting_doc(id) ON DELETE SET NULL, data JSONB NOT NULL DEFAULT '{}'::jsonb,
+      created_at TIMESTAMPTZ NOT NULL DEFAULT now(), updated_at TIMESTAMPTZ NOT NULL DEFAULT now())`);
+    await sql.query('CREATE INDEX IF NOT EXISTS lifting_doc_tipe_idx ON lifting_doc (tipe, tanggal DESC)');
     // Indeks untuk mempercepat dashboard, riwayat, dan temuan.
     await sql.query('CREATE INDEX IF NOT EXISTS inspections_kind_date_idx ON inspections (kind, inspected_on)');
     await sql.query('CREATE INDEX IF NOT EXISTS inspections_asset_kind_idx ON inspections (asset_id, kind, inspected_on DESC)');

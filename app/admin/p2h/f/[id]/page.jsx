@@ -23,7 +23,6 @@ export default async function Page({ params }) {
     SELECT l.id, l.tanggal::text AS tgl, l.shift, l.nrp, l.nama, l.meter, l.tpl_key, l.status, l.items, l.catatan,
            l.ttd_operator, l.appr_nrp, l.appr_nama, l.appr_jabatan, l.appr_ttd, l.appr_catatan,
            to_char(l.appr_at AT TIME ZONE 'Asia/Jakarta', 'DD/MM/YYYY HH24:MI') AS appr_waktu, (l.appr_at IS NOT NULL) AS appr,
-           to_char(l.created_at AT TIME ZONE 'Asia/Jakarta', 'DD/MM/YYYY HH24:MI') AS dikirim,
            u.slug, u.kode, u.lokasi
       FROM p2h_log l JOIN p2h_unit u ON u.id = l.unit_id WHERE l.id = ${id}`)[0];
   if (!r) notFound();
@@ -41,7 +40,6 @@ export default async function Page({ params }) {
         <div className="row" style={{ margin: '8px 0' }}>
           <Link className="btn" href={`/admin/p2h?unit=${r.slug}`}>Riwayat unit</Link>
           <PrintButton label="Cetak form" />
-          <Link className="btn" href={`/admin/p2h/ubah?id=${r.id}`}>Ubah / hapus (admin)</Link>
         </div>
       </div>
       <article className="card p2h-record">
@@ -52,7 +50,7 @@ export default async function Page({ params }) {
             <tr><th>Kode unit</th><td>{r.kode}</td><th>Tanggal</th><td>{fmtDate(r.tgl)}</td></tr>
             <tr><th>Lokasi</th><td>{r.lokasi || '–'}</td><th>Shift</th><td>{r.shift}</td></tr>
             <tr><th>Nama operator</th><td>{r.nama}</td><th>NRP</th><td>{r.nrp}</td></tr>
-            <tr><th>{tpl && tpl.meter ? tpl.meter : 'HM / jam kerja'}</th><td>{r.meter || '–'}</td><th>Dikirim</th><td>{r.dikirim} WIB</td></tr>
+            <tr><th>{tpl && tpl.meter ? tpl.meter : 'HM / jam kerja'}</th><td>{r.meter || '–'}</td><th>Jenis alat</th><td>{tplName(r.tpl_key)}</td></tr>
             <tr><th>Dasar</th><td colSpan={3}>{tpl ? tpl.ref : '–'}</td></tr>
           </tbody>
         </table>

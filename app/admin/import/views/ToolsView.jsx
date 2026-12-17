@@ -75,7 +75,7 @@ export default async function ToolsView() {
                 <div className="row">
                   <Link className="btn primary" href="/admin/p2h/unit">Unit dan QR P2H</Link>
                   <Link className="btn" href="/admin/p2h">Lihat hasil P2H</Link>
-                  <Link className="btn primary" href="/admin/p2h/data">Data P2H: ubah, hapus, impor Excel hasil</Link>
+                  <Link className="btn primary" href="/admin/import?tab=p2h">Data P2H: ubah, hapus, impor Excel hasil</Link>
                 </div>
                 <h3 style={{ marginTop: 14 }}>Impor Excel unit P2H</h3>
                 <P2hExcelImport kodes={p2hKodes} />

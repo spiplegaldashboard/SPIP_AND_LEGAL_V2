@@ -37,7 +37,7 @@ export default function P2hRecordForm({ rec, units, tpls }) {
       const d = await res.json().catch(() => ({}));
       if (res.status === 423) { router.refresh(); return; }
       if (!res.ok) setMsg({ t: 'err', m: d.error || 'Gagal menyimpan.' });
-      else { setMsg({ t: 'ok', m: 'Tersimpan.' }); router.refresh(); setTimeout(() => router.push(`/admin/p2h/f/${rec.id}`), 600); }
+      else { setMsg({ t: 'ok', m: 'Tersimpan.' }); router.refresh(); setTimeout(() => router.push('/admin/import?tab=p2h'), 600); }
     } catch { setMsg({ t: 'err', m: 'Tidak bisa terhubung. Coba lagi.' }); }
     setBusy(false);
   }
@@ -47,7 +47,7 @@ export default function P2hRecordForm({ rec, units, tpls }) {
     setBusy(true);
     const res = await fetch('/api/admin/p2h-record', { method: 'DELETE', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: rec.id }) });
     setBusy(false);
-    if (res.ok) router.push('/admin/p2h/data'); else setMsg({ t: 'err', m: 'Gagal menghapus.' });
+    if (res.ok) router.push('/admin/import?tab=p2h'); else setMsg({ t: 'err', m: 'Gagal menghapus.' });
   }
 
   let lastG = null;
@@ -94,7 +94,7 @@ export default function P2hRecordForm({ rec, units, tpls }) {
       {msg && <p className={msg.t === 'ok' ? 'uji-ok' : 'ck-err'} role="status">{msg.m}</p>}
       <div className="row">
         <button className="btn primary" disabled={busy}>{busy ? 'Menyimpan…' : 'Simpan perubahan'}</button>
-        <button type="button" className="btn" disabled={busy} onClick={() => router.push(`/admin/p2h/f/${rec.id}`)}>Batal</button>
+        <button type="button" className="btn" disabled={busy} onClick={() => router.push('/admin/import?tab=p2h')}>Batal</button>
         <button type="button" className="btn danger" disabled={busy} onClick={del} style={{ marginLeft: 'auto' }}>Hapus P2H ini</button>
       </div>
     </form>

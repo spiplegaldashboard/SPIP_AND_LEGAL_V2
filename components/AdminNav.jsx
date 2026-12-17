@@ -18,25 +18,30 @@ const ICON = {
   ser: I(<><rect x="4" y="3" width="16" height="13" rx="2" /><path d="M8 8h8M8 11h5M9 16l-1 5 4-2 4 2-1-5" /></>),
   kal: I(<><circle cx="12" cy="13" r="8" /><path d="M12 13l3.5-3.5M12 5V3M9 3h6" /></>),
   p2h: I(<><rect x="3" y="9" width="18" height="8" rx="2" /><circle cx="7.5" cy="17.5" r="1.5" /><circle cx="16.5" cy="17.5" r="1.5" /><path d="M7 9V5h6l2 4M11 5v4" /></>),
+  leg: I(<><path d="M12 3v18M5 7h14" /><path d="M5 7l-3 7a3 3 0 0 0 6 0L5 7zM19 7l-3 7a3 3 0 0 0 6 0l-3-7z" /><path d="M8 21h8" /></>),
+  lift: I(<><path d="M3 21h9M6 21V10l11-6" /><path d="M17 4v9" /><path d="M14 13h6l-1 4h-4z" /></>),
   xls: I(<><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-6-6z" /><path d="M14 3v6h6M9 14l4 4M13 14l-4 4" /></>),
 };
 
 // Warna ikon menu HP (gaya aplikasi super-app): latar bulat berwarna per menu.
-const TINT = { dash: '#0b7f77', ach: '#2563eb', his: '#7c3aed', tem: '#dc2626', uji: '#0891b2', p2h: '#ea580c', kal: '#ca8a04', rec: '#16a34a', ser: '#db2777', xls: '#475569' };
-const DOCK = ['dash', 'tem', 'p2h', 'ser'];
+const TINT = { dash: '#0b7f77', ach: '#2563eb', his: '#7c3aed', tem: '#dc2626', uji: '#0891b2', p2h: '#ea580c', kal: '#ca8a04', rec: '#16a34a', ser: '#db2777', leg: '#0e7490', lift: '#d97706', xls: '#475569' };
+const DOCK = ['dash', 'tem', 'p2h', 'leg'];
 
 const ITEMS = [
   ['/admin', 'Dashboard', 'Dashboard Summary SPIP', 'dash'],
   ['/admin/achievement', 'Achievement', 'Achievement SPIP', 'ach'],
   ['/admin/riwayat', 'Riwayat', 'Riwayat inspeksi', 'his'],
   ['/admin/temuan', 'Temuan', 'Temuan', 'tem'],
-  ['/admin/uji-riksa', 'Uji Riksa', 'Uji riksa peralatan', 'uji'],
   ['/admin/p2h', 'P2H', 'P2H operator (pemeriksaan harian)', 'p2h'],
+  ['/admin/lifting', 'Lifting', 'Lifting Plan dan Lifting Report mobile crane', 'lift'],
   ['/admin/kalibrasi', 'Kalibrasi', 'Data kalibrasi alat ukur', 'kal'],
   ['/admin/recom', 'Recom', 'Commissioning dan Re-commissioning unit', 'rec'],
-  ['/admin/sertifikat', 'Sertifikat', 'Sertifikat dan SIO', 'ser'],
+  ['/admin/legal', 'Legal Compliance', 'Legal Compliance: Uji Riksa dan Sertifikat Keahlian', 'leg'],
   ['/admin/import', 'Data & Excel', 'Data & Excel', 'xls'],
 ];
+
+// Menu aktif: Legal Compliance juga menyala di halaman Uji Riksa dan Sertifikat.
+const isOn = (path, href) => (href === '/admin' ? path === href : href === '/admin/legal' ? /^\/admin\/(legal|uji-riksa|sertifikat)/.test(path) : path.startsWith(href));
 
 export default function AdminNav() {
   const path = usePathname();
@@ -71,7 +76,7 @@ export default function AdminNav() {
         <div className="tb2-left"><Logos size="xs" /></div>
         <nav className="tb2-nav" aria-label="Menu admin" ref={navRef}>
           {ITEMS.map(([href, label, title, ic]) => {
-            const on = href === '/admin' ? path === href : path.startsWith(href);
+            const on = isOn(path, href);
             return (
               <Link key={href} href={href} title={title} className={on ? 'on' : ''} aria-current={on ? 'page' : undefined}>
                 {ICON[ic]}<span>{label}</span>
@@ -86,7 +91,7 @@ export default function AdminNav() {
     </header>
     <nav className="gj-dock noprint" aria-label="Menu utama">
       {ITEMS.filter((x) => DOCK.includes(x[3])).map(([href, label, title, ic]) => {
-        const on = href === '/admin' ? path === href : path.startsWith(href);
+        const on = isOn(path, href);
         return <Link key={href} href={href} title={title} className={on ? 'on' : ''} aria-current={on ? 'page' : undefined}>{ICON[ic]}<span>{label}</span></Link>;
       })}
       <button type="button" className={sheet ? 'on' : ''} onClick={() => setSheet(true)} aria-label="Semua menu" aria-expanded={sheet}>
@@ -101,7 +106,7 @@ export default function AdminNav() {
           <div className="gj-head"><b>Semua menu</b><button type="button" onClick={() => setSheet(false)} aria-label="Tutup">×</button></div>
           <div className="gj-grid">
             {ITEMS.map(([href, label, title, ic]) => {
-              const on = href === '/admin' ? path === href : path.startsWith(href);
+              const on = isOn(path, href);
               return (
                 <Link key={href} href={href} title={title} className={on ? 'on' : ''} onClick={() => setSheet(false)}>
                   <span className="gj-ic" style={{ background: TINT[ic] }}>{ICON[ic]}</span>

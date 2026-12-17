@@ -125,7 +125,7 @@ export default async function Page({ searchParams }) {
             <div className="tscroll">
               <table className="gt-fit">
                 <thead>
-                  <tr><th className="l">Kode unit</th><th className="l">Jenis alat</th><th className="l">Lokasi</th><th>Status</th><th className="l">Nama operator</th><th>NRP</th><th>HM / jam kerja</th><th>Shift</th><th>Jam</th><th>Poin rusak</th><th>Aksi</th></tr>
+                  <tr><th className="l">Kode unit</th><th className="l">Jenis alat</th><th className="l">Lokasi</th><th>Status</th><th className="l">Nama operator</th><th>NRP</th><th>HM / jam kerja</th><th>Shift</th><th>Poin rusak</th><th>Aksi</th></tr>
                 </thead>
                 <tbody>
                   {board.rows.map((r) => (
@@ -138,7 +138,6 @@ export default async function Page({ searchParams }) {
                       <td className="nowrap">{r.nrp || '–'}</td>
                       <td className="nowrap">{r.meter || '–'}</td>
                       <td>{r.shift || '–'}{r.kali > 1 ? <><br /><span className="muted small">{r.kali}× kirim</span></> : null}</td>
-                      <td>{r.jam || '–'}</td>
                       <td>{r.status === 'belum' ? '–' : r.rusak}</td>
                       <td className="nowrap">
                         {r.lid ? <Link className="btn sm" href={`/admin/p2h/f/${r.lid}`}>Form</Link> : null}{' '}
@@ -167,14 +166,13 @@ function HistoryTable({ rows, showUnit }) {
     <div className="tscroll">
       <table className="gt-fit">
         <thead>
-          <tr><th className="l">Tanggal</th><th>Shift</th><th>Jam</th>{showUnit ? <><th className="l">Kode unit</th><th className="l">Jenis alat</th></> : null}<th className="l">Nama operator</th><th>NRP</th><th>HM / jam kerja</th><th>Status</th><th>Poin rusak</th><th className="l">Catatan</th><th>Aksi</th></tr>
+          <tr><th className="l">Tanggal</th><th>Shift</th>{showUnit ? <><th className="l">Kode unit</th><th className="l">Jenis alat</th></> : null}<th className="l">Nama operator</th><th>NRP</th><th>HM / jam kerja</th><th>Status</th><th>Poin rusak</th><th className="l">Catatan</th><th>Aksi</th></tr>
         </thead>
         <tbody>
           {rows.map((r) => (
             <tr key={r.id}>
               <td className="l nowrap">{fmtDate(r.tgl)}</td>
               <td>{r.shift}</td>
-              <td>{r.jam}</td>
               {showUnit ? <><td className="l nowrap"><b>{r.kode}</b></td><td className="l">{tplName(r.tpl_key)}</td></> : null}
               <td className="l"><b>{r.nama}</b></td>
               <td className="nowrap">{r.nrp}</td>
@@ -213,7 +211,7 @@ function UnitMonthTable({ rows, bln, today, unit }) {
       <div className="tscroll">
         <table className="gt-fit">
           <thead>
-            <tr><th className="l">Tanggal</th><th>Status</th><th className="l">Nama operator</th><th>NRP</th><th>HM / jam kerja</th><th>Shift</th><th>Jam</th><th>Poin rusak</th><th>Aksi</th></tr>
+            <tr><th className="l">Tanggal</th><th>Status</th><th className="l">Nama operator</th><th>NRP</th><th>HM / jam kerja</th><th>Shift</th><th>Poin rusak</th><th>Aksi</th></tr>
           </thead>
           <tbody>
             {list.map(({ tgl, r, first }) => (
@@ -226,9 +224,8 @@ function UnitMonthTable({ rows, bln, today, unit }) {
                     <td className="nowrap">{r.nrp || '–'}</td>
                     <td className="nowrap">{r.meter || '–'}</td>
                     <td>{r.shift || '–'}</td>
-                    <td>{r.jam || '–'}</td>
                     <td>{r.rusak}</td>
-                    <td className="nowrap"><Link className="btn sm" href={`/admin/p2h/f/${r.id}`}>Form</Link>{' '}<Link className="btn sm" href={`/admin/p2h/ubah?id=${r.id}`}>Ubah</Link></td>
+                    <td className="nowrap"><Link className="btn sm" href={`/admin/p2h/f/${r.id}`}>Form</Link></td>
                   </>
                 ) : (
                   <>

@@ -1,5 +1,6 @@
 import PdfLink from '@/components/PdfLink';
 import Link from 'next/link';
+import LegalTabs from '@/components/LegalTabs';
 import AutoFilter from '@/components/AutoFilter';
 import { loadLatest, loadJenisOptions, loadAllLatestCounts, sisaText, SOON_DAYS } from '@/lib/ujiriksa';
 import { fmtDate } from '@/lib/format';
@@ -31,6 +32,7 @@ export default async function Page({ searchParams }) {
 
   return (
     <>
+      <LegalTabs />
       <section className="uji-ach" aria-label="Pencapaian uji riksa">
         <div className="uji-ach-top">
           <b>{fmtPct(valid, counts.total)}</b>

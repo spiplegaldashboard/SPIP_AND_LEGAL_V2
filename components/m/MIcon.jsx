@@ -6,6 +6,7 @@ const P = {
   ttd: <><path d="M4 20h16" /><path d="M5 16c2-5 4-9 6-9 2 0 0 6 2 6s2-3 4-3" /><path d="M15 4l3 3" /></>,
   rec: <><path d="M4 13l2-5a2 2 0 0 1 2-1h8a2 2 0 0 1 2 1l2 5v4H4z" /><circle cx="8" cy="17" r="1.5" /><circle cx="16" cy="17" r="1.5" /><path d="M9 11l2 2 4-4" /></>,
   ins: <><path d="M9 4h6a1 1 0 0 1 1 1v1H8V5a1 1 0 0 1 1-1z" /><path d="M8 6H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-2" /><path d="M8.5 13l2 2 4-4" /></>,
+  lift: <><path d="M3 21h8M6 21V9l10-5" /><path d="M16 4v8" /><path d="M13 12h6l-1 4h-4z" /></>,
   tem: <><path d="M12 3l10 18H2L12 3z" /><path d="M12 10v4M12 17.5v.01" /></>,
   ach: <><path d="M3 17l6-6 4 4 8-8" /><path d="M15 7h6v6" /></>,
   dash: <><rect x="3" y="3" width="7" height="9" rx="1.5" /><rect x="14" y="3" width="7" height="5" rx="1.5" /><rect x="14" y="12" width="7" height="9" rx="1.5" /><rect x="3" y="16" width="7" height="5" rx="1.5" /></>,
