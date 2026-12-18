@@ -34,6 +34,12 @@ export async function middleware(req) {
       to.search = '';
       return NextResponse.redirect(to);
     }
+    // HP membuka daftar atau form Lifting versi komputer: arahkan ke versi HP.
+    if (process.env.MOBILE_UI !== 'off' && /^\/admin\/lifting(\/form)?$/i.test(path) && !req.nextUrl.searchParams.has('full') && !req.nextUrl.searchParams.has('id') && MOBILE_UA.test(req.headers.get('user-agent') || '') && req.cookies.get('spip_view')?.value !== 'desktop') {
+      const to = req.nextUrl.clone();
+      to.pathname = path.replace(/^\/admin/i, '/m');
+      return NextResponse.redirect(to);
+    }
     return NextResponse.next();
   }
 

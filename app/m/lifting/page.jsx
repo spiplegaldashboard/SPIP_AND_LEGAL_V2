@@ -1,0 +1,40 @@
+import Link from 'next/link';
+import MHead from '@/components/m/MHead';
+import TabDrop from '@/components/TabDrop';
+import { Chip, Item, Row } from '@/components/m/MList';
+import { db } from '@/lib/db';
+import { fmtDate } from '@/lib/format';
+import { fmtPct, CAT_LABEL, HASIL_LABEL, INSIDEN_LABEL } from '@/lib/lifting';
+
+export const metadata = { title: 'Lifting' };
+const one = (v) => (Array.isArray(v) ? v[0] : v) || '';
+
+// Lifting Plan dan Lifting Report di HP: daftar ringkas dan tombol buat baru.
+export default async function Page({ searchParams }) {
+  const t = one(searchParams.t) === 'report' ? 'report' : 'plan';
+  let rows = null;
+  try { rows = await db().query('SELECT id, no_dok, tanggal::text AS tgl, data FROM lifting_doc WHERE tipe = $1 ORDER BY tanggal DESC, id DESC LIMIT 40', [t]); } catch { rows = null; }
+  const label = t === 'plan' ? 'Lifting Plan' : 'Lifting Report';
+  return (
+    <>
+      <MHead title="Lifting" sub="Lifting Plan dan Report mobile crane" />
+      <TabDrop className="mbd" label="Lifting" items={[{ href: '/m/lifting?t=plan', label: 'Lifting Plan', on: t === 'plan' }, { href: '/m/lifting?t=report', label: 'Lifting Report', on: t === 'report' }]} />
+      <Link href={`/m/lifting/form?t=${t}`} className="mb-btn block">+ Buat {label}</Link>
+      {!rows && <p className="mb-empty">Data belum bisa dimuat.</p>}
+      <div className="mb-list">
+        {rows && rows.length === 0 && <p className="mb-empty">Belum ada {label}.</p>}
+        {rows && rows.map((r) => {
+          const d = r.data || {}; const c = d.calc || {};
+          return (
+            <Item key={r.id} title={r.no_dok} sub={d.pekerjaan || ''} meta={fmtDate(r.tgl)}
+              chip={t === 'plan' ? <Chip k={c.cat === 'kritis' ? 'soon' : 'ok'}>{CAT_LABEL[c.cat] || '–'}</Chip> : <Chip k={d.insiden === 'tidak' ? 'ok' : 'exp'}>{INSIDEN_LABEL[d.insiden] || '–'}</Chip>}>
+              <Row k="Crane" v={t === 'plan' ? (d.crane || {}).unit : d.crane_unit} />
+              {t === 'plan' ? <><Row k="Beban" v={(d.beban || {}).berat_kg ? `${(d.beban || {}).berat_kg} kg` : ''} /><Row k="Pemakaian kapasitas" v={fmtPct(c.util)} /></> : <Row k="Hasil" v={HASIL_LABEL[d.hasil] || ''} />}
+              <Link href={`/admin/lifting/cetak?t=${t}&id=${r.id}`} className="mb-btn ghost block">Lihat dan cetak</Link>
+            </Item>
+          );
+        })}
+      </div>
+    </>
+  );
+}

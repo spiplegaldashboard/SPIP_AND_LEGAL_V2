@@ -16,8 +16,27 @@ const Radio = ({ name, v, set }) => (
   </span>
 );
 
+// Checklist versi HP: satu kartu per poin dengan tiga tombol besar.
+const MbCheck = ({ items, vals, set, pre }) => (
+  <div className="lf-mbq">
+    {items.map((it, i) => (
+      <Fragment key={i}>
+        {it.g && (i === 0 || items[i - 1].g !== it.g) ? <p className="lf-mbg">{it.g}</p> : null}
+        <div className="mbf-q">
+          <div className="mbf-qt"><span className="lf-no">{i + 1}</span><span>{it.t}</span></div>
+          <div className="mbf-seg" role="radiogroup" aria-label={`${pre} ${i + 1}`}>
+            {[['ok', 'Ya'], ['bad', 'Tidak'], ['na', 'N/A']].map(([k, l]) => (
+              <button key={k} type="button" role="radio" aria-checked={vals[i] === k} className={`${k}${vals[i] === k ? ' on' : ''}`} onClick={() => set(i, k)}>{l}</button>
+            ))}
+          </div>
+        </div>
+      </Fragment>
+    ))}
+  </div>
+);
+
 // Form Lifting Plan / Lifting Report (mobile crane). t = 'plan' | 'report'.
-export default function LiftingForm({ t, initial, id, planOptions = [], cranes = [], today }) {
+export default function LiftingForm({ t, initial, id, planOptions = [], cranes = [], today, mb = false }) {
   const router = useRouter();
   const [tgl, setTgl] = useState(initial.tanggal || today);
   const [d, setD] = useState(initial.data);
@@ -60,13 +79,13 @@ export default function LiftingForm({ t, initial, id, planOptions = [], cranes =
       <h4>{title}</h4>
       <Inp label="Nama" v={d[key].nama} on={set(`${key}.nama`)} />
       <Inp label="Jabatan" v={d[key].jabatan} on={set(`${key}.jabatan`)} />
-      <SignaturePad label="Tanda tangan" onChange={set(`${key}.ttd`)} height={130} />
+      <SignaturePad label="Tanda tangan" dark={mb} onChange={set(`${key}.ttd`)} height={130} />
       {d[key].ttd && initial.data[key] && initial.data[key].ttd === d[key].ttd ? <p className="muted small">Tanda tangan tersimpan (gambar ulang untuk mengganti).</p> : null}
     </div>
   );
 
   return (
-    <form className="card filters lf-form" onSubmit={save}>
+    <form className={mb ? 'mbf-card lf-mb' : 'card filters lf-form'} onSubmit={save}>
       <p className="muted small">{LIFT_REF}</p>
       <div className="filter-grid">
         <label className="field"><span>Tanggal {t === 'plan' ? 'lifting' : 'pelaksanaan'}</span><input type="date" value={tgl} max={today} onChange={(e) => setTgl(e.target.value)} required /></label>
@@ -110,6 +129,21 @@ export default function LiftingForm({ t, initial, id, planOptions = [], cranes =
           </div>
 
           <h3>Rigging</h3>
+          {mb ? (
+            <div className="lf-rg">
+              {d.rigging.map((r, i) => (
+                <div key={i} className="lf-rgc">
+                  <Inp label={`Perlengkapan ${i + 1}`} v={r.nama} on={set(`rigging.${i}.nama`)} />
+                  <div className="lf-rg3">
+                    <Inp label="Jumlah" v={r.jumlah} on={set(`rigging.${i}.jumlah`)} inputMode="decimal" />
+                    <Inp label="SWL (kg)" v={r.swl_kg} on={set(`rigging.${i}.swl_kg`)} inputMode="decimal" />
+                    <Inp label="Berat (kg)" v={r.berat_kg} on={set(`rigging.${i}.berat_kg`)} inputMode="decimal" />
+                  </div>
+                  <button type="button" className="mb-btn ghost danger" onClick={() => setD((x) => ({ ...x, rigging: x.rigging.filter((_, k) => k !== i) }))}>Hapus baris</button>
+                </div>
+              ))}
+            </div>
+          ) : (
           <div className="tscroll">
             <table className="gt-fit">
               <thead><tr><th className="l">Perlengkapan</th><th>Jumlah</th><th>SWL (kg)</th><th>Berat (kg)</th><th /></tr></thead>
@@ -126,7 +160,8 @@ export default function LiftingForm({ t, initial, id, planOptions = [], cranes =
               </tbody>
             </table>
           </div>
-          <button type="button" className="btn sm" onClick={() => setD((x) => ({ ...x, rigging: [...x.rigging, { nama: '', jumlah: '1', swl_kg: '', berat_kg: '' }] }))}>+ Tambah rigging</button>
+          )}
+          <button type="button" className={mb ? 'mb-btn ghost block' : 'btn sm'} onClick={() => setD((x) => ({ ...x, rigging: [...x.rigging, { nama: '', jumlah: '1', swl_kg: '', berat_kg: '' }] }))}>+ Tambah rigging</button>
 
           <h3>Kondisi lapangan</h3>
           <div className="filter-grid">
@@ -157,6 +192,7 @@ export default function LiftingForm({ t, initial, id, planOptions = [], cranes =
           <label className="field"><span>Langkah kerja lifting</span><textarea rows={3} value={d.langkah} onChange={(e) => set('langkah')(e.target.value)} placeholder="1) Setup crane dan outrigger 2) Pasang rigging 3) Test lift 4) Angkat dan posisikan 5) Lepas rigging" /></label>
 
           <h3>Checklist pra-angkat</h3>
+          {mb ? <MbCheck items={flat} vals={d.cek} set={(i, v) => set(`cek.${i}`)(v)} pre="pra-angkat" /> : (
           <div className="tscroll">
             <table className="gt-fit">
               <thead><tr><th>No</th><th className="l">Poin</th><th>Terpenuhi</th></tr></thead>
@@ -170,6 +206,7 @@ export default function LiftingForm({ t, initial, id, planOptions = [], cranes =
               </tbody>
             </table>
           </div>
+          )}
         </>
       ) : (
         <>
@@ -186,6 +223,7 @@ export default function LiftingForm({ t, initial, id, planOptions = [], cranes =
             <Inp label="Supervisor lifting" v={d.personel.supervisor} on={set('personel.supervisor')} />
           </div>
           <h3>Checklist pelaksanaan</h3>
+          {mb ? <MbCheck items={REPORT_CHECK.map((tx) => ({ t: tx }))} vals={d.cek} set={(i, v) => set(`cek.${i}`)(v)} pre="pelaksanaan" /> : (
           <div className="tscroll">
             <table className="gt-fit">
               <thead><tr><th>No</th><th className="l">Poin</th><th>Terpenuhi</th></tr></thead>
@@ -196,6 +234,7 @@ export default function LiftingForm({ t, initial, id, planOptions = [], cranes =
               </tbody>
             </table>
           </div>
+          )}
           <div className="filter-grid">
             <label className="field"><span>Hasil lifting</span>
               <select value={d.hasil} onChange={(e) => set('hasil')(e.target.value)}>
@@ -221,8 +260,8 @@ export default function LiftingForm({ t, initial, id, planOptions = [], cranes =
 
       {msg && <p className={msg.t === 'ok' ? 'uji-ok' : 'ck-err'} role="status">{msg.m}</p>}
       <div className="row">
-        <button className="btn primary" disabled={busy}>{busy ? 'Menyimpan…' : id ? 'Simpan perubahan' : t === 'plan' ? 'Simpan Lifting Plan' : 'Simpan Lifting Report'}</button>
-        <button type="button" className="btn" disabled={busy} onClick={() => router.push('/admin/lifting')}>Batal</button>
+        <button className={mb ? 'mb-btn block' : 'btn primary'} disabled={busy}>{busy ? 'Menyimpan…' : id ? 'Simpan perubahan' : t === 'plan' ? 'Simpan Lifting Plan' : 'Simpan Lifting Report'}</button>
+        <button type="button" className={mb ? 'mb-btn ghost block' : 'btn'} disabled={busy} onClick={() => router.push(mb ? '/m/lifting' : '/admin/lifting')}>Batal</button>
       </div>
     </form>
   );

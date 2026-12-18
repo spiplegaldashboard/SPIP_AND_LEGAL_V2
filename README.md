@@ -7,6 +7,12 @@ Dashboard SPIP (Ringkasan, Achievement, Mapping, Temuan) dengan checklist per as
 - Setiap item SPIP menampilkan kategori **Sarana / Prasarana / Instalasi / Peralatan** beserta keterangannya.
 - Data masuk lewat Excel (menu Data & Excel). Setiap aset baru otomatis mendapat link.
 
+## v6.16.0
+
+- Judul 4D timbul di semua halaman admin dan banner dashboard (dimatikan saat cetak).
+- Halaman bertab (P2H, Kalibrasi, Riwayat inspeksi, Lifting, Data & Excel) memakai dropdown seperti Legal Compliance (components/TabDrop.jsx).
+- Lifting versi HP: /m/lifting (daftar) dan /m/lifting/form (form Plan/Report dengan checklist tombol besar). HP yang membuka /admin/lifting diarahkan ke versi HP. Mengubah dokumen lama tetap lewat komputer.
+
 ## v6.15.0
 
 - Tema HP 4D: latar gambar ASTO bergaya HUD teal dengan cahaya latar (back light), kartu dan tombol timbul bertingkat, tulisan timbul.

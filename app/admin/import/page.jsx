@@ -1,3 +1,4 @@
+import TabDrop from '@/components/TabDrop';
 import Link from 'next/link';
 import { isUnlocked } from '@/lib/guard';
 import { LockScreen, RelockButton } from '@/components/MappingLock';
@@ -35,11 +36,7 @@ export default async function Page({ searchParams }) {
         <h1>Data &amp; Excel</h1>
         <RelockButton />
       </div>
-      <nav className="row noprint" aria-label="Bagian Data & Excel" style={{ flexWrap: 'wrap', marginBottom: 12 }}>
-        {TABS.map(([k, label]) => (
-          <Link key={k} className={`chip${k === cur[0] ? ' on' : ''}`} href={`/admin/import${k === 'excel' ? '' : `?tab=${k}`}`} aria-current={k === cur[0] ? 'page' : undefined}>{label}</Link>
-        ))}
-      </nav>
+      <TabDrop label="Bagian Data & Excel" items={TABS.map(([k, label]) => ({ href: `/admin/import${k === 'excel' ? '' : `?tab=${k}`}`, label, on: k === cur[0] }))} />
       <View searchParams={sp} />
     </>
   );

@@ -1,3 +1,4 @@
+import TabDrop from '@/components/TabDrop';
 import Link from 'next/link';
 import FilterForm from '@/components/FilterForm';
 import KatBadge from '@/components/KatBadge';
@@ -92,13 +93,7 @@ export default async function Page({ searchParams }) {
 
   return (
     <>
-      <nav className="p2h-tabs noprint" aria-label="Frekuensi inspeksi">
-        {FREQ_TABS.map(([k, label]) => (
-          <Link key={k} href={`/admin/riwayat${qs({ ...keep, fr: k, page: '' })}`} className={fr === k ? 'on' : ''} aria-current={fr === k ? 'page' : undefined}>
-            {label} <span className="muted small">({fmt(cnt[k] || 0)})</span>
-          </Link>
-        ))}
-      </nav>
+      <TabDrop label="Frekuensi inspeksi" items={FREQ_TABS.map(([k, label]) => ({ href: `/admin/riwayat${qs({ ...keep, fr: k, page: '' })}`, label: `${label} (${fmt(cnt[k] || 0)})`, on: fr === k }))} />
 
       <FilterForm f={f} options={options} action="/admin/riwayat" period={false}>
         <input type="hidden" name="fr" value={fr} />

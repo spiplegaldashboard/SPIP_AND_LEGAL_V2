@@ -1,7 +1,7 @@
 'use client';
 
-import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import TabDrop from '@/components/TabDrop';
 
 const TABS = [
   ['/admin/p2h', 'Hasil P2H unit'],
@@ -9,15 +9,10 @@ const TABS = [
   ['/admin/p2h/unit', 'Unit dan QR P2H'],
 ];
 
-// Sub-menu modul P2H di halaman admin.
+// Dropdown modul P2H di halaman admin.
 export default function P2hTabs() {
   const path = usePathname();
-  return (
-    <nav className="p2h-tabs noprint" aria-label="Menu P2H">
-      {TABS.filter(([href]) => href !== '/admin/p2h/unit' || path === href).map(([href, label]) => (
-        <Link key={href} href={href} className={path === href ? 'on' : ''} aria-current={path === href ? 'page' : undefined}>{label}</Link>
-      ))}
-      <a href="/p2h" target="_blank" rel="noreferrer" className="p2h-op">Halaman operator ↗</a>
-    </nav>
-  );
+  const items = TABS.filter(([href]) => href !== '/admin/p2h/unit' || path === href).map(([href, label]) => ({ href, label, on: path === href }));
+  items.push({ href: '/p2h', label: 'Halaman operator ↗', ext: true });
+  return <TabDrop label="Menu P2H" items={items} />;
 }

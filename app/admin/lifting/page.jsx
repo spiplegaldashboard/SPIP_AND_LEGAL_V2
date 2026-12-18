@@ -1,3 +1,4 @@
+import TabDrop from '@/components/TabDrop';
 import Link from 'next/link';
 import { db } from '@/lib/db';
 import { isUnlocked } from '@/lib/guard';
@@ -30,12 +31,9 @@ export default async function Page({ searchParams }) {
   try {
     rows = await db().query(`SELECT id, no_dok, tanggal::text AS tgl, data FROM lifting_doc WHERE tipe = $1 ${cond} ORDER BY tanggal DESC, id DESC LIMIT 200`, params);
   } catch { err = true; }
-  const tab = (k, l) => <Link href={`/admin/lifting?t=${k}`} className={t === k ? 'on' : ''} aria-current={t === k ? 'page' : undefined}>{l}</Link>;
   return (
     <>
-      <nav className="p2h-tabs noprint" aria-label="Lifting">
-        {tab('plan', 'Lifting Plan')}{tab('report', 'Lifting Report')}
-      </nav>
+      <TabDrop label="Lifting" items={[{ href: '/admin/lifting?t=plan', label: 'Lifting Plan', on: t === 'plan' }, { href: '/admin/lifting?t=report', label: 'Lifting Report', on: t === 'report' }]} />
       <div className="page-h row spread noprint">
         <h1>{t === 'plan' ? 'Lifting Plan' : 'Lifting Report'} mobile crane</h1>
         <Link className="btn primary" href={`/admin/lifting/form?t=${t}`}>+ Buat {t === 'plan' ? 'Lifting Plan' : 'Lifting Report'}</Link>

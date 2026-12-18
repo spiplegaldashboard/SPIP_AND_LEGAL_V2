@@ -1688,3 +1688,53 @@ a.pg-c:hover { outline: 2px solid #0d9488; }
 .tb2-ddm small { display: block; font-weight: 400; color: #52625f; font-size: 12px; }
 .leg-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; align-items: start; }
 .leg-card h2 { margin: 0 0 4px; }
+
+/* v6.16.0: judul 4D timbul di semua halaman, dropdown pilihan halaman, form Lifting versi HP */
+main.wrap h1, main.wrap h2, main.wrap h3, .sec { color: #0b4f4a; text-shadow: 0 1px 0 #9fe3d6, 0 2px 0 #5fbfb1, 0 3px 0 #2c8f83, 0 4px 5px rgba(5, 40, 36, 0.35), 0 8px 14px rgba(5, 40, 36, 0.16), 0 0 18px rgba(183, 255, 26, 0.22); letter-spacing: 0.01em; }
+main.wrap h1 { font-size: 27px; font-weight: 800; }
+main.wrap h2, main.wrap h3 { text-shadow: 0 1px 0 #b9ece3, 0 2px 0 #7fcfc2, 0 3px 4px rgba(5, 40, 36, 0.3), 0 0 12px rgba(183, 255, 26, 0.18); }
+.tb-banner { box-shadow: 0 10px 26px rgba(4, 50, 45, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 -3px 0 rgba(0, 0, 0, 0.25); border-radius: 14px; }
+.tb-banner h1 { color: #fff; text-shadow: 0 1px 0 #bfeee5, 0 2px 0 #6fc9bc, 0 3px 0 #2f9b8d, 0 4px 0 #0d5c53, 0 6px 8px rgba(0, 0, 0, 0.55), 0 0 26px rgba(183, 255, 26, 0.6); letter-spacing: 0.04em; }
+main.wrap .card, main.wrap .tile { box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 -2px 0 rgba(13, 148, 136, 0.12) inset, 0 6px 14px rgba(8, 60, 54, 0.12), 0 18px 34px rgba(8, 60, 54, 0.1); }
+main.wrap .tile-v, main.wrap .dn-c b { text-shadow: 0 1px 0 #fff, 0 2px 0 rgba(13, 148, 136, 0.35), 0 4px 6px rgba(5, 40, 36, 0.22); }
+main.wrap .btn.primary { box-shadow: 0 4px 0 #0a5f56, 0 8px 14px rgba(5, 40, 36, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.35); transition: transform 0.08s, box-shadow 0.08s; }
+main.wrap .btn.primary:active { transform: translateY(3px); box-shadow: 0 1px 0 #0a5f56, 0 3px 6px rgba(5, 40, 36, 0.3); }
+.tb2-nav a, .tb2-dd > button { box-shadow: 0 3px 0 rgba(0, 70, 62, 0.35), 0 6px 10px rgba(0, 0, 0, 0.2), inset 0 1px 0 #fff; }
+@media print { main.wrap h1, main.wrap h2, main.wrap h3, .sec, .tb-banner h1, main.wrap .tile-v { text-shadow: none !important; } main.wrap .card, main.wrap .tile, main.wrap .btn.primary { box-shadow: none !important; } }
+
+.lgd.mbd { display: block; margin: 0 0 12px; }
+.mb .lgd > button { width: 100%; justify-content: space-between; min-height: 52px; border-radius: 18px; background: linear-gradient(180deg, var(--mb-card2), var(--mb-card)); border: 1px solid var(--mb-line); color: var(--mb-fg); box-shadow: 0 4px 0 rgba(0, 0, 0, 0.35), 0 10px 20px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.12); text-shadow: 0 1px 0 rgba(0, 0, 0, 0.6), 0 0 10px rgba(45, 212, 191, 0.4); }
+.mb .lgd-menu { left: 0; right: 0; background: #06302c; border: 1px solid var(--mb-line); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55); }
+.mb .lgd-menu a { color: var(--mb-fg); }
+.mb .lgd-menu a:hover, .mb .lgd-menu a.on { background: rgba(242, 196, 90, 0.16); color: var(--mb-fg); }
+.mb .lgd-menu small { color: var(--mb-mut); }
+
+.lf-mb { gap: 14px; }
+.lf-mb .filter-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.lf-mb .field { display: grid; gap: 7px; }
+.lf-mb .field > span, .lf-mb .mbf-f > span { font-size: 12.5px; font-weight: 700; color: var(--mb-mut); letter-spacing: 0.02em; }
+.lf-mb input, .lf-mb select, .lf-mb textarea { width: 100%; box-sizing: border-box; background: rgba(0, 0, 0, 0.25); border: 1.5px solid var(--mb-line); border-radius: 16px; color: var(--mb-fg); font-family: inherit; font-size: 16px; outline: 0; color-scheme: dark; -webkit-appearance: none; appearance: none; box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.35); }
+.lf-mb input:not([type=radio]), .lf-mb select { height: 54px; padding: 0 16px; }
+.lf-mb textarea { padding: 13px 16px; line-height: 1.4; resize: vertical; }
+.lf-mb input:focus, .lf-mb select:focus, .lf-mb textarea:focus { border-color: var(--mb-acc); box-shadow: 0 0 0 3px rgba(242, 196, 90, 0.18), inset 0 3px 6px rgba(0, 0, 0, 0.35); }
+.lf-mb select { padding-right: 42px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238fb0a8' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; }
+.lf-mb h3 { font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mb-acc); margin: 12px 0 0; padding-bottom: 8px; border-bottom: 1px solid rgba(242, 196, 90, 0.25); }
+.lf-mb h4 { font-size: 15px; margin: 0; }
+.lf-mb .muted, .lf-mb .small { color: var(--mb-mut); font-size: 12px; line-height: 1.4; }
+.lf-rg { display: grid; gap: 12px; }
+.lf-rgc { display: grid; gap: 10px; padding: 14px; border-radius: 20px; background: rgba(0, 0, 0, 0.2); border: 1px solid var(--mb-line); }
+.lf-rg3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.lf-rg3 input { padding: 0 10px !important; }
+.lf-mbq { display: grid; }
+.lf-mbg { margin: 14px 0 0; font-weight: 800; font-size: 13.5px; color: var(--mb-lime); }
+.lf-no { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: rgba(242, 196, 90, 0.18); color: var(--mb-acc); font-size: 12px; font-weight: 800; }
+.lf-mb .lf-calc { display: grid; gap: 10px; padding: 14px 16px; border-radius: 20px; background: rgba(0, 0, 0, 0.25); border: 1.5px solid var(--mb-line); color: var(--mb-fg); }
+.lf-mb .lf-calc > div { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.lf-mb .lf-calc span, .lf-mb .lf-calc small { color: var(--mb-mut); font-size: 13px; }
+.lf-mb .lf-calc b { font-size: 17px; }
+.lf-mb .lf-calc.kritis { border-color: #fbbf24; } .lf-mb .lf-calc.dilarang { border-color: #f87171; }
+.lf-mb .lf-calc ul { margin: 0; padding-left: 18px; color: #fde68a; font-size: 13px; }
+.lf-mb .lf-sigs { display: grid; gap: 14px; }
+.lf-mb .lf-sig { display: grid; gap: 12px; padding: 14px; border-radius: 20px; background: rgba(0, 0, 0, 0.2); border: 1px solid var(--mb-line); }
+.lf-mb .row { display: grid; gap: 10px; }
+.lf-mb .ck-err { color: #fecaca; } .lf-mb .uji-ok { color: #bbf7d0; }

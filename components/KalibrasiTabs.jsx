@@ -1,7 +1,7 @@
 'use client';
 
-import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import TabDrop from '@/components/TabDrop';
 
 const TABS = [
   ['/admin/kalibrasi', 'Data kalibrasi'],
@@ -11,11 +11,5 @@ const TABS = [
 
 export default function KalibrasiTabs() {
   const path = usePathname();
-  return (
-    <nav className="p2h-tabs noprint" aria-label="Menu kalibrasi">
-      {TABS.map(([href, label]) => (
-        <Link key={href} href={href} className={path === href ? 'on' : ''} aria-current={path === href ? 'page' : undefined}>{label}</Link>
-      ))}
-    </nav>
-  );
+  return <TabDrop label="Menu kalibrasi" items={TABS.map(([href, label]) => ({ href, label, on: path === href }))} />;
 }
