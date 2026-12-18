@@ -5,6 +5,11 @@ export async function register() {
   try {
     const { neon } = await import('@neondatabase/serverless');
     const sql = neon(process.env.DATABASE_URL);
+    // Lewati seluruh migrasi bila skema sudah versi ini: start server jadi 1 query, bukan puluhan (tidak ada jeda saat dibuka).
+    const SCHEMA_V = '6.15.0';
+    await sql.query('CREATE TABLE IF NOT EXISTS app_meta (k TEXT PRIMARY KEY, v TEXT NOT NULL)');
+    const cur = await sql.query("SELECT v FROM app_meta WHERE k = 'schema'");
+    if (cur[0] && cur[0].v === SCHEMA_V) return;
     await sql.query("ALTER TABLE assets ADD COLUMN IF NOT EXISTS kode_aset TEXT NOT NULL DEFAULT ''");
     await sql.query('CREATE INDEX IF NOT EXISTS assets_kode_idx ON assets (kode_aset)');
     await sql.query(`CREATE TABLE IF NOT EXISTS uji_riksa (
@@ -102,6 +107,7 @@ export async function register() {
     // Indeks untuk mempercepat dashboard, riwayat, dan temuan.
     await sql.query('CREATE INDEX IF NOT EXISTS inspections_kind_date_idx ON inspections (kind, inspected_on)');
     await sql.query('CREATE INDEX IF NOT EXISTS inspections_asset_kind_idx ON inspections (asset_id, kind, inspected_on DESC)');
+    await sql.query("INSERT INTO app_meta (k, v) VALUES ('schema', $1) ON CONFLICT (k) DO UPDATE SET v = EXCLUDED.v", [SCHEMA_V]);
   } catch (e) {
     console.error('Migrasi otomatis gagal (jalankan db/migrations/002 dan 003 manual):', e && e.message);
   }

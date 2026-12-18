@@ -5,7 +5,7 @@ import { fmtDate, fmt } from '@/lib/format';
 import { loadRecom, loadRecomUnit, recomParams } from '@/lib/recom';
 import { RECOM_PILL, RECOM_TIPE, recomStatus, sisaText, tipeName } from '@/lib/recomShared';
 import { qs } from '@/lib/qs';
-import StatusBars from '@/components/StatusBars';
+import StatusDonut from '@/components/StatusDonut';
 
 export const dynamic = 'force-dynamic';
 export const fetchCache = 'force-no-store';
@@ -45,7 +45,7 @@ export default async function Page({ searchParams }) {
 
       {data && (
         <>
-          <StatusBars
+          <StatusDonut
             title="Status commissioning (persentase)"
             segs={RSEGS}
             head={{ label: 'Semua area', total: kBase, v: { ok: k.ok, soon: k.soon, exp: k.exp, belum: k.belum } }}

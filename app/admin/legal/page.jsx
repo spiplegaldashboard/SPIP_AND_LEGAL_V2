@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { db } from '@/lib/db';
 import { jakartaToday } from '@/lib/format';
 import LegalTabs from '@/components/LegalTabs';
-import StatusBars from '@/components/StatusBars';
+import StatusDonut from '@/components/StatusDonut';
 
 export const dynamic = 'force-dynamic';
 export const fetchCache = 'force-no-store';
@@ -38,23 +38,18 @@ export default async function Page() {
     tally('SELECT DISTINCT ON (person_key, jenis_key, bidang) berlaku_sampai::text AS d FROM sertifikat_ahli ORDER BY person_key, jenis_key, bidang, berlaku_sampai DESC'),
   ]);
   const cards = [
-    ['/admin/uji-riksa', 'Uji Riksa', 'Surat keterangan uji riksa dan sertifikasi peralatan (pesawat angkat, bejana tekan, dll).', uji, 'unit', '#0891b2'],
-    ['/admin/sertifikat', 'Sertifikat Keahlian', 'Sertifikat keahlian dan SIO personel (operator, rigger, mekanik, dll).', ser, 'sertifikat', '#db2777'],
+    ['Uji Riksa', uji, 'unit'],
+    ['Sertifikat Keahlian', ser, 'sertifikat'],
   ];
   return (
     <>
       <LegalTabs />
       <h1>Legal Compliance</h1>
-      <p className="muted">Pilih bagian yang ingin dibuka.</p>
-      <div className="lg-cards">
-        {cards.map(([href, name, desc, d, unit, color]) => (
-          <Link key={href} href={href} className="card lg-card" style={{ '--tc': color }}>
-            <h2>{name}</h2>
-            <p className="muted">{desc}</p>
-            {d ? <StatusBars title={`Status ${name}`} segs={SEGS} head={{ label: 'Semua', total: d.total, v: d.v }} note={`${d.total} ${unit} terdata`} /> : <p className="muted small">Data belum tersedia.</p>}
-            <span className="btn primary">Buka {name}</span>
-          </Link>
-        ))}
+      <p className="muted">Klik pilihan di atas untuk membuka Uji Riksa atau Sertifikat Keahlian.</p>
+      <div className="leg-cards">
+        {cards.map(([name, d, unit]) => (d
+          ? <StatusDonut key={name} title={`Status ${name}`} segs={SEGS} head={{ label: 'Semua', total: d.total, v: d.v }} note={`${d.total} ${unit} terdata`} />
+          : <div key={name} className="card"><h2>{name}</h2><p className="muted small">Data belum tersedia.</p></div>))}
       </div>
     </>
   );

@@ -7,6 +7,15 @@ Dashboard SPIP (Ringkasan, Achievement, Mapping, Temuan) dengan checklist per as
 - Setiap item SPIP menampilkan kategori **Sarana / Prasarana / Instalasi / Peralatan** beserta keterangannya.
 - Data masuk lewat Excel (menu Data & Excel). Setiap aset baru otomatis mendapat link.
 
+## v6.15.0
+
+- Tema HP 4D: latar gambar ASTO bergaya HUD teal dengan cahaya latar (back light), kartu dan tombol timbul bertingkat, tulisan timbul.
+- Ikon aplikasi (PWA/iOS/Android) memakai logo KPP Mining. Di HP, hapus lalu pasang ulang aplikasi agar ikon baru terbaca.
+- Menu Legal Compliance menjadi dropdown (Uji Riksa, Sertifikat Keahlian) di bilah atas dan di halaman Legal.
+- Grafik batang diganti donat persentase dengan legenda dan batang tipis per area (Recom dan Legal).
+- Kecepatan: start server hanya 1 query (versi skema di tabel app_meta), ringkasan HP di-cache 20 detik, service worker menyimpan aset statis, header cache untuk /bg /logos /icons.
+- Perbaikan: kelas .lg-card Legal bentrok dengan halaman login, diganti .leg-card.
+
 ## v6.14.0: tema HP marun-emas, Lifting, Legal Compliance, riwayat per frekuensi
 
 - **Tampilan HP** (`/m`): tema marun gelap dan emas, beranda berkartu ringkasan "Perlu perhatian" dengan tombol emas, menu berupa ubin berbingkai emas.

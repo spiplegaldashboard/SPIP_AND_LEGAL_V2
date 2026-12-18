@@ -1,6 +1,7 @@
 import AdminNav from '@/components/AdminNav';
 import UjiTicker from '@/components/UjiTicker';
 import NavProgress from '@/components/NavProgress';
+import SwRegister from '@/components/m/SwRegister';
 import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { COOKIE, verifyToken } from '@/lib/auth';
@@ -15,6 +16,7 @@ export default async function AdminLayout({ children }) {
   return (
     <>
       <NavProgress />
+      <SwRegister />
       <AdminNav />
       <UjiTicker />
       <main className="wrap page">{children}</main>

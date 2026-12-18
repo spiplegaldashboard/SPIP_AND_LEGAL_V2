@@ -43,6 +43,41 @@ const ITEMS = [
 // Menu aktif: Legal Compliance juga menyala di halaman Uji Riksa dan Sertifikat.
 const isOn = (path, href) => (href === '/admin' ? path === href : href === '/admin/legal' ? /^\/admin\/(legal|uji-riksa|sertifikat)/.test(path) : path.startsWith(href));
 
+// Menu Legal Compliance di bilah atas: dropdown (posisi fixed agar tidak terpotong bilah yang bisa digeser).
+function LegalDrop({ on, title, path }) {
+  const [open, setOpen] = useState(false);
+  const [pos, setPos] = useState({ top: 0, left: 0 });
+  const ref = useRef(null);
+  useEffect(() => { setOpen(false); }, [path]);
+  useEffect(() => {
+    if (!open) return undefined;
+    const f = (e) => { if (ref.current && !ref.current.contains(e.target)) setOpen(false); };
+    const k = (e) => { if (e.key === 'Escape') setOpen(false); };
+    const c = () => setOpen(false);
+    document.addEventListener('mousedown', f); document.addEventListener('keydown', k); window.addEventListener('resize', c);
+    return () => { document.removeEventListener('mousedown', f); document.removeEventListener('keydown', k); window.removeEventListener('resize', c); };
+  }, [open]);
+  function toggle(e) {
+    const r = e.currentTarget.getBoundingClientRect();
+    setPos({ top: r.bottom + 8, left: Math.max(8, Math.min(r.left, window.innerWidth - 268)) });
+    setOpen(!open);
+  }
+  return (
+    <div className="tb2-dd" ref={ref}>
+      <button type="button" className={on ? 'on' : ''} title={title} onClick={toggle} aria-haspopup="menu" aria-expanded={open}>
+        {ICON.leg}<span>Legal Compliance</span>
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+      </button>
+      {open && (
+        <div className="tb2-ddm" style={{ top: pos.top, left: pos.left }} role="menu">
+          <Link href="/admin/uji-riksa" role="menuitem" className={/^\/admin\/uji-riksa/.test(path) ? 'on' : ''}>Uji Riksa<small>Surat uji riksa peralatan</small></Link>
+          <Link href="/admin/sertifikat" role="menuitem" className={/^\/admin\/sertifikat/.test(path) ? 'on' : ''}>Sertifikat Keahlian<small>Sertifikat dan SIO personel</small></Link>
+        </div>
+      )}
+    </div>
+  );
+}
+
 export default function AdminNav() {
   const path = usePathname();
   const router = useRouter();
@@ -77,6 +112,7 @@ export default function AdminNav() {
         <nav className="tb2-nav" aria-label="Menu admin" ref={navRef}>
           {ITEMS.map(([href, label, title, ic]) => {
             const on = isOn(path, href);
+            if (href === '/admin/legal') return <LegalDrop key={href} on={on} title={title} path={path} />;
             return (
               <Link key={href} href={href} title={title} className={on ? 'on' : ''} aria-current={on ? 'page' : undefined}>
                 {ICON[ic]}<span>{label}</span>
