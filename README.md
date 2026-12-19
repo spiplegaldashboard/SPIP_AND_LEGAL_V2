@@ -7,6 +7,13 @@ Dashboard SPIP (Ringkasan, Achievement, Mapping, Temuan) dengan checklist per as
 - Setiap item SPIP menampilkan kategori **Sarana / Prasarana / Instalasi / Peralatan** beserta keterangannya.
 - Data masuk lewat Excel (menu Data & Excel). Setiap aset baru otomatis mendapat link.
 
+## v6.17.0
+
+- Aplikasi operator alat angkat di alamat /op (terbuka tanpa login seperti link QR P2H, hanya forklift, merlo, crane truck, dan overhead crane). Punya manifest dan ikon pasang sendiri (id /op).
+- Menu bawah: Beranda, Aplikasi, Dashboard P2H (tombol tengah), Riwayat, Temuan. Beranda berisi pilihan P2H, Riwayat, Temuan.
+- Halaman: /op/p2h (scan atau pilih unit), /op/unit/[slug] (form P2H), /op/unit/[slug]/riwayat, /op/riwayat, /op/temuan (hanya lihat), /op/dashboard, /op/aplikasi (termasuk petunjuk pasang).
+- Komponen P2H bersama (MP2hForm, P2hScanner, P2hRiwayatView) menerima prop base="/op" supaya semua tautan tetap di dalam aplikasi operator.
+
 ## v6.16.0
 
 - Judul 4D timbul di semua halaman admin dan banner dashboard (dimatikan saat cetak).

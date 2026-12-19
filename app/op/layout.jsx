@@ -1,0 +1,22 @@
+import SwRegister from '@/components/m/SwRegister';
+
+export const dynamic = 'force-dynamic';
+export const fetchCache = 'force-no-store';
+export const revalidate = 0;
+export const metadata = {
+  title: 'P2H Operator',
+  manifest: '/op/manifest.webmanifest',
+  appleWebApp: { capable: true, title: 'P2H Operator', statusBarStyle: 'black-translucent' },
+  icons: { apple: '/icons/apple-touch-icon.png' },
+};
+export const viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover', themeColor: '#031c1a' };
+
+// Aplikasi operator alat angkat: terbuka tanpa login (seperti link QR P2H), hanya berisi P2H, riwayat, dan temuan.
+export default function OpLayout({ children }) {
+  return (
+    <>
+      {children}
+      <SwRegister />
+    </>
+  );
+}

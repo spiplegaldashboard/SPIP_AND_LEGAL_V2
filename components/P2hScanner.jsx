@@ -6,7 +6,7 @@ import { useRouter } from 'next/navigation';
 // Mode scan QR untuk operator P2H: kamera membaca QR di unit lalu langsung membuka form P2H unit itu.
 // Memakai BarcodeDetector bawaan browser (Chrome / Edge Android). Bila tidak tersedia, operator bisa
 // memakai kamera HP biasa (ketuk tautan QR) atau mengetik kode unit.
-export default function P2hScanner({ mb = false }) {
+export default function P2hScanner({ mb = false, base = '' }) {
   const router = useRouter();
   const video = useRef(null);
   const stream = useRef(null);
@@ -36,7 +36,7 @@ export default function P2hScanner({ mb = false }) {
     const m = s.match(/\/p2h\/([a-z0-9]{6,24})(?:[/?#]|$)/);
     if (m) {
       stop();
-      router.push(`/p2h/${m[1]}`);
+      router.push(`${base}${base ? '/unit' : '/p2h'}/${m[1]}`);
       return true;
     }
     if (/\/i\/[a-z0-9]{6,24}/.test(s)) {
@@ -87,7 +87,7 @@ export default function P2hScanner({ mb = false }) {
       const res = await fetch(`/api/p2h?kode=${encodeURIComponent(v)}`);
       const d = await res.json().catch(() => ({}));
       if (!res.ok) setErr(d.error || 'Unit tidak ditemukan.');
-      else router.push(`/p2h/${d.slug}`);
+      else router.push(`${base}${base ? '/unit' : '/p2h'}/${d.slug}`);
     } catch {
       setErr('Tidak bisa terhubung. Periksa sinyal lalu coba lagi.');
     }

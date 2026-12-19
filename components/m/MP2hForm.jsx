@@ -12,7 +12,7 @@ const OPTS = [
 ];
 
 // Form P2H versi HP: langsung diisi di layar, tanpa tabel.
-export default function MP2hForm({ unit, tpl, today, yesterday, todayLog }) {
+export default function MP2hForm({ unit, tpl, today, yesterday, todayLog, base = '' }) {
   const items = tpl.items;
   const [ans, setAns] = useState({});
   const [nrp, setNrp] = useState('');
@@ -110,18 +110,19 @@ export default function MP2hForm({ unit, tpl, today, yesterday, todayLog }) {
     window.scrollTo({ top: 0 });
   }
 
+  const hrRiw = base ? `${base}/unit/${unit.slug}/riwayat` : `/p2h/riwayat?u=${unit.slug}`;
   const S = done ? P2H_STATUS[done.status] : null;
   const liveCls = P2H_STATUS[live].cls;
 
   return (
     <div className="mb mbf">
-      <FormTop fallback="/p2h" />
+      <FormTop fallback={`${base}/p2h`} />
       <div className="mbf-body">
         <header className="mbf-hero">
           <p className="mbf-kode"><span>Kode unit</span><b>{unit.kode}</b></p>
           <h1>{tpl.name}</h1>
           <p className="mbf-loc"><IcPin /> {unit.lokasi || 'Lokasi belum diisi'}</p>
-          <a className="mbf-hlink" href={`/p2h/riwayat?u=${unit.slug}`}>Lihat riwayat P2H unit ini</a>
+          <a className="mbf-hlink" href={hrRiw}>Lihat riwayat P2H unit ini</a>
           {todayLog && (
             <p className={`mbf-pill ${todayLog.appr ? (todayLog.status === 'layak' ? 'ok' : 'warn') : 'red'}`}>
               P2H hari ini tercatat · {todayLog.shift}, {todayLog.jam} · {todayLog.appr ? P2H_STATUS[todayLog.status]?.label : 'Belum disetujui atasan'}
@@ -152,8 +153,8 @@ export default function MP2hForm({ unit, tpl, today, yesterday, todayLog }) {
             ]} />
             <p className="mbf-appr-wait"><b>Belum disetujui atasan.</b> Status P2H ini tetap merah sampai atasan approve dengan tanda tangan digital.</p>
             <button type="button" className="mb-btn block" onClick={again}>Isi P2H lagi</button>
-            <a href={`/p2h/riwayat?u=${unit.slug}`} className="mb-btn ghost block">Lihat riwayat P2H</a>
-            <a href="/p2h" className="mb-btn ghost block">Pilih unit lain</a>
+            <a href={hrRiw} className="mb-btn ghost block">Lihat riwayat P2H</a>
+            <a href={`${base}/p2h`} className="mb-btn ghost block">Pilih unit lain</a>
           </section>
         ) : (
           <>

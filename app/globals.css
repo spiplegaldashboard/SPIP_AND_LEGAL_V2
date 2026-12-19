@@ -1764,3 +1764,11 @@ main.wrap .tb-panel-h { text-shadow: 0 1px 0 #7fcfc2, 0 2px 0 #2c8f83, 0 3px 4px
 :root[data-theme='dark'] .lgd-menu a { color: var(--fg); } :root[data-theme='dark'] .lgd-menu a:hover, :root[data-theme='dark'] .lgd-menu a.on { background: rgba(183, 255, 26, 0.14); color: var(--fg); }
 :root[data-theme='dark'] .tb2-ddm { background: #0d3f3c; } :root[data-theme='dark'] .tb2-ddm a { color: #e6fbf6; } :root[data-theme='dark'] .tb2-ddm a:hover, :root[data-theme='dark'] .tb2-ddm a.on { background: rgba(183, 255, 26, 0.14); color: #e6fbf6; } :root[data-theme='dark'] .tb2-ddm small { color: #93bdb6; }
 :root[data-theme='dark'] main.wrap .tb-banner h1, :root[data-theme='dark'] main.wrap .tb-panel-h { color: #fff; }
+
+/* v6.17.0: aplikasi operator alat angkat (/op) */
+.mb-tiles.op3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.op-menu { display: flex; align-items: center; gap: 14px; text-decoration: none; color: inherit; }
+.op-menu > span:not(.mb-orb) { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.op-menu small { color: var(--mb-mut); font-size: 12.5px; }
+.op-menu .mb-orb { flex: none; width: 48px; height: 48px; }
+.mb-dock a.mid em { white-space: nowrap; font-size: 10.5px; }
