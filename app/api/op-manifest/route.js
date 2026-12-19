@@ -15,9 +15,9 @@ export function GET() {
     theme_color: '#031c1a',
     lang: 'id',
     icons: [
-      { src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
-      { src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
-      { src: '/icons/maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+      { src: '/icons/op-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+      { src: '/icons/op-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+      { src: '/icons/op-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
     ],
   };
   return new Response(JSON.stringify(body), { headers: { 'Content-Type': 'application/manifest+json; charset=utf-8', 'Cache-Control': 'public, max-age=3600' } });

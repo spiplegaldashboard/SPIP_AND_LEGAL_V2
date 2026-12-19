@@ -9,7 +9,7 @@ export const fetchCache = 'force-no-store';
 export const revalidate = 0;
 export const metadata = {
   title: 'Monitoring SPIP',
-  manifest: '/manifest.webmanifest',
+  manifest: '/api/spip-manifest',
   appleWebApp: { capable: true, title: 'SPIP', statusBarStyle: 'black-translucent' },
   icons: { apple: '/icons/apple-touch-icon.png' },
 };

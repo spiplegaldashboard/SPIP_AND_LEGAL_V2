@@ -7,7 +7,7 @@ export const metadata = {
   title: 'P2H Operator',
   manifest: '/api/op-manifest',
   appleWebApp: { capable: true, title: 'P2H Operator', statusBarStyle: 'black-translucent' },
-  icons: { apple: '/icons/apple-touch-icon.png' },
+  icons: { icon: '/icons/op-192.png', apple: '/icons/op-apple-touch-icon.png' },
 };
 export const viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover', themeColor: '#031c1a' };
 
