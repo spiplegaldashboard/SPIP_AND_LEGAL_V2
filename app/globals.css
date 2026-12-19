@@ -1738,3 +1738,7 @@ main.wrap .btn.primary:active { transform: translateY(3px); box-shadow: 0 1px 0 
 .lf-mb .lf-sig { display: grid; gap: 12px; padding: 14px; border-radius: 20px; background: rgba(0, 0, 0, 0.2); border: 1px solid var(--mb-line); }
 .lf-mb .row { display: grid; gap: 10px; }
 .lf-mb .ck-err { color: #fecaca; } .lf-mb .uji-ok { color: #bbf7d0; }
+
+/* v6.16.1: judul di bilah gelap tetap putih dan terbaca */
+main.wrap .tb-banner h1, main.wrap .tb-panel-h { color: #fff; text-shadow: 0 1px 0 #bfeee5, 0 2px 0 #5fbfb1, 0 3px 0 #1f7a6f, 0 4px 6px rgba(0, 0, 0, 0.55), 0 0 18px rgba(183, 255, 26, 0.45); }
+main.wrap .tb-panel-h { text-shadow: 0 1px 0 #7fcfc2, 0 2px 0 #2c8f83, 0 3px 4px rgba(0, 0, 0, 0.5), 0 0 12px rgba(183, 255, 26, 0.35); letter-spacing: 0.03em; }
