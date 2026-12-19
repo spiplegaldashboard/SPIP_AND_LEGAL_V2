@@ -5,7 +5,7 @@ export const fetchCache = 'force-no-store';
 export const revalidate = 0;
 export const metadata = {
   title: 'P2H Operator',
-  manifest: '/op/manifest.webmanifest',
+  manifest: '/api/op-manifest',
   appleWebApp: { capable: true, title: 'P2H Operator', statusBarStyle: 'black-translucent' },
   icons: { apple: '/icons/apple-touch-icon.png' },
 };

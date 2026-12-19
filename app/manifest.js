@@ -2,6 +2,7 @@ export const dynamic = 'force-static';
 
 export default function manifest() {
   return {
+    id: '/m',
     name: 'Monitoring SPIP & Legal Compliance',
     short_name: 'SPIP',
     description: 'Monitoring SPIP, uji riksa, kalibrasi, sertifikat keahlian, recom, dan P2H.',
