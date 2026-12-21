@@ -1832,7 +1832,7 @@ main.wrap .card, main.wrap .tile { transition: transform 0.22s cubic-bezier(0.2,
 .dn-ring svg { animation: fx-ring 1s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 
 /* Riak sentuh (dibuat FxInit) dan rangka muat */
-.fx-host { position: relative; overflow: hidden; }
+.fx-host { position: relative; }
 .fx-rip { position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0) 70%); pointer-events: none; animation: fx-rip 0.65s ease-out forwards; }
 .mb-load i { position: relative; overflow: hidden; }
 .mb-load i::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.14), transparent); animation: fx-shim 1.2s linear infinite; }

@@ -1,3 +1,4 @@
+import CountNum from '@/components/CountNum';
 import Link from 'next/link';
 import LogoutButton from '@/components/m/LogoutButton';
 import MIcon from '@/components/m/MIcon';
@@ -42,7 +43,7 @@ export default async function Page() {
 
       <section className="mbx-wallet" aria-label="Ringkasan perhatian">
         <div className="mbx-wl">Perlu perhatian</div>
-        <div className="mbx-wv">{perhatian} <small style={{ fontSize: 14, fontWeight: 600 }}>item</small></div>
+        <div className="mbx-wv"><CountNum value={perhatian} /> <small style={{ fontSize: 14, fontWeight: 600 }}>item</small></div>
         <div className="mbx-ws">Sertifikat, uji riksa, kalibrasi, recom, dan approval P2H yang kedaluwarsa atau segera habis</div>
         <div className="mbx-btns">
           <Link href="/m/inspeksi" className="mbx-b">Inspeksi</Link>

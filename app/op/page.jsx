@@ -1,3 +1,4 @@
+import CountNum from '@/components/CountNum';
 import Link from 'next/link';
 import OpShell from '@/components/op/OpShell';
 import MIcon from '@/components/m/MIcon';
@@ -35,7 +36,7 @@ export default async function Page() {
 
       <section className="mbx-wallet" aria-label="Ringkasan P2H hari ini">
         <div className="mbx-wl">Belum P2H hari ini</div>
-        <div className="mbx-wv">{b ? b.kpi.belum : '–'} <small style={{ fontSize: 14, fontWeight: 600 }}>unit</small></div>
+        <div className="mbx-wv">{b ? <CountNum value={b.kpi.belum} /> : '–'} <small style={{ fontSize: 14, fontWeight: 600 }}>unit</small></div>
         <div className="mbx-ws">{b ? `${b.kpi.sudah} dari ${b.kpi.total} unit alat angkat sudah P2H. ${b.kpi.belumAppr} P2H menunggu persetujuan atasan.` : 'Data belum bisa dimuat.'}</div>
         <div className="mbx-btns">
           <Link href="/op/p2h" className="mbx-b">P2H</Link>
