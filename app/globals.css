@@ -1939,8 +1939,7 @@ html[data-os='android'] .mb-head2 h1 { font-weight: 600; }
 .dn.flat .dn-main.has-aside { grid-template-columns: auto minmax(0, 1fr); }
 .dn.flat .dn-aside { grid-column: 1 / -1; border-left: 0; padding-left: 0; border-top: 1px solid #e6eeec; padding-top: 10px; }
 
-/* v6.18.3 c: grafik jenis dan detail jenis sejajar kiri-kanan */
-@media (min-width: 901px) { .cat-grid, .cat-grid.wide { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; } }
+/* v6.18.3 e: tata letak grafik Jenis / Detail Jenis dashboard dikembalikan seperti sebelum 18.3 c */
 
 /* v6.18.3 c: teks judul timbul premium dengan sapuan cahaya dan masuk bertahap (motion), 60fps (transform, opacity, filter) */
 @keyframes tx-sheen { from { background-position: 120% 0; } to { background-position: -120% 0; } }
@@ -1984,14 +1983,14 @@ html[data-os='android'] .mb-head2 h1 { font-weight: 600; }
     animation: tw-rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) backwards, tw-sheen 2.4s ease-out 0.5s 1 both;
   }
   /* judul di bilah gelap dan foto login */
-  main.wrap .tb-banner h1, main.wrap .tb-panel-h, .lg-copy h2, .lg-hero h1 {
+  .lg-copy h2, .lg-hero h1 {
     background-image: linear-gradient(100deg, #ffffff 0%, #ffffff 38%, #ffe9a8 46%, #ffffff 50%, #a7f3e3 55%, #ffffff 62%, #ffffff 100%);
     background-size: 260% 100%; background-position: 130% 0;
     -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent !important; text-shadow: none !important;
     filter: drop-shadow(0 1px 0 #0b5c52) drop-shadow(0 2px 0 #08463f) drop-shadow(0 4px 6px rgba(0, 0, 0, 0.55));
     animation: tw-rise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) backwards, tw-sheen 2.6s ease-out 0.5s 1 both;
   }
-  main.wrap .tb-banner h1, .lg-copy h2 { animation: tw-rise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) backwards, tw-sheen 8s linear 1.5s infinite; }
+  .lg-copy h2 { animation: tw-rise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) backwards, tw-sheen 8s linear 1.5s infinite; }
 }
 @media (prefers-color-scheme: dark) {
   @supports ((-webkit-background-clip: text) or (background-clip: text)) {
