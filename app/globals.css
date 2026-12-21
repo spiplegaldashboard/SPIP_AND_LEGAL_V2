@@ -1772,3 +1772,72 @@ main.wrap .tb-panel-h { text-shadow: 0 1px 0 #7fcfc2, 0 2px 0 #2c8f83, 0 3px 4px
 .op-menu small { color: var(--mb-mut); font-size: 12.5px; }
 .op-menu .mb-orb { flex: none; width: 48px; height: 48px; }
 .mb-dock a.mid em { white-space: nowrap; font-size: 10.5px; }
+
+/* v6.18.0: animasi 60fps (hanya transform dan opacity) dan "design spells" */
+@keyframes fx-in { from { opacity: 0; transform: translate3d(0, 18px, 0) scale(0.98); } to { opacity: 1; transform: none; } }
+@keyframes fx-pop { 0% { transform: scale(0.8); } 55% { transform: scale(1.12); } 100% { transform: scale(1); } }
+@keyframes fx-sheen { 0%, 62% { transform: translate3d(-130%, 0, 0) skewX(-18deg); } 100% { transform: translate3d(330%, 0, 0) skewX(-18deg); } }
+@keyframes fx-halo { 0% { transform: scale(0.92); opacity: 0.55; } 100% { transform: scale(1.55); opacity: 0; } }
+@keyframes fx-ping { 0% { transform: scale(1); opacity: 0.6; } 80%, 100% { transform: scale(2.1); opacity: 0; } }
+@keyframes fx-drift { from { transform: scale(1.06) translate3d(0, 0, 0); } to { transform: scale(1.16) translate3d(-1.5%, -1.2%, 0); } }
+@keyframes fx-orb { 0% { transform: translate3d(-12%, 8%, 0) scale(1); opacity: 0.55; } 50% { opacity: 0.85; } 100% { transform: translate3d(14%, -10%, 0) scale(1.25); opacity: 0.55; } }
+@keyframes fx-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes fx-ring { from { transform: rotate(-250deg); opacity: 0; } to { transform: rotate(-90deg); opacity: 1; } }
+@keyframes fx-rip { from { transform: scale(0); opacity: 0.45; } to { transform: scale(1); opacity: 0; } }
+@keyframes fx-shim { from { transform: translate3d(-100%, 0, 0); } to { transform: translate3d(100%, 0, 0); } }
+@keyframes fx-bar { from { transform: scaleY(0.05); } to { transform: scaleY(1); } }
+
+/* Masuk bertahap tiap bagian halaman */
+.mb-body > *, main.wrap > * { animation: fx-in 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.mb-body > *:nth-child(2), main.wrap > *:nth-child(2) { animation-delay: 0.06s; }
+.mb-body > *:nth-child(3), main.wrap > *:nth-child(3) { animation-delay: 0.12s; }
+.mb-body > *:nth-child(4), main.wrap > *:nth-child(4) { animation-delay: 0.18s; }
+.mb-body > *:nth-child(5), main.wrap > *:nth-child(5) { animation-delay: 0.24s; }
+.mb-body > *:nth-child(n + 6), main.wrap > *:nth-child(n + 6) { animation-delay: 0.3s; }
+.mb-tiles > *, .mb-list > *, .dn-leg li { animation: fx-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.mb-tiles > *:nth-child(1), .mb-list > *:nth-child(1) { animation-delay: 0.1s; } .mb-tiles > *:nth-child(2), .mb-list > *:nth-child(2) { animation-delay: 0.15s; }
+.mb-tiles > *:nth-child(3), .mb-list > *:nth-child(3) { animation-delay: 0.2s; } .mb-tiles > *:nth-child(4), .mb-list > *:nth-child(4) { animation-delay: 0.25s; }
+.mb-tiles > *:nth-child(5), .mb-list > *:nth-child(5) { animation-delay: 0.3s; } .mb-tiles > *:nth-child(6), .mb-list > *:nth-child(6) { animation-delay: 0.35s; }
+.mb-tiles > *:nth-child(7), .mb-list > *:nth-child(7) { animation-delay: 0.4s; } .mb-tiles > *:nth-child(n + 8), .mb-list > *:nth-child(n + 8) { animation-delay: 0.45s; }
+
+/* Latar HP hidup: gambar bergerak pelan dan cahaya melayang */
+.mb::before { animation: fx-drift 26s ease-in-out infinite alternate; will-change: transform; }
+.mb-body::before { content: ''; position: fixed; z-index: -1; left: -20%; top: 8%; width: 90vw; height: 90vw; max-width: 720px; max-height: 720px; border-radius: 50%; background: radial-gradient(circle, rgba(45, 212, 191, 0.32), rgba(45, 212, 191, 0) 68%); pointer-events: none; animation: fx-orb 14s ease-in-out infinite alternate; will-change: transform, opacity; }
+
+/* Kilau lewat pada kartu dompet dan tombol emas */
+.mbx-wallet { overflow: hidden; }
+.mbx-wallet::before { content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 38%; background: linear-gradient(100deg, transparent, rgba(255, 244, 200, 0.16), transparent); pointer-events: none; animation: fx-sheen 7s ease-in-out infinite; will-change: transform; }
+.mb a.mbx-b, .mb-btn { position: relative; overflow: hidden; }
+.mb a.mbx-b::after, .mb-btn::after { content: ''; position: absolute; top: 0; bottom: 0; left: 0; width: 40%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.55), transparent); pointer-events: none; animation: fx-sheen 5.5s ease-in-out infinite; }
+.mb a.mbx-b:nth-child(2)::after { animation-delay: 0.35s; } .mb a.mbx-b:nth-child(3)::after { animation-delay: 0.7s; }
+
+/* Tombol tengah menu bawah berdenyut, lencana angka berdetak */
+.mb-dock a.mid .mb-dock-ic { position: relative; }
+.mb-dock a.mid .mb-dock-ic::after { content: ''; position: absolute; inset: 0; border-radius: 50%; border: 2px solid rgba(242, 196, 90, 0.8); pointer-events: none; animation: fx-halo 2.4s ease-out infinite; }
+.mb-dot::after { content: ''; position: absolute; inset: -2px; border-radius: 99px; background: inherit; z-index: -1; animation: fx-ping 2.2s ease-out infinite; }
+.mb-dot { z-index: 1; }
+
+/* Sentuh: ikon melayang, kartu terangkat, tombol pilihan memantul */
+.mb-tile .mb-orb svg { transition: transform 0.25s cubic-bezier(0.2, 0.9, 0.3, 1.4); }
+.mb-tile:active .mb-orb svg, .mb-tile:hover .mb-orb svg { transform: translateY(-3px) scale(1.12) rotate(-4deg); }
+.mb-bid { transition: transform 0.18s ease; } .mb-bid:active { transform: scale(0.985); }
+.mbf-seg button.on, .mb-tabs a.on { animation: fx-pop 0.32s cubic-bezier(0.2, 0.9, 0.3, 1.4); }
+main.wrap .card, main.wrap .tile { transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.22s; }
+@media (hover: hover) { main.wrap .card:hover, main.wrap .tile:hover { transform: translate3d(0, -4px, 0); } main.wrap .btn:hover { transform: translate3d(0, -2px, 0); } }
+.tb2-nav a, .tb2-dd > button { transition: transform 0.15s ease; } .tb2-nav a:hover, .tb2-dd > button:hover { transform: translate3d(0, -2px, 0); }
+
+/* Batang dan grafik tumbuh saat muncul */
+.mb-bar i { transform-origin: left center; animation: fx-grow 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.25s both; }
+.dn-bar span { transform-origin: left center; animation: fx-grow 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.3s both; }
+.dn-ring svg { animation: fx-ring 1s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+
+/* Riak sentuh (dibuat FxInit) dan rangka muat */
+.fx-host { position: relative; overflow: hidden; }
+.fx-rip { position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0) 70%); pointer-events: none; animation: fx-rip 0.65s ease-out forwards; }
+.mb-load i { position: relative; overflow: hidden; }
+.mb-load i::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.14), transparent); animation: fx-shim 1.2s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+@media print { * { animation: none !important; } }

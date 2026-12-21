@@ -2,6 +2,7 @@ import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { COOKIE, verifyToken } from '@/lib/auth';
 import MBottomNav from '@/components/m/MBottomNav';
+import FxInit from '@/components/FxInit';
 import SwRegister from '@/components/m/SwRegister';
 
 export const dynamic = 'force-dynamic';
@@ -23,6 +24,7 @@ export default async function MLayout({ children }) {
       <div className="mb-body">{children}</div>
       <MBottomNav />
       <SwRegister />
+      <FxInit />
     </div>
   );
 }

@@ -7,6 +7,13 @@ Dashboard SPIP (Ringkasan, Achievement, Mapping, Temuan) dengan checklist per as
 - Setiap item SPIP menampilkan kategori **Sarana / Prasarana / Instalasi / Peralatan** beserta keterangannya.
 - Data masuk lewat Excel (menu Data & Excel). Setiap aset baru otomatis mendapat link.
 
+## v6.18.0
+
+- Animasi 60fps (hanya transform dan opacity): bagian halaman masuk bertahap, latar HP bergerak pelan dengan cahaya melayang, kilau lewat pada kartu dan tombol emas, halo berdenyut pada tombol tengah, lencana angka berdetak, batang dan donat tumbuh saat muncul, rangka muat berkilau.
+- Design spells: angka menghitung naik, riak sentuh pada tombol dan kartu, ikon menu melompat saat disentuh, tombol pilihan memantul, kartu desktop terangkat saat disorot.
+- Semua animasi mati otomatis bila perangkat memakai "kurangi gerakan" dan saat cetak (components/FxInit.jsx, blok v6.18.0 di globals.css).
+- Aplikasi operator /op: ikon sendiri (op-*.png), manifest di /api/op-manifest. Manifest SPIP di /api/spip-manifest (cakupan /m). Hapus app/manifest.js dan app/op/manifest.js bila masih ada.
+
 ## v6.17.0
 
 - Aplikasi operator alat angkat di alamat /op (terbuka tanpa login seperti link QR P2H, hanya forklift, merlo, crane truck, dan overhead crane). Punya manifest dan ikon pasang sendiri (id /op).

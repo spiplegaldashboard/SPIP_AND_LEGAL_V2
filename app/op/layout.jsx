@@ -1,3 +1,4 @@
+import FxInit from '@/components/FxInit';
 import SwRegister from '@/components/m/SwRegister';
 
 export const dynamic = 'force-dynamic';
@@ -17,6 +18,7 @@ export default function OpLayout({ children }) {
     <>
       {children}
       <SwRegister />
+      <FxInit />
     </>
   );
 }

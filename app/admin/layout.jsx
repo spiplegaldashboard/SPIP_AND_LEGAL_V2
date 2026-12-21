@@ -1,6 +1,7 @@
 import AdminNav from '@/components/AdminNav';
 import UjiTicker from '@/components/UjiTicker';
 import NavProgress from '@/components/NavProgress';
+import FxInit from '@/components/FxInit';
 import SwRegister from '@/components/m/SwRegister';
 import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
@@ -17,6 +18,7 @@ export default async function AdminLayout({ children }) {
     <>
       <NavProgress />
       <SwRegister />
+      <FxInit />
       <AdminNav />
       <UjiTicker />
       <main className="wrap page">{children}</main>
