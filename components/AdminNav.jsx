@@ -20,11 +20,12 @@ const ICON = {
   p2h: I(<><rect x="3" y="9" width="18" height="8" rx="2" /><circle cx="7.5" cy="17.5" r="1.5" /><circle cx="16.5" cy="17.5" r="1.5" /><path d="M7 9V5h6l2 4M11 5v4" /></>),
   leg: I(<><path d="M12 3v18M5 7h14" /><path d="M5 7l-3 7a3 3 0 0 0 6 0L5 7zM19 7l-3 7a3 3 0 0 0 6 0l-3-7z" /><path d="M8 21h8" /></>),
   lift: I(<><path d="M3 21h9M6 21V10l11-6" /><path d="M17 4v9" /><path d="M14 13h6l-1 4h-4z" /></>),
+  lp: I(<><rect x="5" y="4" width="14" height="17" rx="2" /><path d="M9 4V3h6v1M9 12l2 2 4-4M9 17h6" /></>),
   xls: I(<><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-6-6z" /><path d="M14 3v6h6M9 14l4 4M13 14l-4 4" /></>),
 };
 
 // Warna ikon menu HP (gaya aplikasi super-app): latar bulat berwarna per menu.
-const TINT = { dash: '#0b7f77', ach: '#2563eb', his: '#7c3aed', tem: '#dc2626', uji: '#0891b2', p2h: '#ea580c', kal: '#ca8a04', rec: '#16a34a', ser: '#db2777', leg: '#0e7490', lift: '#d97706', xls: '#475569' };
+const TINT = { dash: '#0b7f77', ach: '#2563eb', his: '#7c3aed', tem: '#dc2626', uji: '#0891b2', p2h: '#ea580c', kal: '#ca8a04', rec: '#16a34a', ser: '#db2777', leg: '#0e7490', lift: '#d97706', lp: '#f59e0b', xls: '#475569' };
 const DOCK = ['dash', 'tem', 'p2h', 'leg'];
 
 const ITEMS = [
@@ -83,8 +84,39 @@ export default function AdminNav() {
   const router = useRouter();
   const navRef = useRef(null);
   const [sheet, setSheet] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const lastRef = useRef(null);
 
   useEffect(() => { setSheet(false); }, [path]);
+
+  // Efek 4D: tombol menjungkit mengikuti arah kursor dan kilau bergeser ke titik kursor.
+  function tiltOff(el) {
+    if (!el) return;
+    el.style.removeProperty('--rx'); el.style.removeProperty('--ry'); el.style.removeProperty('--mx');
+  }
+  function tilt(e) {
+    const el = e.target.closest ? e.target.closest('a, button') : null;
+    if (lastRef.current && lastRef.current !== el) tiltOff(lastRef.current);
+    if (!el || !navRef.current || !navRef.current.contains(el)) { lastRef.current = null; return; }
+    const r = el.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5;
+    const y = (e.clientY - r.top) / r.height - 0.5;
+    el.style.setProperty('--ry', `${(x * 18).toFixed(1)}deg`);
+    el.style.setProperty('--rx', `${(-y * 16).toFixed(1)}deg`);
+    el.style.setProperty('--mx', `${((x + 0.5) * 100).toFixed(0)}%`);
+    lastRef.current = el;
+  }
+  function tiltReset() { tiltOff(lastRef.current); lastRef.current = null; }
+  async function copyLp() {
+    const url = `${window.location.origin}/lp`;
+    try { await navigator.clipboard.writeText(url); } catch {
+      const t = document.createElement('textarea'); t.value = url; document.body.appendChild(t); t.select();
+      try { document.execCommand('copy'); } catch { /* abaikan */ }
+      t.remove();
+    }
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1800);
+  }
   useEffect(() => {
     document.body.style.overflow = sheet ? 'hidden' : '';
     return () => { document.body.style.overflow = ''; };
@@ -109,7 +141,7 @@ export default function AdminNav() {
     <header className="topbar tb2">
       <div className="tb2-in">
         <div className="tb2-left"><Logos size="xs" /></div>
-        <nav className="tb2-nav" aria-label="Menu admin" ref={navRef}>
+        <nav className="tb2-nav" aria-label="Menu admin" ref={navRef} onPointerMove={tilt} onPointerLeave={tiltReset}>
           {ITEMS.map(([href, label, title, ic]) => {
             const on = isOn(path, href);
             if (href === '/admin/legal') return <LegalDrop key={href} on={on} title={title} path={path} />;
@@ -119,6 +151,13 @@ export default function AdminNav() {
               </Link>
             );
           })}
+          <span className="nv-lp">
+            <a href="/lp" target="_blank" rel="noopener noreferrer" title="Link khusus pengajuan Lifting Plan (tanpa login, bisa dibagikan ke pengaju)">{ICON.lp}<span>Ajukan Lifting Plan</span></a>
+            <button type="button" onClick={copyLp} title="Salin link pengajuan Lifting Plan" aria-label="Salin link pengajuan Lifting Plan">{copied ? '✓' : (
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15V6a2 2 0 0 1 2-2h9" /></svg>
+            )}</button>
+            {copied ? <i className="nv-tip" role="status">Link tersalin</i> : null}
+          </span>
         </nav>
         <button type="button" className="tb2-circle" onClick={logout} aria-label="Keluar" title="Keluar">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" /></svg>
@@ -150,6 +189,10 @@ export default function AdminNav() {
                 </Link>
               );
             })}
+            <a href="/lp" target="_blank" rel="noopener noreferrer" onClick={() => setSheet(false)}>
+              <span className="gj-ic" style={{ background: TINT.lp }}>{ICON.lp}</span>
+              <em>Ajukan LP</em>
+            </a>
             <button type="button" onClick={logout}>
               <span className="gj-ic" style={{ background: '#64748b' }}>
                 <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" /></svg>

@@ -28,6 +28,16 @@ export default async function Page({ searchParams }) {
   } catch {
     data = null;
   }
+  // Unit berstatus scrap dikeluarkan dari populasi: tidak dihitung di total, grafik, ringkasan area, maupun daftar unit.
+  if (data) {
+    const scrapN = data.areas.reduce((n, a) => n + (a.scrap || 0), 0);
+    data = {
+      ...data,
+      rows: data.rows.filter((r) => r.st.key !== 'scrap'),
+      areas: data.areas.map((a) => ({ ...a, total: Math.max(a.total - (a.scrap || 0), 0), scrap: 0 })).filter((a) => a.total > 0),
+      kpi: { ...data.kpi, total: Math.max(data.kpi.total - scrapN, 0) },
+    };
+  }
   const k = data && data.kpi;
   const masalah = k ? k.exp + k.belum : 0;
   const kBase = k ? k.ok + k.soon + k.exp + k.belum : 0;
@@ -54,17 +64,17 @@ export default async function Page({ searchParams }) {
               <div><h3 className="dn-ah">Ringkasan per area</h3>
               <div className="tscroll">
                           <table className="gt-fit">
-                            <thead><tr><th className="l">Area</th><th>Total</th><th>Berlaku</th><th>Segera habis</th><th>Expired</th><th>Belum recom</th><th>Scrap</th><th>Lainnya</th><th>Temuan open</th><th>Progress</th><th>Closed</th><th>% sudah recom</th></tr></thead>
+                            <thead><tr><th className="l">Area</th><th>Total</th><th>Berlaku</th><th>Segera habis</th><th>Expired</th><th>Belum recom</th><th>Lainnya</th><th>Temuan open</th><th>Progress</th><th>Closed</th><th>% sudah recom</th></tr></thead>
                             <tbody>
                               {data.areas.map((a) => (
                                 <tr key={a.area}>
                                   <td className="l"><Link href={`/admin/recom${qs({ area: a.area })}`}>{a.area || '(tanpa area)'}</Link></td>
-                                  <td>{a.total}</td><td>{a.ok}</td><td>{a.soon}</td><td>{a.exp}</td><td>{a.belum}</td><td>{a.scrap}</td><td>{a.lain}</td>
+                                  <td>{a.total}</td><td>{a.ok}</td><td>{a.soon}</td><td>{a.exp}</td><td>{a.belum}</td><td>{a.lain}</td>
                                   <td>{a.open}</td><td>{a.prog}</td><td>{a.closed}</td>
                                   <td><b>{pct(a.ok + a.soon, Math.max(a.total - a.scrap - a.lain, 0))}</b></td>
                                 </tr>
                               ))}
-                              {!data.areas.length && <tr><td colSpan={12} className="muted" style={{ padding: 18 }}>Belum ada unit. Impor atau tambah unit lewat menu Data & Excel.</td></tr>}
+                              {!data.areas.length && <tr><td colSpan={11} className="muted" style={{ padding: 18 }}>Belum ada unit. Impor atau tambah unit lewat menu Data & Excel.</td></tr>}
                             </tbody>
                           </table>
                         </div></div>
@@ -94,7 +104,7 @@ export default async function Page({ searchParams }) {
                   <option value="">Semua</option>
                   <option value="masalah">Expired + belum recom</option>
                   <option value="ok">Berlaku</option><option value="soon">Segera habis</option><option value="exp">Expired</option><option value="belum">Belum recom</option>
-                  <option value="scrap">Scrap</option><option value="mutasi">Mutasi</option><option value="standby">Standby</option><option value="breakdown">Breakdown</option>
+                  <option value="mutasi">Mutasi</option><option value="standby">Standby</option><option value="breakdown">Breakdown</option>
                 </select>
               </label>
               <label className="field"><span>Jenis</span>
@@ -120,7 +130,7 @@ export default async function Page({ searchParams }) {
               </thead>
               <tbody>
                 {data.rows.map((r, i) => (
-                  <tr key={r.id} className={r.st.key === 'exp' || r.st.key === 'belum' ? 'uji-row-exp' : r.st.key === 'soon' ? 'uji-row-soon' : ['scrap', 'mutasi'].includes(r.st.key) ? 'muted' : ''}>
+                  <tr key={r.id} className={r.st.key === 'exp' || r.st.key === 'belum' ? 'uji-row-exp' : r.st.key === 'soon' ? 'uji-row-soon' : ['mutasi'].includes(r.st.key) ? 'muted' : ''}>
                     <td className="no">{i + 1}</td>
                     <td className="nowrap"><b>{r.kode}</b></td>
                     <td>{r.merk || '–'}</td><td>{r.perusahaan || '–'}</td><td>{r.area || '–'}</td>
