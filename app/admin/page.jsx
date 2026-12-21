@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import FilterForm from '@/components/FilterForm';
 import KatBadge from '@/components/KatBadge';
-import HBars from '@/components/HBars';
+import DetailDonut from '@/components/DetailDonut';
 import GroupedBars, { Legend, valuesOf } from '@/components/GroupedBars';
 import { db } from '@/lib/db';
 import { parseFilters, statsBy, filterOptions, rollup } from '@/lib/stats';
@@ -104,7 +104,7 @@ export default async function Page({ searchParams }) {
               <GroupedBars groups={jenis} />
             </Panel>
             <Panel title={`Implementasi Detail Jenis SPIP · ${k}`}>
-              <HBars groups={detail} />
+              <DetailDonut groups={detail} />
             </Panel>
           </div>
         </section>

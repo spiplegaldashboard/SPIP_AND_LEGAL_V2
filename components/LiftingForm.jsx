@@ -253,9 +253,9 @@ export default function LiftingForm({ t, initial, id, planOptions = [], cranes =
         </>
       )}
 
+      <p className={mb ? 'mb-note' : 'muted small'}>Persetujuan atasan (Disetujui oleh) dilakukan terpisah lewat halaman Approval setelah form ini disimpan, sama seperti approval P2H.</p>
       <div className="lf-sigs">
         {sigBlock('dibuat', t === 'plan' ? 'Dibuat oleh (Supervisor / Appointed Person)' : 'Dibuat oleh (Supervisor lifting)')}
-        {sigBlock('disetujui', 'Disetujui oleh (Atasan / Safety)')}
       </div>
 
       {msg && <p className={msg.t === 'ok' ? 'uji-ok' : 'ck-err'} role="status">{msg.m}</p>}

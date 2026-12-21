@@ -19,7 +19,7 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="id" className={`${head.variable} ${body.variable}`}>
+    <html lang="id" suppressHydrationWarning className={`${head.variable} ${body.variable}`}>
       <body>{children}</body>
     </html>
   );

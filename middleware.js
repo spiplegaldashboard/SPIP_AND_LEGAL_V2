@@ -40,6 +40,13 @@ export async function middleware(req) {
       to.pathname = path.replace(/^\/admin/i, '/m');
       return NextResponse.redirect(to);
     }
+    // HP membuka cetak Lifting versi komputer: arahkan ke tampilan HP (kartu rapi, cetak tetap 1 lembar).
+    if (process.env.MOBILE_UI !== 'off' && /^\/admin\/lifting\/cetak$/i.test(path) && req.nextUrl.searchParams.get('id') && !req.nextUrl.searchParams.has('full') && MOBILE_UA.test(req.headers.get('user-agent') || '') && req.cookies.get('spip_view')?.value !== 'desktop') {
+      const to = req.nextUrl.clone();
+      to.pathname = '/m/lifting/lihat';
+      to.search = `?id=${encodeURIComponent(req.nextUrl.searchParams.get('id'))}`;
+      return NextResponse.redirect(to);
+    }
     return NextResponse.next();
   }
 

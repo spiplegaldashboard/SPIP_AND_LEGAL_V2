@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import SignaturePad from '@/components/SignaturePad';
 
 // Approval P2H oleh atasan: identitas + tanda tangan digital. mobile = gaya aplikasi HP.
-export default function P2hApproval({ id, mobile = false, backTo = '' }) {
+export default function P2hApproval({ id, mobile = false, backTo = '', endpoint = '/api/admin/p2h-approve', what = 'P2H' }) {
   const [nrp, setNrp] = useState('');
   const [name, setName] = useState('');
   const [jabatan, setJabatan] = useState('');
@@ -31,7 +31,7 @@ export default function P2hApproval({ id, mobile = false, backTo = '' }) {
     if (!ttd) return setErr('Tanda tangan atasan wajib diisi.');
     setBusy(true);
     try {
-      const res = await fetch('/api/admin/p2h-approve', {
+      const res = await fetch(endpoint, {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ id, nrp: n, name: name.trim(), jabatan: jabatan.trim(), note: note.trim(), ttd }),
       });
@@ -44,13 +44,13 @@ export default function P2hApproval({ id, mobile = false, backTo = '' }) {
     setBusy(false);
   }
 
-  if (ok) return <p className={mobile ? 'mbf-banner ok' : 'appr-msg ok'}>Approval tersimpan. P2H ini sudah disetujui.</p>;
+  if (ok) return <p className={mobile ? 'mbf-banner ok' : 'appr-msg ok'}>Approval tersimpan. {what} ini sudah disetujui.</p>;
 
   const F = mobile ? 'mbf-f' : 'field';
   return (
     <section className={mobile ? 'mbf-card' : 'card appr-card'}>
       <h2 className={mobile ? 'mbf-h' : ''} style={mobile ? undefined : { marginTop: 0 }}>Approval atasan</h2>
-      <p className={mobile ? 'mb-note' : 'muted small'}>Periksa hasil P2H di atas. Setelah ditandatangani, status P2H berubah dari merah menjadi hasil pemeriksaannya.</p>
+      <p className={mobile ? 'mb-note' : 'muted small'}>{what === 'P2H' ? 'Periksa hasil P2H di atas. Setelah ditandatangani, status P2H berubah dari merah menjadi hasil pemeriksaannya.' : `Periksa dokumen ${what} di atas. Tanda tangan atasan akan muncul pada kolom Disetujui oleh saat dokumen dicetak.`}</p>
       <div className={mobile ? 'mbf-grid' : 'appr-grid'}>
         <label className={F}><span>NRP atasan</span><input autoCapitalize="characters" autoComplete="off" value={nrp} maxLength={15} placeholder="mis. 12345678" onChange={(e) => setNrp(e.target.value.toUpperCase().replace(/\s/g, ''))} /></label>
         <label className={F}><span>Nama atasan</span><input value={name} maxLength={80} placeholder="Nama lengkap" onChange={(e) => setName(e.target.value)} /></label>
@@ -59,7 +59,7 @@ export default function P2hApproval({ id, mobile = false, backTo = '' }) {
       <label className={F}><span>Catatan atasan (opsional)</span><textarea rows={2} maxLength={300} value={note} placeholder="mis. unit boleh jalan setelah perbaikan selesai" onChange={(e) => setNote(e.target.value)} /></label>
       <SignaturePad dark={mobile} label="Tanda tangan atasan" onChange={setTtd} />
       {err && <p className={mobile ? 'mbf-err inline' : 'appr-msg bad'} role="alert">{err}</p>}
-      <button type="button" className={mobile ? 'mb-btn block' : 'btn primary'} disabled={busy} onClick={submit}>{busy ? 'Menyimpan…' : 'Setujui P2H'}</button>
+      <button type="button" className={mobile ? 'mb-btn block' : 'btn primary'} disabled={busy} onClick={submit}>{busy ? 'Menyimpan…' : `Setujui ${what}`}</button>
     </section>
   );
 }

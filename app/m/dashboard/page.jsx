@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import MHead from '@/components/m/MHead';
+import MRing from '@/components/m/MRing';
 import { parseFilters, statsBy } from '@/lib/stats';
 import { fmt, pct } from '@/lib/format';
 import { KATEGORI_ORDER } from '@/lib/spip';
@@ -9,9 +10,11 @@ const one = (v) => (Array.isArray(v) ? v[0] : v) || '';
 const COL = { Sarana: '#fbbf24', Prasarana: '#22d3ee', Instalasi: '#a78bfa', Peralatan: '#4ade80' };
 const tone = (a) => (a >= 1 ? 'ok' : a >= 0.8 ? 'soon' : 'exp');
 
-function Bar({ v }) {
-  return <div className="mb-bar"><i className={tone(v)} style={{ width: `${Math.min(100, Math.round((v || 0) * 100))}%` }} /></div>;
-}
+const RingFor = ({ r, size = 62 }) => (
+  <MRing size={size} stroke={15} segs={[{ n: r.sudah, color: '#4ade80' }, { n: r.belum, color: '#fbbf24' }]} total={r.plan || r.sudah + r.belum || 1} label={`Capaian ${pct(r.ach)}`}>
+    <b className="mr-vs">{pct(r.ach)}</b>
+  </MRing>
+);
 
 // Dashboard SPIP versi HP: capaian inspeksi per kategori, ketuk kategori untuk melihat per jenis.
 export default async function Page({ searchParams }) {
@@ -29,14 +32,16 @@ export default async function Page({ searchParams }) {
         <div className="mb-list">
           {rows.length === 0 && <p className="mb-empty">Belum ada data.</p>}
           {rows.map((r) => (
-            <div key={r.jenis} className="mb-bid">
+            <div key={r.jenis} className="mb-bid mr-item">
+              <RingFor r={r} />
+              <div className="mr-item-b">
               <div className="mb-bid-t"><b>{r.jenis || '(tanpa jenis)'}</b><small>{pct(r.ach)}</small></div>
-              <Bar v={r.ach} />
               <div className="mb-bid-c">
                 <span className="mb-chip na">Plan {fmt(r.plan)}</span>
                 <span className="mb-chip ok">Sudah {fmt(r.sudah)}</span>
                 {r.belum > 0 && <span className="mb-chip soon">Belum {fmt(r.belum)}</span>}
                 {r.tem > 0 && <span className="mb-chip exp">Temuan {fmt(r.tem)}</span>}
+              </div>
               </div>
             </div>
           ))}
@@ -52,12 +57,15 @@ export default async function Page({ searchParams }) {
       <MHead title="Dashboard" sub="Capaian inspeksi SPIP" />
       <section className="mb-card mb-big">
         <small>ACH inspeksi</small>
-        <b className={tone(ach)}>{pct(ach)}</b>
-        <Bar v={ach} />
-        <div className="mb-sum-cols">
-          <span className="mb-sc"><b>{fmt(tot.plan)}</b><em>Plan</em></span>
-          <span className="mb-sc ok"><b>{fmt(tot.sudah)}</b><em>Sudah</em></span>
-          <span className="mb-sc soon"><b>{fmt(tot.belum)}</b><em>Belum</em></span>
+        <div className="mr-wrap">
+          <MRing size={142} stroke={13} segs={[{ n: tot.sudah, color: '#4ade80' }, { n: tot.belum, color: '#fbbf24' }]} total={tot.plan || 1} label={`Capaian inspeksi ${pct(ach)}`}>
+            <b className={`mr-v ${tone(ach)}`}>{pct(ach)}</b><span className="mr-s">tercapai</span>
+          </MRing>
+          <div className="mr-tbl">
+            <div className="mbf-row"><span className="mbf-lbl">Plan</span><b>{fmt(tot.plan)}</b></div>
+            <div className="mbf-row"><span className="mbf-lbl"><i className="mr-dot" style={{ background: '#4ade80' }} />Sudah</span><b>{fmt(tot.sudah)}</b></div>
+            <div className="mbf-row"><span className="mbf-lbl"><i className="mr-dot" style={{ background: '#fbbf24' }} />Belum</span><b>{fmt(tot.belum)}</b></div>
+          </div>
         </div>
       </section>
       <div className="mb-kpis">
@@ -70,14 +78,16 @@ export default async function Page({ searchParams }) {
           const r = byKat.find((x) => x.kategori === name);
           if (!r) return null;
           return (
-            <Link key={name} href={`/m/dashboard?k=${name}`} className="mb-bid">
+            <Link key={name} href={`/m/dashboard?k=${name}`} className="mb-bid mr-item">
+              <RingFor r={r} />
+              <div className="mr-item-b">
               <div className="mb-bid-t"><b><i className="mb-sw" style={{ background: COL[name] }} />{name}</b><small>{pct(r.ach)}</small></div>
-              <Bar v={r.ach} />
               <div className="mb-bid-c">
                 <span className="mb-chip na">Plan {fmt(r.plan)}</span>
                 <span className="mb-chip ok">Sudah {fmt(r.sudah)}</span>
                 {r.belum > 0 && <span className="mb-chip soon">Belum {fmt(r.belum)}</span>}
                 {r.tem > 0 && <span className="mb-chip exp">Temuan {fmt(r.tem)}</span>}
+              </div>
               </div>
             </Link>
           );

@@ -2,6 +2,7 @@ import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { COOKIE, verifyToken } from '@/lib/auth';
 import MBottomNav from '@/components/m/MBottomNav';
+import OsAttr from '@/components/m/OsAttr';
 import FxInit from '@/components/FxInit';
 import SwRegister from '@/components/m/SwRegister';
 
@@ -21,6 +22,7 @@ export default async function MLayout({ children }) {
   if (!(await verifyToken(cookies().get(COOKIE)?.value))) redirect('/login?next=/m');
   return (
     <div className="mb">
+      <OsAttr />
       <div className="mb-body">{children}</div>
       <MBottomNav />
       <SwRegister />

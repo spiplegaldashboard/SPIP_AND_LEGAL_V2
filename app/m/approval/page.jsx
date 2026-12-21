@@ -5,6 +5,8 @@ import { db } from '@/lib/db';
 import { fmtDate } from '@/lib/format';
 import { loadPendingApproval, tplName } from '@/lib/p2h';
 import { P2H_STATUS } from '@/lib/p2hTemplates';
+import TabDrop from '@/components/TabDrop';
+import { loadPendingLifting } from '@/lib/lifting';
 
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Approval P2H' };
@@ -12,8 +14,9 @@ const one = (v) => (Array.isArray(v) ? v[0] : v) || '';
 
 // Approval P2H oleh atasan: daftar P2H yang belum disetujui, lalu tanda tangan digital.
 export default async function Page({ searchParams }) {
+  const tab = one(searchParams.t) === 'lifting' ? 'lifting' : 'p2h';
   const id = Number(one(searchParams.id));
-  if (Number.isInteger(id) && id > 0) {
+  if (tab === 'p2h' && Number.isInteger(id) && id > 0) {
     let r = null;
     try {
       r = (await db()`SELECT l.id, l.tanggal::text AS tgl, l.shift, l.nrp, l.nama, l.meter, l.tpl_key, l.status, l.items, l.catatan, l.ttd_operator,
@@ -49,11 +52,39 @@ export default async function Page({ searchParams }) {
     );
   }
 
+  const tabs = <TabDrop className="mbd" label="Approval" items={[{ href: '/m/approval', label: 'Approval P2H', on: tab === 'p2h' }, { href: '/m/approval?t=lifting', label: 'Approval Lifting', on: tab === 'lifting' }]} />;
+  if (tab === 'lifting') {
+    let lr = [];
+    try { lr = await loadPendingLifting(db(), 100); } catch { lr = []; }
+    return (
+      <>
+        <MHead title="Approval Lifting" sub={`${lr.length} dokumen menunggu tanda tangan atasan`} />
+        {tabs}
+        <div className="mb-list">
+          {lr.length === 0 && <p className="mb-empty">Semua dokumen lifting sudah disetujui.</p>}
+          {lr.map((r) => {
+            const d = r.data || {};
+            return (
+              <Link key={r.id} href={`/m/lifting/lihat?id=${r.id}`} className="mbf-apitem">
+                <span className="mbf-apmain">
+                  <b>{r.no_dok} · {r.tipe === 'plan' ? 'Lifting Plan' : 'Lifting Report'}</b>
+                  <small>{fmtDate(r.tgl)} · {r.tipe === 'plan' ? (d.crane || {}).unit : d.crane_unit}</small>
+                  <small>{d.pekerjaan || ''}</small>
+                </span>
+                <span className="mbf-apchip">Belum disetujui</span>
+              </Link>
+            );
+          })}
+        </div>
+      </>
+    );
+  }
   let rows = [];
   try { rows = await loadPendingApproval(100); } catch { rows = []; }
   return (
     <>
       <MHead title="Approval P2H" sub={`${rows.length} P2H menunggu tanda tangan atasan`} />
+      {tabs}
       <div className="mb-list">
         {rows.length === 0 && <p className="mb-empty">Semua P2H sudah disetujui.</p>}
         {rows.map((r) => {

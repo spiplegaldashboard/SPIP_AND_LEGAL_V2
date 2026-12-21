@@ -5,7 +5,7 @@ import { isUnlocked } from '@/lib/guard';
 import { fmtDate, jakartaToday } from '@/lib/format';
 import LiftingDelete from '@/components/LiftingDelete';
 import AutoFilter from '@/components/AutoFilter';
-import { CAT_LABEL, HASIL_LABEL, INSIDEN_LABEL, fmtPct, LIFT_REF } from '@/lib/lifting';
+import { CAT_LABEL, HASIL_LABEL, INSIDEN_LABEL, fmtPct, LIFT_REF, isApproved } from '@/lib/lifting';
 
 export const dynamic = 'force-dynamic';
 export const fetchCache = 'force-no-store';
@@ -55,8 +55,8 @@ export default async function Page({ searchParams }) {
           <table className="gt-fit">
             <thead>
               {t === 'plan'
-                ? <tr><th className="l">No. dokumen</th><th className="l">Tanggal</th><th className="l">Pekerjaan</th><th className="l">Crane</th><th>Beban (kg)</th><th>Pemakaian kapasitas</th><th>Kategori</th><th>Aksi</th></tr>
-                : <tr><th className="l">No. dokumen</th><th className="l">Tanggal</th><th className="l">Pekerjaan</th><th className="l">Crane</th><th>Hasil</th><th>Kejadian</th><th>Aksi</th></tr>}
+                ? <tr><th className="l">No. dokumen</th><th className="l">Tanggal</th><th className="l">Pekerjaan</th><th className="l">Crane</th><th>Beban (kg)</th><th>Pemakaian kapasitas</th><th>Kategori</th><th>Approval</th><th>Aksi</th></tr>
+                : <tr><th className="l">No. dokumen</th><th className="l">Tanggal</th><th className="l">Pekerjaan</th><th className="l">Crane</th><th>Hasil</th><th>Kejadian</th><th>Approval</th><th>Aksi</th></tr>}
             </thead>
             <tbody>
               {rows.map((r) => {
@@ -71,6 +71,7 @@ export default async function Page({ searchParams }) {
                     {t === 'plan'
                       ? <><td>{(d.beban || {}).berat_kg}</td><td>{fmtPct(c.util)}</td><td><span className={`pill ${c.cat === 'kritis' ? 'warn' : 'ok'}`}>{CAT_LABEL[c.cat] || '–'}</span></td></>
                       : <><td>{HASIL_LABEL[d.hasil] || '–'}</td><td><span className={`pill ${d.insiden === 'tidak' ? 'ok' : 'bad'}`}>{INSIDEN_LABEL[d.insiden] || '–'}</span></td></>}
+                    <td><span className={`pill ${isApproved(d) ? 'ok' : 'bad'}`}>{isApproved(d) ? 'Disetujui' : 'Belum disetujui'}</span></td>
                     <td className="nowrap">
                       <Link className="btn sm" href={`/admin/lifting/cetak?t=${t}&id=${r.id}`}>Lihat / cetak</Link>
                       {unlocked ? <>{' '}<Link className="btn sm" href={`/admin/lifting/form?t=${t}&id=${r.id}`}>Ubah</Link>{' '}<LiftingDelete id={Number(r.id)} label={r.no_dok} /></> : null}

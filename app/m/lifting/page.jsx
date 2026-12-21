@@ -4,7 +4,7 @@ import TabDrop from '@/components/TabDrop';
 import { Chip, Item, Row } from '@/components/m/MList';
 import { db } from '@/lib/db';
 import { fmtDate } from '@/lib/format';
-import { fmtPct, CAT_LABEL, HASIL_LABEL, INSIDEN_LABEL } from '@/lib/lifting';
+import { fmtPct, CAT_LABEL, HASIL_LABEL, INSIDEN_LABEL, isApproved } from '@/lib/lifting';
 
 export const metadata = { title: 'Lifting' };
 const one = (v) => (Array.isArray(v) ? v[0] : v) || '';
@@ -26,11 +26,12 @@ export default async function Page({ searchParams }) {
         {rows && rows.map((r) => {
           const d = r.data || {}; const c = d.calc || {};
           return (
-            <Item key={r.id} title={r.no_dok} sub={d.pekerjaan || ''} meta={fmtDate(r.tgl)}
+            <Item key={r.id} title={r.no_dok} sub={d.pekerjaan || ''} meta={isApproved(d) ? fmtDate(r.tgl) : `${fmtDate(r.tgl)} · belum disetujui`}
               chip={t === 'plan' ? <Chip k={c.cat === 'kritis' ? 'soon' : 'ok'}>{CAT_LABEL[c.cat] || '–'}</Chip> : <Chip k={d.insiden === 'tidak' ? 'ok' : 'exp'}>{INSIDEN_LABEL[d.insiden] || '–'}</Chip>}>
               <Row k="Crane" v={t === 'plan' ? (d.crane || {}).unit : d.crane_unit} />
               {t === 'plan' ? <><Row k="Beban" v={(d.beban || {}).berat_kg ? `${(d.beban || {}).berat_kg} kg` : ''} /><Row k="Pemakaian kapasitas" v={fmtPct(c.util)} /></> : <Row k="Hasil" v={HASIL_LABEL[d.hasil] || ''} />}
-              <Link href={`/admin/lifting/cetak?t=${t}&id=${r.id}`} className="mb-btn ghost block">Lihat dan cetak</Link>
+              <Row k="Approval" v={isApproved(d) ? `Disetujui ${d.disetujui.nama}` : 'Belum disetujui'} />
+              <Link href={`/m/lifting/lihat?id=${r.id}`} className="mb-btn ghost block">{isApproved(d) ? 'Lihat dan cetak' : 'Lihat, approval, dan cetak'}</Link>
             </Item>
           );
         })}

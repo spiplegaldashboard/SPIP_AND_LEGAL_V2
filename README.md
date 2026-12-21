@@ -369,3 +369,10 @@ Login memakai tata letak dua panel: panel teal melengkung dengan logo, judul apl
 - Dashboard Recom: tabel "Ringkasan per area" dipindah ke samping donut (kolom kanan yang tadinya kosong).
 - Uji Riksa dan Sertifikat Keahlian memakai grafik donut yang sama dengan Recom (Sertifikat: batang tipis per jenis).
 - Filter/dropdown tidak lagi tertutup kartu lain (kartu filter tanpa animasi masuk, menu dropdown z-index lebih tinggi).
+
+## v6.18.3 (lanjutan)
+- Cetak Lifting Plan/Report selalu 1 lembar A4 berikut tanda tangan dibuat dan disetujui (komponen `LiftingDoc`, skala otomatis).
+- Approval Lifting dipisah dari form pengajuan, sama seperti P2H: `/api/admin/lifting-approve`, daftar di `/m/approval?t=lifting`, form di halaman lihat.
+- HP: `/m/lifting/lihat?id=` (kartu rapi + donat), cetak dari HP memakai dokumen A4. Middleware mengarahkan `/admin/lifting/cetak?id=` dari HP ke sini.
+- Chart: HBars diganti donat + tabel (`DetailDonut`), dashboard HP/operator memakai `MRing`; semua donat dan batang beranimasi.
+- Gaya platform: `data-os` ios/android pada `<html>` (komponen `OsAttr`), CSS menyesuaikan Apple / Material.
