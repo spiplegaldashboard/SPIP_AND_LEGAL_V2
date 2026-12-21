@@ -2003,3 +2003,74 @@ html[data-os='android'] .mb-head2 h1 { font-weight: 600; }
 :root[data-theme='dark'] main.wrap > h1, :root[data-theme='dark'] main.wrap .page-h h1, :root[data-theme='dark'] main.wrap h2.sec { background-image: linear-gradient(100deg, #e6fbf6 0%, #e6fbf6 40%, #5eead4 47%, #fff 51%, #e6fbf6 58%, #e6fbf6 100%); filter: drop-shadow(0 1px 0 #2c8f83) drop-shadow(0 3px 4px rgba(0, 0, 0, 0.6)); }
 @media print { main.wrap h1, main.wrap h2, main.wrap .tb-banner h1, main.wrap .tb-panel-h { animation: none !important; filter: none !important; background: none !important; -webkit-text-fill-color: initial !important; color: #111 !important; } }
 @media (prefers-reduced-motion: reduce) { main.wrap h1, main.wrap h2, main.wrap .tb-panel-h, .lg-copy h2 { animation: none !important; } }
+
+/* v6.18.3 f: tabel Riwayat timbul (kartu 3D per baris), kolom Item dan Kategori terpisah, animasi masuk bertahap (transform/opacity, 60fps) */
+@keyframes rw-in { from { opacity: 0; transform: perspective(800px) translate3d(0, 22px, -40px) rotateX(-38deg) scale(0.96); } to { opacity: 1; transform: none; } }
+@keyframes rw-pop { 0% { opacity: 0; transform: scale(0.2) rotate(-25deg); } 70% { transform: scale(1.18) rotate(4deg); } 100% { opacity: 1; transform: none; } }
+@keyframes rw-sweep { from { transform: translateX(-130%) skewX(-20deg); } to { transform: translateX(230%) skewX(-20deg); } }
+@keyframes rw-pulse { 0%, 100% { box-shadow: inset 0 0 0 1px var(--c-tem), 0 0 0 0 rgba(240, 140, 0, 0.55); } 60% { box-shadow: inset 0 0 0 1px var(--c-tem), 0 0 0 7px rgba(240, 140, 0, 0); } }
+@keyframes rw-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
+
+.tscroll:has(.rw-table) { background: transparent; border: 0; padding: 4px 2px 12px; overflow-x: auto; }
+.tscroll table.rw-table { border-collapse: separate; border-spacing: 0 9px; }
+.tscroll table.rw-table th, .tscroll table.rw-table td { border: 0; }
+
+/* kepala tabel: bilah timbul dengan kilau menyapu */
+.tscroll table.rw-table thead th {
+  position: sticky; top: 0; z-index: 3; overflow: hidden;
+  background: linear-gradient(180deg, #14b8a6 0%, #0b7f77 55%, #075f59 100%);
+  color: #fff; text-transform: uppercase; letter-spacing: 0.06em; font-size: 11.5px; font-weight: 800;
+  padding: 11px 12px; border: 0;
+  text-shadow: 0 1px 0 #054a45, 0 2px 3px rgba(0, 0, 0, 0.45);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), inset 0 -3px 0 rgba(0, 0, 0, 0.25), 0 6px 12px rgba(5, 60, 58, 0.28);
+}
+.tscroll table.rw-table thead th:first-child { border-radius: 12px 0 0 12px; }
+.tscroll table.rw-table thead th:last-child { border-radius: 0 12px 12px 0; }
+.tscroll table.rw-table thead th::after { content: ""; position: absolute; inset: 0 auto 0 0; width: 40%; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.38), transparent); animation: rw-sweep 4.5s ease-in-out 0.8s infinite; pointer-events: none; }
+.tscroll table.rw-table thead th .muted { color: rgba(255, 255, 255, 0.8); text-shadow: none; }
+
+/* baris: kartu timbul, masuk satu per satu dari bawah dengan putaran 3D */
+.tscroll table.rw-table tbody td {
+  padding: 11px 12px; vertical-align: middle;
+  background: linear-gradient(180deg, color-mix(in srgb, #fff 55%, var(--surface)) 0%, var(--surface) 38%, color-mix(in srgb, var(--teal-2) 7%, var(--surface)) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 -2px 0 color-mix(in srgb, var(--teal) 14%, transparent), 0 6px 10px -4px rgba(5, 60, 58, 0.22);
+  animation: rw-in 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  animation-delay: calc(min(var(--i, 0), 16) * 55ms);
+  transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.28s ease, background 0.28s ease;
+  will-change: transform;
+}
+.tscroll table.rw-table tbody tr:nth-child(even) td { background: linear-gradient(180deg, color-mix(in srgb, #fff 40%, var(--surface)) 0%, color-mix(in srgb, var(--teal-2) 6%, var(--surface)) 45%, color-mix(in srgb, var(--teal-2) 12%, var(--surface)) 100%); }
+.tscroll table.rw-table tbody td:first-child { border-radius: 12px 0 0 12px; box-shadow: inset 4px 0 0 var(--teal-2), inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 -2px 0 color-mix(in srgb, var(--teal) 14%, transparent), 0 6px 10px -4px rgba(5, 60, 58, 0.22); }
+.tscroll table.rw-table tbody td:last-child { border-radius: 0 12px 12px 0; }
+.tscroll table.rw-table tbody tr:hover td {
+  transform: translateY(-4px);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--lime) 30%, #fff) 0%, color-mix(in srgb, var(--lime) 16%, var(--surface)) 100%);
+  box-shadow: inset 0 1px 0 #fff, inset 0 -3px 0 var(--lime-2), 0 14px 18px -6px rgba(5, 60, 58, 0.38);
+}
+.tscroll table.rw-table tbody tr:hover td:first-child { box-shadow: inset 5px 0 0 var(--lime-2), inset 0 1px 0 #fff, inset 0 -3px 0 var(--lime-2), 0 14px 18px -6px rgba(5, 60, 58, 0.38); }
+
+/* kolom Item dan Kategori */
+.rw-table .rw-item-n .cellname { font-weight: 700; color: var(--teal-deep); transition: transform 0.28s ease; }
+.rw-table tbody tr:hover .rw-item-n .cellname { transform: translateX(5px); }
+.rw-table .rw-kat { white-space: nowrap; }
+.rw-table .rw-kat > * { position: relative; overflow: hidden; display: inline-block; font-weight: 800; letter-spacing: 0.02em; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), inset 0 -2px 0 rgba(0, 0, 0, 0.12), 0 4px 8px rgba(5, 60, 58, 0.22); animation: rw-float 3.6s ease-in-out infinite; animation-delay: calc(var(--i, 0) * -0.25s); }
+.rw-table .rw-kat > *::after { content: ""; position: absolute; inset: 0 auto 0 0; width: 45%; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.7), transparent); animation: rw-sweep 3.2s ease-in-out infinite; animation-delay: calc(var(--i, 0) * 0.18s + 0.6s); pointer-events: none; }
+.rw-table tbody tr:hover .rw-kat > * { animation-play-state: paused; transform: translateY(-2px) scale(1.06); }
+
+/* sel status timbul dan muncul meletup */
+.rw-table .rw-cell { width: 30px; height: 30px; border-radius: 10px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75), inset 0 -3px 0 rgba(0, 0, 0, 0.14), 0 4px 7px rgba(5, 60, 58, 0.22); animation: rw-pop 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) backwards; animation-delay: calc(min(var(--i, 0), 16) * 55ms + 260ms); transition: transform 0.2s ease; }
+.rw-table .rw-cell.dt { width: auto; min-width: 44px; padding: 0 6px; font-size: 12px; }
+.rw-table .rw-cell:hover { transform: translateY(-3px) scale(1.15); }
+.rw-table .rw-cell.tem { animation: rw-pop 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) backwards, rw-pulse 2s ease-out 1s infinite; animation-delay: calc(min(var(--i, 0), 16) * 55ms + 260ms), 1s; }
+.rw-table .btn.sm { box-shadow: 0 4px 0 rgba(5, 60, 58, 0.35), 0 8px 12px rgba(5, 60, 58, 0.2); transition: transform 0.15s ease, box-shadow 0.15s ease; }
+.rw-table .btn.sm:hover { transform: translateY(-2px); }
+.rw-table .btn.sm:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(5, 60, 58, 0.35); }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .tscroll table.rw-table tbody td { background: linear-gradient(180deg, color-mix(in srgb, var(--teal-2) 12%, var(--surface)), var(--surface)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 6px 10px -4px rgba(0, 0, 0, 0.6); }
+  :root:not([data-theme='light']) .rw-table .rw-item-n .cellname { color: var(--fg); }
+}
+:root[data-theme='dark'] .tscroll table.rw-table tbody td { background: linear-gradient(180deg, color-mix(in srgb, var(--teal-2) 12%, var(--surface)), var(--surface)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 6px 10px -4px rgba(0, 0, 0, 0.6); }
+:root[data-theme='dark'] .rw-table .rw-item-n .cellname { color: var(--fg); }
+@media (prefers-reduced-motion: reduce) { .tscroll table.rw-table tbody td, .rw-table .rw-cell, .rw-table .rw-kat > *, .rw-table .rw-kat > *::after, .tscroll table.rw-table thead th::after { animation: none !important; } }
+@media print { .tscroll table.rw-table tbody td, .rw-table .rw-cell, .rw-table .rw-kat > * { animation: none !important; box-shadow: none !important; } .tscroll table.rw-table thead th::after { display: none; } }

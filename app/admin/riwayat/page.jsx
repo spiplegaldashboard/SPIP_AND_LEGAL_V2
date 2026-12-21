@@ -134,6 +134,7 @@ export default async function Page({ searchParams }) {
             <tr>
               <th className="l">Kode unit</th>
               <th className="l">Item</th>
+              <th className="l">Kategori</th>
               <th className="l">Lokasi</th>
               {cols.map((c) => <th key={c.label + c.from} className="c">{c.label}{c.sub ? <><br /><span className="muted small">{c.sub}</span></> : null}</th>)}
               <th>Terisi</th>
@@ -141,7 +142,7 @@ export default async function Page({ searchParams }) {
             </tr>
           </thead>
           <tbody>
-            {rows.map((r) => {
+            {rows.map((r, ri) => {
               const ds = dates[r.id];
               let n = 0;
               let due = 0;
@@ -158,9 +159,10 @@ export default async function Page({ searchParams }) {
                 return future ? { key: c.from, cls: 'fut', sym: '·', title: 'Belum waktunya' } : { key: c.from, cls: 'no', sym: '–', title: `${c.label}: belum diinspeksi` };
               });
               return (
-                <tr key={r.slug}>
+                <tr key={r.slug} style={{ '--i': ri }}>
                   <td className="l nowrap"><strong>{r.kode_aset || <span className="muted">–</span>}</strong></td>
-                  <td className="l"><KatBadge kategori={r.kategori} /> <span className="cellname">{r.detail_jenis || r.jenis}</span></td>
+                  <td className="l rw-item-n"><span className="cellname">{r.detail_jenis || r.jenis}</span></td>
+                  <td className="l rw-kat"><KatBadge kategori={r.kategori} /></td>
                   <td className="l">{r.lokasi}</td>
                   {cells.map((c) => <td key={c.key} className="c"><span className={`rw-cell ${c.cls}`} title={c.title}>{c.sym}</span></td>)}
                   <td>{n}/{due}</td>
@@ -168,7 +170,7 @@ export default async function Page({ searchParams }) {
                 </tr>
               );
             })}
-            {!rows.length && <tr><td className="l muted" colSpan={cols.length + 5} style={{ padding: 18 }}>Tidak ada unit dengan frekuensi ini pada filter yang dipilih. Frekuensi dibaca dari kolom Periode aset (Daily, Weekly, Monthly, Every 3 Months, dst.).</td></tr>}
+            {!rows.length && <tr><td className="l muted" colSpan={cols.length + 6} style={{ padding: 18 }}>Tidak ada unit dengan frekuensi ini pada filter yang dipilih. Frekuensi dibaca dari kolom Periode aset (Daily, Weekly, Monthly, Every 3 Months, dst.).</td></tr>}
           </tbody>
         </table>
       </div>
