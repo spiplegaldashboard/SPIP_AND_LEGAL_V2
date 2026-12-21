@@ -5,7 +5,7 @@ const pt = (n, t) => `${pc(n, t).toFixed(1).replace('.', ',')}%`;
 
 // Grafik donat persentase + legenda rapi, dan baris batang tipis per area.
 // segs: [{ key, label, color }], head: { label, total, v }, rows: [{ label, total, v }]. Segmen pertama dianggap "baik" (angka di tengah).
-export default function StatusDonut({ title, segs, head, rows = [], note }) {
+export default function StatusDonut({ title, segs, head, rows = [], note, aside }) {
   const R = 70; const C = 2 * Math.PI * R;
   let off = 0;
   const arcs = segs.map((s) => {
@@ -19,7 +19,7 @@ export default function StatusDonut({ title, segs, head, rows = [], note }) {
   return (
     <section className="card dn" aria-label={title}>
       <h2 className="sec dn-h">{title}</h2>
-      <div className="dn-main">
+      <div className={`dn-main${aside ? ' has-aside' : ''}`}>
         <div className="dn-ring" role="img" aria-label={`${segs[0].label} ${pt(good, head.total)}`}>
           <svg viewBox="0 0 168 168">
             <circle className="bg" cx="84" cy="84" r={R} />
@@ -35,6 +35,7 @@ export default function StatusDonut({ title, segs, head, rows = [], note }) {
           ))}
           <li><i style={{ background: 'transparent', border: '1px solid #9db3af' }} /><span><b>{head.label}</b></span><span className="n">{fmt(head.total)}</span><span className="p">100%</span></li>
         </ul>
+        {aside ? <div className="dn-aside">{aside}</div> : null}
       </div>
       {rows.length > 0 && (
         <ul className="dn-rows">

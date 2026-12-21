@@ -50,6 +50,25 @@ export default async function Page({ searchParams }) {
             segs={RSEGS}
             head={{ label: 'Semua area', total: kBase, v: { ok: k.ok, soon: k.soon, exp: k.exp, belum: k.belum } }}
             rows={data.areas.map((a) => ({ label: a.area || '(tanpa area)', total: Math.max(a.total - a.scrap - a.lain, 0), v: { ok: a.ok, soon: a.soon, exp: a.exp, belum: a.belum } })).filter((r) => r.total > 0)}
+            aside={(
+              <div><h3 className="dn-ah">Ringkasan per area</h3>
+              <div className="tscroll">
+                          <table className="gt-fit">
+                            <thead><tr><th className="l">Area</th><th>Total</th><th>Berlaku</th><th>Segera habis</th><th>Expired</th><th>Belum recom</th><th>Scrap</th><th>Lainnya</th><th>Temuan open</th><th>Progress</th><th>Closed</th><th>% sudah recom</th></tr></thead>
+                            <tbody>
+                              {data.areas.map((a) => (
+                                <tr key={a.area}>
+                                  <td className="l"><Link href={`/admin/recom${qs({ area: a.area })}`}>{a.area || '(tanpa area)'}</Link></td>
+                                  <td>{a.total}</td><td>{a.ok}</td><td>{a.soon}</td><td>{a.exp}</td><td>{a.belum}</td><td>{a.scrap}</td><td>{a.lain}</td>
+                                  <td>{a.open}</td><td>{a.prog}</td><td>{a.closed}</td>
+                                  <td><b>{pct(a.ok + a.soon, Math.max(a.total - a.scrap - a.lain, 0))}</b></td>
+                                </tr>
+                              ))}
+                              {!data.areas.length && <tr><td colSpan={12} className="muted" style={{ padding: 18 }}>Belum ada unit. Impor atau tambah unit lewat menu Data & Excel.</td></tr>}
+                            </tbody>
+                          </table>
+                        </div></div>
+            )}
             note={masalah > 0 ? `${masalah} unit perlu tindakan (${k.belum} belum recom, ${k.exp} expired). Klik kartu Expired atau Belum recom di bawah untuk melihat unitnya.` : 'Semua unit berlaku.'}
           />
           <div className="kpis kpis5">
@@ -60,24 +79,6 @@ export default async function Page({ searchParams }) {
                 <div className="tile-s">{s}</div>
               </Link>
             ))}
-          </div>
-
-          <h2 className="sec">Ringkasan per area</h2>
-          <div className="tscroll">
-            <table className="gt-fit">
-              <thead><tr><th className="l">Area</th><th>Total</th><th>Berlaku</th><th>Segera habis</th><th>Expired</th><th>Belum recom</th><th>Scrap</th><th>Lainnya</th><th>Temuan open</th><th>Progress</th><th>Closed</th><th>% sudah recom</th></tr></thead>
-              <tbody>
-                {data.areas.map((a) => (
-                  <tr key={a.area}>
-                    <td className="l"><Link href={`/admin/recom${qs({ area: a.area })}`}>{a.area || '(tanpa area)'}</Link></td>
-                    <td>{a.total}</td><td>{a.ok}</td><td>{a.soon}</td><td>{a.exp}</td><td>{a.belum}</td><td>{a.scrap}</td><td>{a.lain}</td>
-                    <td>{a.open}</td><td>{a.prog}</td><td>{a.closed}</td>
-                    <td><b>{pct(a.ok + a.soon, Math.max(a.total - a.scrap - a.lain, 0))}</b></td>
-                  </tr>
-                ))}
-                {!data.areas.length && <tr><td colSpan={12} className="muted" style={{ padding: 18 }}>Belum ada unit. Impor atau tambah unit lewat menu Data & Excel.</td></tr>}
-              </tbody>
-            </table>
           </div>
 
           <form className="card filters" method="get" action="/admin/recom">

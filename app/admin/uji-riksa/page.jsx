@@ -5,12 +5,18 @@ import AutoFilter from '@/components/AutoFilter';
 import { loadLatest, loadJenisOptions, loadAllLatestCounts, sisaText, SOON_DAYS } from '@/lib/ujiriksa';
 import { fmtDate } from '@/lib/format';
 import { qs } from '@/lib/qs';
+import StatusDonut from '@/components/StatusDonut';
 
 export const dynamic = 'force-dynamic';
 export const fetchCache = 'force-no-store';
 export const revalidate = 0;
 export const metadata = { title: 'Uji Riksa Peralatan' };
 
+const USEGS = [
+  { key: 'ok', label: 'Berlaku', color: '#0d9488' },
+  { key: 'soon', label: 'Segera habis', color: '#f59e0b' },
+  { key: 'exp', label: 'Kedaluwarsa', color: '#dc2626' },
+];
 const fmtPct = (n, t) => (t ? `${((n / t) * 100).toFixed(1).replace('.', ',')}%` : '0%');
 const one = (v) => (Array.isArray(v) ? v[0] : v) || '';
 
@@ -21,7 +27,6 @@ export default async function Page({ searchParams }) {
   const jenis = one(sp.jenis).slice(0, 120);
   const [rows, counts, jenisOpts] = await Promise.all([loadLatest({ st, q, jenis }), loadAllLatestCounts(), loadJenisOptions()]);
   const valid = counts.ok + counts.soon;
-  const w = (n) => (counts.total ? (n / counts.total) * 100 : 0);
 
   const tiles = [
     ['Total unit bersertifikat', counts.total, '', 'var(--c-plan)', ''],
@@ -33,22 +38,12 @@ export default async function Page({ searchParams }) {
   return (
     <>
       <LegalTabs />
-      <section className="uji-ach" aria-label="Pencapaian uji riksa">
-        <div className="uji-ach-top">
-          <b>{fmtPct(valid, counts.total)}</b>
-          <span>pencapaian uji riksa: {valid} dari {counts.total} unit masih berlaku (termasuk yang segera habis)</span>
-        </div>
-        <div className="uji-stack" role="img" aria-label={`Berlaku ${fmtPct(counts.ok, counts.total)}, segera habis ${fmtPct(counts.soon, counts.total)}, kedaluwarsa ${fmtPct(counts.exp, counts.total)}`}>
-          <i className="s-ok" style={{ width: `${w(counts.ok)}%` }} />
-          <i className="s-soon" style={{ width: `${w(counts.soon)}%` }} />
-          <i className="s-exp" style={{ width: `${w(counts.exp)}%` }} />
-        </div>
-        <div className="uji-leg">
-          <span><i style={{ background: '#0d9488' }} />Berlaku {fmtPct(counts.ok, counts.total)}</span>
-          <span><i style={{ background: '#f59e0b' }} />Segera habis {fmtPct(counts.soon, counts.total)}</span>
-          <span><i style={{ background: '#dc2626' }} />Kedaluwarsa {fmtPct(counts.exp, counts.total)}</span>
-        </div>
-      </section>
+      <StatusDonut
+        title="Status uji riksa (persentase)"
+        segs={USEGS}
+        head={{ label: 'Semua unit', total: counts.total, v: { ok: counts.ok, soon: counts.soon, exp: counts.exp } }}
+        note={`Pencapaian ${fmtPct(valid, counts.total)}: ${valid} dari ${counts.total} unit masih berlaku (termasuk yang segera habis).`}
+      />
 
       <div className="kpis">
         {tiles.map(([l, v, s, c, key]) => (

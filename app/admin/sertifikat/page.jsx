@@ -3,7 +3,7 @@ import LegalTabs from '@/components/LegalTabs';
 import AutoFilter from '@/components/AutoFilter';
 import SertFileLink from '@/components/SertFileLink';
 import KartuModal from '@/components/KartuModal';
-import GroupedBars, { Legend } from '@/components/GroupedBars';
+import StatusDonut from '@/components/StatusDonut';
 import { fmtDate } from '@/lib/format';
 import { SIO_KEYS, loadSertifikat, sertParams } from '@/lib/sertifikat';
 import { SERT_BY_KEY, SERT_JENIS, SOON_DAYS, SOON_LABEL, sertName, sisaText } from '@/lib/sertShared';
@@ -14,7 +14,11 @@ export const fetchCache = 'force-no-store';
 export const revalidate = 0;
 export const metadata = { title: 'Sertifikat dan SIO' };
 
-const STATUS_SERIES = [['Aktif', '#0d9488'], [SOON_LABEL, '#f59e0b'], ['Kedaluwarsa', '#dc2626']];
+const DSEGS = [
+  { key: 'ok', label: 'Aktif', color: '#0d9488' },
+  { key: 'soon', label: SOON_LABEL, color: '#f59e0b' },
+  { key: 'exp', label: 'Kedaluwarsa', color: '#dc2626' },
+];
 const pct = (n, t) => (t ? `${((n / t) * 100).toFixed(1).replace('.', ',')}%` : '0%');
 
 export default async function Page({ searchParams }) {
@@ -44,20 +48,13 @@ export default async function Page({ searchParams }) {
 
       {data && (
         <>
-          {data.chart.length > 0 && (
-            <>
-              <section className="tb-panel noprint">
-                <h2 className="tb-panel-h">{isP ? 'Status SIO per Jenis' : 'Status Sertifikat per Jenis'}</h2>
-                <div className="tb-panel-b">
-                  <GroupedBars series={STATUS_SERIES} height={190} groups={[
-                    ...data.chart.map((c) => ({ key: c.key, label: sertName(c.key), values: [c.ok, c.soon, c.exp] })),
-                    { key: '__total', label: 'Grand Total', values: [k.ok, k.soon, k.exp] },
-                  ]} />
-                </div>
-              </section>
-              <Legend series={STATUS_SERIES} />
-            </>
-          )}
+          <StatusDonut
+            title={isP ? 'Status SIO (persentase)' : 'Status sertifikat (persentase)'}
+            segs={DSEGS}
+            head={{ label: isP ? 'Semua SIO' : 'Semua sertifikat', total: k.ok + k.soon + k.exp, v: { ok: k.ok, soon: k.soon, exp: k.exp } }}
+            rows={data.chart.map((c) => ({ label: sertName(c.key), total: c.ok + c.soon + c.exp, v: { ok: c.ok, soon: c.soon, exp: c.exp } })).filter((r) => r.total > 0)}
+            note={k.exp + k.soon > 0 ? `${k.exp} kedaluwarsa dan ${k.soon} akan segera habis. Klik kartu di bawah untuk melihat daftarnya.` : 'Semua sertifikat aktif.'}
+          />
           {isP && k.tanpaSert > 0 && (
             <div className="card kal-warn noprint" role="alert">
               <div><b>{k.tanpaSert} SIO belum punya sertifikat yang berlaku.</b> SIO hanya sah bila pemegangnya sudah memiliki sertifikat kompetensi. Lengkapi sertifikatnya di Data &amp; Excel, tab Sertifikat.</div>

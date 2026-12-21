@@ -364,3 +364,8 @@ Login memakai tata letak dua panel: panel teal melengkung dengan logo, judul apl
 - **Kecepatan**: query bilah peringatan uji riksa (jalan di setiap halaman admin) diringkas (tanpa subquery per baris), query Recom dan P2H dijalankan paralel.
 - **PPT Laporan lengkap**: susunannya mengikuti PDF "Plant Safety Implementasi" (SAP, training, inspeksi Sarana/Prasarana/Instalasi/Peralatan, kalibrasi, recom, washing, legal compliance, MCU, BMI, Thank You). Bagian yang datanya ada di aplikasi terisi otomatis; yang tidak ada (SAP, training, washing, budget, MCU, BMI, foto) berupa kotak kosong bertepi putus-putus untuk ditempel di PowerPoint.
 - Tidak ada migrasi database.
+
+## v6.18.3
+- Dashboard Recom: tabel "Ringkasan per area" dipindah ke samping donut (kolom kanan yang tadinya kosong).
+- Uji Riksa dan Sertifikat Keahlian memakai grafik donut yang sama dengan Recom (Sertifikat: batang tipis per jenis).
+- Filter/dropdown tidak lagi tertutup kartu lain (kartu filter tanpa animasi masuk, menu dropdown z-index lebih tinggi).
