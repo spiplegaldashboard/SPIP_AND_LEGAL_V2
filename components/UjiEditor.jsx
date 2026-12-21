@@ -13,8 +13,8 @@ import { parseCertText } from '@/lib/ujiParse';
 let pdfjsPromise;
 function getPdfjs() {
   if (!pdfjsPromise) {
-    pdfjsPromise = import(/* webpackIgnore: true */ '/vendor/pdf.min.mjs').then((m) => {
-      m.GlobalWorkerOptions.workerSrc = '/vendor/pdf.worker.min.mjs';
+    pdfjsPromise = import(/* webpackIgnore: true */ '/vendor/pdf.min.js').catch(() => import(/* webpackIgnore: true */ '/vendor/pdf.min.mjs')).then((m) => {
+      m.GlobalWorkerOptions.workerSrc = '/vendor/pdf.worker.min.js';
       return m;
     });
   }

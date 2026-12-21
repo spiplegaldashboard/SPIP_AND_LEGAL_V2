@@ -27,7 +27,7 @@ export default function SertFileLink({ id, page = 1, label = 'Lihat' }) {
             </div>
             <div style={{ position: 'relative', flex: 1, minHeight: 0 }}>
               <div className="muted" style={{ position: 'absolute', inset: 0, display: 'grid', placeItems: 'center' }}>Memuat…</div>
-              <iframe title="File sertifikat" src={`${url}#page=${page}&zoom=page-width`} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', border: 0 }} />
+              <iframe title="File sertifikat" src={`${url}#page=${page}&view=Fit`} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', border: 0 }} />
             </div>
           </div>
         </div>

@@ -325,7 +325,7 @@ export default function SertEditor({ initial = null }) {
             {viewer.img
               // eslint-disable-next-line @next/next/no-img-element
               ? <img alt="Sertifikat" src={viewer.url} style={{ flex: 1, objectFit: 'contain', width: '100%', minHeight: 0 }} />
-              : <iframe title="PDF" src={`${viewer.url}#page=${viewer.page}&view=FitH`} style={{ flex: 1, border: 0, width: '100%' }} />}
+              : <iframe title="PDF" src={`${viewer.url}#page=${viewer.page}&view=Fit`} style={{ flex: 1, border: 0, width: '100%', minHeight: 0 }} />}
           </div>
         </div>
       )}
