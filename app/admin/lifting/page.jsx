@@ -1,9 +1,11 @@
 import TabDrop from '@/components/TabDrop';
 import Link from 'next/link';
+import { baseUrl } from '@/lib/url';
 import { db } from '@/lib/db';
 import { isUnlocked } from '@/lib/guard';
 import { fmtDate, jakartaToday } from '@/lib/format';
 import LiftingDelete from '@/components/LiftingDelete';
+import CopyButton from '@/components/CopyButton';
 import AutoFilter from '@/components/AutoFilter';
 import { CAT_LABEL, HASIL_LABEL, INSIDEN_LABEL, fmtPct, LIFT_REF, isApproved } from '@/lib/lifting';
 
@@ -39,6 +41,7 @@ export default async function Page({ searchParams }) {
         <Link className="btn primary" href={`/admin/lifting/form?t=${t}`}>+ Buat {t === 'plan' ? 'Lifting Plan' : 'Lifting Report'}</Link>
       </div>
       <p className="muted small">{LIFT_REF}</p>
+      <p className="muted small noprint">Link form Lifting Plan tersendiri untuk diisi dari HP tanpa login: <b>{`${baseUrl()}/lp`}</b> <CopyButton text={`${baseUrl()}/lp`} label="Salin link" /></p>
       {err && <div className="card empty"><p className="muted">Tabel lifting belum siap. Muat ulang setelah aplikasi dijalankan ulang, atau jalankan db/migrations/014-lifting.sql.</p></div>}
       <form className="card filters noprint" method="get" action="/admin/lifting">
         <input type="hidden" name="t" value={t} />

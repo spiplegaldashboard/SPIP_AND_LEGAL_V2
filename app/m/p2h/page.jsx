@@ -32,6 +32,7 @@ export default async function Page({ searchParams }) {
     <>
       <MHead title="P2H" sub="Pemeriksaan dan perawatan harian" />
       <form method="get" className="mb-search solo"><input type="search" name="q" defaultValue={q} placeholder="Cari kode unit atau lokasi" aria-label="Cari unit" /></form>
+      <Link href="/m/p2h/riwayat" className="mb-btn ghost block">Riwayat P2H (kalender 1 bulan)</Link>
       <P2hScanner mb />
       {!units && <p className="mb-empty">Data belum bisa dimuat.</p>}
       {units && units.length === 0 && <p className="mb-empty">Unit tidak ditemukan.</p>}

@@ -1,7 +1,9 @@
 import Link from 'next/link';
 import MHead from '@/components/m/MHead';
+import CopyButton from '@/components/CopyButton';
 import TabDrop from '@/components/TabDrop';
 import { Chip, Item, Row } from '@/components/m/MList';
+import { baseUrl } from '@/lib/url';
 import { db } from '@/lib/db';
 import { fmtDate } from '@/lib/format';
 import { fmtPct, CAT_LABEL, HASIL_LABEL, INSIDEN_LABEL, isApproved } from '@/lib/lifting';
@@ -20,6 +22,7 @@ export default async function Page({ searchParams }) {
       <MHead title="Lifting" sub="Lifting Plan dan Report mobile crane" />
       <TabDrop className="mbd" label="Lifting" items={[{ href: '/m/lifting?t=plan', label: 'Lifting Plan', on: t === 'plan' }, { href: '/m/lifting?t=report', label: 'Lifting Report', on: t === 'report' }]} />
       <Link href={`/m/lifting/form?t=${t}`} className="mb-btn block">+ Buat {label}</Link>
+      <div className="mb-note lp-share">Link form Lifting Plan tersendiri (tanpa login): <b>/lp</b> <CopyButton text={`${baseUrl()}/lp`} label="Salin link" /></div>
       {!rows && <p className="mb-empty">Data belum bisa dimuat.</p>}
       <div className="mb-list">
         {rows && rows.length === 0 && <p className="mb-empty">Belum ada {label}.</p>}

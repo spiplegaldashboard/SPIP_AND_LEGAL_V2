@@ -36,7 +36,7 @@ const MbCheck = ({ items, vals, set, pre }) => (
 );
 
 // Form Lifting Plan / Lifting Report (mobile crane). t = 'plan' | 'report'.
-export default function LiftingForm({ t, initial, id, planOptions = [], cranes = [], today, mb = false }) {
+export default function LiftingForm({ t, initial, id, planOptions = [], cranes = [], today, mb = false, pub = false }) {
   const router = useRouter();
   const [tgl, setTgl] = useState(initial.tanggal || today);
   const [d, setD] = useState(initial.data);
@@ -65,10 +65,11 @@ export default function LiftingForm({ t, initial, id, planOptions = [], cranes =
     setBusy(true); setMsg(null);
     try {
       const body = { t, id, tanggal: tgl, data: d, plan_id: planId || undefined };
-      const res = await fetch('/api/admin/lifting', { method: id ? 'PUT' : 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+      const res = await fetch(pub ? '/api/lp' : '/api/admin/lifting', { method: id ? 'PUT' : 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
       const j = await res.json().catch(() => ({}));
       if (res.status === 423) { router.refresh(); return; }
       if (!res.ok) setMsg({ t: 'err', m: j.error || 'Gagal menyimpan.' });
+      else if (pub) { window.location.href = `/lp?ok=${encodeURIComponent(j.no_dok || '')}`; return; }
       else { setMsg({ t: 'ok', m: 'Tersimpan.' }); router.push(`/admin/lifting/cetak?t=${t}&id=${id || j.id}`); }
     } catch { setMsg({ t: 'err', m: 'Tidak bisa terhubung. Coba lagi.' }); }
     setBusy(false);
@@ -253,7 +254,7 @@ export default function LiftingForm({ t, initial, id, planOptions = [], cranes =
         </>
       )}
 
-      <p className={mb ? 'mb-note' : 'muted small'}>Persetujuan atasan (Disetujui oleh) dilakukan terpisah lewat halaman Approval setelah form ini disimpan, sama seperti approval P2H.</p>
+      <p className={mb ? 'mb-note' : 'muted small'}>Persetujuan atasan (Disetujui oleh) dilakukan terpisah lewat halaman Approval setelah form ini dikirim, sama seperti approval P2H.</p>
       <div className="lf-sigs">
         {sigBlock('dibuat', t === 'plan' ? 'Dibuat oleh (Supervisor / Appointed Person)' : 'Dibuat oleh (Supervisor lifting)')}
       </div>
@@ -261,7 +262,7 @@ export default function LiftingForm({ t, initial, id, planOptions = [], cranes =
       {msg && <p className={msg.t === 'ok' ? 'uji-ok' : 'ck-err'} role="status">{msg.m}</p>}
       <div className="row">
         <button className={mb ? 'mb-btn block' : 'btn primary'} disabled={busy}>{busy ? 'Menyimpan…' : id ? 'Simpan perubahan' : t === 'plan' ? 'Simpan Lifting Plan' : 'Simpan Lifting Report'}</button>
-        <button type="button" className={mb ? 'mb-btn ghost block' : 'btn'} disabled={busy} onClick={() => router.push(mb ? '/m/lifting' : '/admin/lifting')}>Batal</button>
+        {pub ? null : <button type="button" className={mb ? 'mb-btn ghost block' : 'btn'} disabled={busy} onClick={() => router.push(mb ? '/m/lifting' : '/admin/lifting')}>Batal</button>}
       </div>
     </form>
   );
