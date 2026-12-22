@@ -99,14 +99,19 @@ export default async function Page({ searchParams }) {
               </div>
             ) : null}
           </header>
-          <div className={`cat-grid${detail.length > 9 ? ' wide' : ''}`}>
+          <div className="cat-grid dsum">
             <Panel title={`Implementasi Jenis SPIP · ${k}`}>
               <GroupedBars groups={jenis} />
             </Panel>
             <Panel title={`Implementasi Detail Jenis SPIP · ${k}`}>
-              <DetailDonut groups={detail} />
+              <DetailDonut groups={detail} part="donut" />
             </Panel>
           </div>
+          {detail.length ? (
+            <Panel title={`Tabel Detail Jenis SPIP · ${k}`}>
+              <DetailDonut groups={detail} part="table" />
+            </Panel>
+          ) : null}
         </section>
       ))}
     </>

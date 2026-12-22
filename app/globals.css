@@ -2159,3 +2159,19 @@ html[data-os='android'] .mb-head2 h1 { font-weight: 600; }
 }
 :root[data-theme='dark'] .dn.flat .dn-main.has-aside .dn-aside { border-color: #15504b; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme='light']) .dn.flat .dn-main.has-aside .dn-aside { border-color: #15504b; } }
+
+/* v6.18.3 j: Detail Jenis: diagram bulat di samping diagram batang, tabel rinci selebar penuh di bawah keduanya */
+.cat-grid.dsum { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); align-items: stretch; }
+.cat-grid.dsum > .tb-panel { display: flex; flex-direction: column; }
+.cat-grid.dsum > .tb-panel > .tb-panel-b { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+.cat-block .cat-grid + .tb-panel { margin-top: 12px; }
+.dn.flat .dn-main:not(.has-aside) { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 14px; padding: 14px 16px 6px; }
+.dn.flat .dn-main:not(.has-aside) .dn-leg { width: 100%; max-width: 380px; }
+.dt-wrap { padding: 10px 14px 12px; }
+.dt-wrap .tscroll { max-height: min(70vh, 640px); overflow: auto; margin: 0; }
+.dt-wrap table { width: 100%; font-size: 12.5px; }
+.dt-wrap th, .dt-wrap td { padding: 7px 12px; }
+.dt-wrap th:not(.l), .dt-wrap td:not(.l) { width: 92px; text-align: right; white-space: nowrap; }
+.dt-wrap th.l, .dt-wrap td.l { white-space: normal; word-break: break-word; line-height: 1.35; }
+.dt-wrap thead th { position: sticky; top: 0; z-index: 2; }
+@media (max-width: 900px) { .cat-grid.dsum { grid-template-columns: minmax(0, 1fr); } }
