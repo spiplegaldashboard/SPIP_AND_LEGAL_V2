@@ -95,8 +95,7 @@ export default function AdminNav() {
     el.style.removeProperty('--rx'); el.style.removeProperty('--ry'); el.style.removeProperty('--mx');
   }
   function tilt(e) {
-    let el = e.target.closest ? e.target.closest('a, button') : null;
-    if (el && el.closest('.tb2-ddm')) el = null;
+    const el = e.target.closest ? e.target.closest('a, button') : null;
     if (lastRef.current && lastRef.current !== el) tiltOff(lastRef.current);
     if (!el || !navRef.current || !navRef.current.contains(el)) { lastRef.current = null; return; }
     const r = el.getBoundingClientRect();
