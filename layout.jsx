@@ -1,30 +1,26 @@
-import { cookies } from 'next/headers';
-import { redirect } from 'next/navigation';
-import { COOKIE, verifyToken } from '@/lib/auth';
-import MBottomNav from '@/components/m/MBottomNav';
-import FxInit from '@/components/FxInit';
-import SwRegister from '@/components/m/SwRegister';
+import './globals.css';
+import { Sora, Inter } from 'next/font/google';
 
-export const dynamic = 'force-dynamic';
-export const fetchCache = 'force-no-store';
-export const revalidate = 0;
+const head = Sora({ subsets: ['latin'], variable: '--font-head', display: 'swap' });
+const body = Inter({ subsets: ['latin'], variable: '--font-body', display: 'swap' });
+
 export const metadata = {
-  title: 'Monitoring SPIP',
-  manifest: '/api/spip-manifest',
-  appleWebApp: { capable: true, title: 'SPIP', statusBarStyle: 'black-translucent' },
-  icons: { apple: '/icons/apple-touch-icon.png' },
+  title: { default: 'Monitoring SPIP & Legal Compliance', template: '%s · Monitoring SPIP & Legal Compliance' },
+  description: 'Monitoring SPIP (Sarana, Prasarana, Instalasi, Peralatan) dan kepatuhan legal: uji riksa, kalibrasi, sertifikat keahlian, P2H.',
+  robots: { index: false, follow: false },
 };
-export const viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover', themeColor: '#031c1a' };
 
-export default async function MLayout({ children }) {
-  // Pemeriksaan kedua, selain middleware.
-  if (!(await verifyToken(cookies().get(COOKIE)?.value))) redirect('/login?next=/m');
+export const viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  themeColor: '#053c3a',
+  viewportFit: 'cover',
+};
+
+export default function RootLayout({ children }) {
   return (
-    <div className="mb">
-      <div className="mb-body">{children}</div>
-      <MBottomNav />
-      <SwRegister />
-      <FxInit />
-    </div>
+    <html lang="id" suppressHydrationWarning className={`${head.variable} ${body.variable}`}>
+      <body>{children}</body>
+    </html>
   );
 }
