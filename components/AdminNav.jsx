@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import Logos from '@/components/Logos';
@@ -49,14 +50,15 @@ function LegalDrop({ on, title, path }) {
   const [open, setOpen] = useState(false);
   const [pos, setPos] = useState({ top: 0, left: 0 });
   const ref = useRef(null);
+  const menuRef = useRef(null);
   useEffect(() => { setOpen(false); }, [path]);
   useEffect(() => {
     if (!open) return undefined;
-    const f = (e) => { if (ref.current && !ref.current.contains(e.target)) setOpen(false); };
+    const f = (e) => { if ((ref.current && ref.current.contains(e.target)) || (menuRef.current && menuRef.current.contains(e.target))) return; setOpen(false); };
     const k = (e) => { if (e.key === 'Escape') setOpen(false); };
     const c = () => setOpen(false);
-    document.addEventListener('mousedown', f); document.addEventListener('keydown', k); window.addEventListener('resize', c);
-    return () => { document.removeEventListener('mousedown', f); document.removeEventListener('keydown', k); window.removeEventListener('resize', c); };
+    document.addEventListener('mousedown', f); document.addEventListener('keydown', k); window.addEventListener('resize', c); window.addEventListener('scroll', c, { passive: true });
+    return () => { document.removeEventListener('mousedown', f); document.removeEventListener('keydown', k); window.removeEventListener('resize', c); window.removeEventListener('scroll', c); };
   }, [open]);
   function toggle(e) {
     const r = e.currentTarget.getBoundingClientRect();
@@ -69,11 +71,12 @@ function LegalDrop({ on, title, path }) {
         {ICON.leg}<span>Legal Compliance</span>
         <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
       </button>
-      {open && (
-        <div className="tb2-ddm" style={{ top: pos.top, left: pos.left }} role="menu">
+      {open && createPortal(
+        <div className="tb2-ddm" ref={menuRef} style={{ top: pos.top, left: pos.left }} role="menu">
           <Link href="/admin/uji-riksa" role="menuitem" className={/^\/admin\/uji-riksa/.test(path) ? 'on' : ''}>Uji Riksa<small>Surat uji riksa peralatan</small></Link>
           <Link href="/admin/sertifikat" role="menuitem" className={/^\/admin\/sertifikat/.test(path) ? 'on' : ''}>Sertifikat Keahlian<small>Sertifikat dan SIO personel</small></Link>
-        </div>
+        </div>,
+        document.body,
       )}
     </div>
   );
