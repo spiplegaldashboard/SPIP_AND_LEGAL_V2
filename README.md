@@ -1,3 +1,9 @@
+# SPIP Monitor v6.18.3h (gabungan penuh, siap deploy)
+
+Gabungan semua versi 6.9.1 sampai 6.18.3d ditambah perubahan: Dashboard Summary dirapikan, tabel Riwayat timbul dengan kolom Item dan Kategori terpisah,
+navbar 4D dengan tombol "Ajukan Lifting Plan" (/lp) dan perbaikan dropdown Legal Compliance, serta unit scrap dikeluarkan dari Recom.
+Migrasi database tidak berubah sejak 014-lifting.sql, tidak ada migrasi baru. Langkah: npm install, npm run build, deploy.
+
 # Monitoring SPIP & Legal Compliance
 
 Dashboard SPIP (Ringkasan, Achievement, Mapping, Temuan) dengan checklist per aset. Next.js 14, Neon Postgres, deploy ke Wasmer Edge (database tetap Neon).
@@ -369,3 +375,21 @@ Login memakai tata letak dua panel: panel teal melengkung dengan logo, judul apl
 - Dashboard Recom: tabel "Ringkasan per area" dipindah ke samping donut (kolom kanan yang tadinya kosong).
 - Uji Riksa dan Sertifikat Keahlian memakai grafik donut yang sama dengan Recom (Sertifikat: batang tipis per jenis).
 - Filter/dropdown tidak lagi tertutup kartu lain (kartu filter tanpa animasi masuk, menu dropdown z-index lebih tinggi).
+
+## v6.18.3 (lanjutan)
+- Cetak Lifting Plan/Report selalu 1 lembar A4 berikut tanda tangan dibuat dan disetujui (komponen `LiftingDoc`, skala otomatis).
+- Approval Lifting dipisah dari form pengajuan, sama seperti P2H: `/api/admin/lifting-approve`, daftar di `/m/approval?t=lifting`, form di halaman lihat.
+- HP: `/m/lifting/lihat?id=` (kartu rapi + donat), cetak dari HP memakai dokumen A4. Middleware mengarahkan `/admin/lifting/cetak?id=` dari HP ke sini.
+- Chart: HBars diganti donat + tabel (`DetailDonut`), dashboard HP/operator memakai `MRing`; semua donat dan batang beranimasi.
+- Gaya platform: `data-os` ios/android pada `<html>` (komponen `OsAttr`), CSS menyesuaikan Apple / Material.
+
+## v6.18.3 (c)
+- Link tersendiri form Lifting Plan: `/lp` (tanpa login, tampil menyesuaikan HP, ikon sendiri `lp-*.png`, manifest `/api/lp-manifest`, API `/api/lp` hanya membuat plan). Atasan menyetujui lewat Approval di aplikasi SPIP.
+- Grafik Jenis dan Detail Jenis di dashboard komputer sejajar kiri-kanan.
+- Riwayat P2H di aplikasi HP: `/m/p2h/riwayat` (ringkasan bulan ini, P2H terbaru, pilih unit), menu "Riwayat P2H" di Aplikasi.
+- Judul HP timbul premium dengan sapuan cahaya dan animasi masuk.
+
+## v6.18.3 (d)
+- Pratinjau file sertifikat menampilkan satu halaman penuh (view=Fit) dan tidak lagi terpotong: animasi masuk memakai fill `backwards` sehingga jendela pratinjau (position: fixed) tidak terkurung kartu induk.
+- pdf.js dimuat dari `/vendor/pdf.min.js` (salinan .js, MIME aman di Wasmer) dengan cadangan `.mjs`.
+- Judul tampilan web timbul premium dengan sapuan cahaya (dashboard, panel, login).
