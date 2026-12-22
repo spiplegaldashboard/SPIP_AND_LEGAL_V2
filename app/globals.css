@@ -2088,9 +2088,10 @@ html[data-os='android'] .mb-head2 h1 { font-weight: 600; }
 
 .tb2 { overflow: hidden; isolation: isolate; box-shadow: 0 14px 26px -8px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.32), inset 0 -4px 0 rgba(0, 0, 0, 0.3); }
 .tb2::before { content: ""; position: absolute; inset: 0 -20%; z-index: -1; pointer-events: none; background: radial-gradient(40% 140% at 18% 0%, rgba(183, 255, 26, 0.3), transparent 62%), radial-gradient(38% 140% at 62% 110%, rgba(20, 184, 166, 0.55), transparent 62%), radial-gradient(30% 120% at 92% 10%, rgba(94, 234, 212, 0.35), transparent 60%); animation: nv-aurora 9s ease-in-out infinite alternate; }
-.tb2-nav { padding: 8px 10px 24px; margin-bottom: -12px; perspective: 900px; }
+.tb2-nav { padding: 8px 10px 24px; margin-bottom: -12px; }
+.tb2 .tb2-ddm { perspective: none; transform: none; animation: none; }
 
-.tb2 .tb2-nav a, .tb2 .tb2-dd > button, .tb2 .nv-lp > button {
+.tb2 .tb2-nav > a, .tb2 .tb2-dd > button, .tb2 .nv-lp > button, .tb2 .nv-lp > a {
   position: relative; overflow: hidden; isolation: isolate;
   background: linear-gradient(180deg, #ffffff 0%, #e9fbf7 52%, #c7eee6 100%);
   box-shadow: inset 0 1px 0 #fff, inset 0 -2px 0 rgba(11, 127, 119, 0.2), 0 4px 0 #0a6a63, 0 7px 0 #064b46, 0 13px 16px rgba(0, 0, 0, 0.38);
@@ -2101,25 +2102,25 @@ html[data-os='android'] .mb-head2 h1 { font-weight: 600; }
   will-change: transform;
 }
 .tb2-nav > :nth-child(1) { --n: 0; } .tb2-nav > :nth-child(2) { --n: 1; } .tb2-nav > :nth-child(3) { --n: 2; } .tb2-nav > :nth-child(4) { --n: 3; } .tb2-nav > :nth-child(5) { --n: 4; } .tb2-nav > :nth-child(6) { --n: 5; } .tb2-nav > :nth-child(7) { --n: 6; } .tb2-nav > :nth-child(8) { --n: 7; } .tb2-nav > :nth-child(9) { --n: 8; } .tb2-nav > :nth-child(10) { --n: 9; } .tb2-nav > :nth-child(11) { --n: 10; } .tb2-nav > :nth-child(12) { --n: 11; } .tb2-nav > :nth-child(13) { --n: 12; }
-.tb2 .tb2-nav a::after, .tb2 .tb2-dd > button::after, .tb2 .nv-lp > a::after { content: ""; position: absolute; inset: 0 auto 0 0; width: 38%; z-index: 1; pointer-events: none; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.85), transparent); transform: translateX(-150%) skewX(-22deg); }
-.tb2 .tb2-nav a:hover::after, .tb2 .tb2-dd > button:hover::after, .tb2 .nv-lp > a:hover::after { animation: nv-shine 0.8s ease-out; }
-.tb2 .tb2-nav a:hover, .tb2 .tb2-dd > button:hover {
+.tb2 .tb2-nav > a::after, .tb2 .tb2-dd > button::after, .tb2 .nv-lp > a::after { content: ""; position: absolute; inset: 0 auto 0 0; width: 38%; z-index: 1; pointer-events: none; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.85), transparent); transform: translateX(-150%) skewX(-22deg); }
+.tb2 .tb2-nav > a:hover::after, .tb2 .tb2-dd > button:hover::after, .tb2 .nv-lp > a:hover::after { animation: nv-shine 0.8s ease-out; }
+.tb2 .tb2-nav > a:hover, .tb2 .tb2-dd > button:hover {
   background: linear-gradient(180deg, #ffffff 0%, #f4fff0 45%, #d8fb8a 100%);
   transform: perspective(520px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-4px) scale(1.05);
   box-shadow: inset 0 1px 0 #fff, inset 0 -2px 0 rgba(120, 190, 0, 0.35), 0 6px 0 #0a6a63, 0 10px 0 #064b46, 0 22px 24px rgba(0, 0, 0, 0.42);
 }
-.tb2 .tb2-nav a:hover svg, .tb2 .tb2-dd > button:hover svg:first-child { animation: nv-spin 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); }
-.tb2 .tb2-nav a:active, .tb2 .tb2-dd > button:active { transform: perspective(520px) translateY(5px) scale(0.98); box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.25), 0 1px 0 #0a6a63, 0 2px 0 #064b46, 0 4px 6px rgba(0, 0, 0, 0.3); transition-duration: 0.06s; }
+.tb2 .tb2-nav > a:hover svg, .tb2 .tb2-dd > button:hover svg:first-child { animation: nv-spin 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.tb2 .tb2-nav > a:active, .tb2 .tb2-dd > button:active { transform: perspective(520px) translateY(5px) scale(0.98); box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.25), 0 1px 0 #0a6a63, 0 2px 0 #064b46, 0 4px 6px rgba(0, 0, 0, 0.3); transition-duration: 0.06s; }
 
 /* menu aktif: lime mengalir dan menyala, ikon melayang */
-.tb2 .tb2-nav a.on, .tb2 .tb2-dd > button.on {
+.tb2 .tb2-nav > a.on, .tb2 .tb2-dd > button.on {
   color: #053c3a; font-weight: 800;
   background: linear-gradient(110deg, #b7ff1a 0%, #eaff8c 18%, #7be000 36%, #d6ff4d 54%, #b7ff1a 72%, #f4ffb8 86%, #b7ff1a 100%); background-size: 300% 100%;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 -2px 0 rgba(60, 120, 0, 0.35), 0 4px 0 #4f9a00, 0 7px 0 #2f6a00, 0 0 24px rgba(183, 255, 26, 0.8), 0 13px 16px rgba(0, 0, 0, 0.38);
   animation: nv-drop 0.85s cubic-bezier(0.2, 0.9, 0.25, 1.15) backwards, nv-flow 4.5s linear 0.9s infinite, nv-glow 2.6s ease-in-out 0.9s infinite;
   animation-delay: calc(var(--n, 0) * 75ms), 0.9s, 0.9s;
 }
-.tb2 .tb2-nav a.on svg, .tb2 .tb2-dd > button.on svg:first-child { animation: nv-bob 2.2s ease-in-out infinite; }
+.tb2 .tb2-nav > a.on svg, .tb2 .tb2-dd > button.on svg:first-child { animation: nv-bob 2.2s ease-in-out infinite; }
 
 /* link khusus pengajuan Lifting Plan */
 .nv-lp { position: relative; display: inline-flex; align-items: stretch; gap: 6px; flex: none; }
@@ -2133,5 +2134,5 @@ html[data-os='android'] .mb-head2 h1 { font-weight: 600; }
 /* lembar Semua menu di HP: tombol link LP */
 .gj-grid > a[href='/lp'] { display: flex; flex-direction: column; align-items: center; gap: 6px; text-decoration: none; color: inherit; }
 
-@media (prefers-reduced-motion: reduce) { .tb2::before, .tb2 .tb2-nav a, .tb2 .tb2-dd > button, .tb2 .nv-lp > a, .tb2 .nv-lp > button, .tb2 .tb2-nav a svg, .tb2 .tb2-dd > button svg { animation: none !important; } .tb2 .tb2-nav a::after, .tb2 .tb2-dd > button::after, .tb2 .nv-lp > a::after { display: none; } }
+@media (prefers-reduced-motion: reduce) { .tb2::before, .tb2 .tb2-nav > a, .tb2 .tb2-dd > button, .tb2 .nv-lp > a, .tb2 .nv-lp > button, .tb2 .tb2-nav > a svg, .tb2 .tb2-dd > button svg { animation: none !important; } .tb2 .tb2-nav > a::after, .tb2 .tb2-dd > button::after, .tb2 .nv-lp > a::after { display: none; } }
 @media print { .tb2 { display: none !important; } }
